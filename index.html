@@ -1,2567 +1,420 @@
-<!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<!doctype html>
+<html lang="fr" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nadège TOVIHOUANDE — Développeuse Full-Stack & Cybersécurité</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='2' y1='2' x2='38' y2='38' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1' y='1' width='38' height='38' rx='11' fill='url(%23g)'/%3E%3Cpath d='M12 27V13.6L14.3 13.6L23.2 24.4V13.6H25.6V27H23.4L14.4 16V27H12Z' fill='white' fill-opacity='0.96'/%3E%3Ccircle cx='31.5' cy='9.5' r='2.2' fill='white' fill-opacity='0.85'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #070b14;
-    --surface: #0f1729;
-    --surface-2: #16213b;
-    --border: #1f2c4a;
-    --border-2: #2a3a5f;
-    --text: #eef1fa;
-    --text-muted: #8e9bbd;
-    --text-dim: #5f6d92;
-    --blue: #4f8cff;
-    --blue-dark: #2563eb;
-    --blue-soft: rgba(79, 140, 255, 0.13);
-    --green: #34d399;
-    --purple: #b06bff;
-    --purple-soft: rgba(176, 107, 255, 0.13);
-    --orange: #ffb020;
-    --orange-soft: rgba(255, 176, 32, 0.13);
-    --teal: #22d3c5;
-    --teal-soft: rgba(34, 211, 197, 0.13);
-    --max-w: 1180px;
-    --nav-h: 68px;
-    --radius: 14px;
-    --band-alt: rgba(15, 23, 41, 0.5);
-    --mx: 50%;
-    --my: 50%;
-  }
-
-  html[data-theme="light"] {
-    --bg: #f6f8fc;
-    --surface: #ffffff;
-    --surface-2: #eef2fa;
-    --border: #dfe5f2;
-    --border-2: #cdd6e8;
-    --text: #0f1424;
-    --text-muted: #5a6684;
-    --text-dim: #8b95b0;
-    --blue-soft: rgba(79, 140, 255, 0.10);
-    --purple-soft: rgba(176, 107, 255, 0.10);
-    --orange-soft: rgba(255, 176, 32, 0.14);
-    --teal-soft: rgba(34, 211, 197, 0.12);
-    --band-alt: rgba(255, 255, 255, 0.55);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    line-height: 1.75;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-    transition: background 0.4s ease, color 0.4s ease;
-  }
-
-  body::before {
-    content: "";
-    position: fixed;
-    inset: -20%;
-    background-image:
-      radial-gradient(circle at 15% 10%, rgba(79,140,255,0.22), transparent 38%),
-      radial-gradient(circle at 85% 22%, rgba(176,107,255,0.18), transparent 40%),
-      radial-gradient(circle at 28% 85%, rgba(34,211,197,0.14), transparent 38%),
-      radial-gradient(circle at 78% 78%, rgba(255,176,32,0.10), transparent 36%);
-    background-size: 200% 200%;
-    animation: driftBg 26s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 0;
-  }
-  @keyframes driftBg {
-    0%, 100% { background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%; }
-    50% { background-position: 8% 10%, 92% 6%, 10% 92%, 90% 90%; }
-  }
-
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity: 0.025;
-    pointer-events: none;
-    z-index: 1;
-    mix-blend-mode: overlay;
-  }
-
-  .cursor-spotlight {
-    position: fixed;
-    width: 600px; height: 600px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(79,140,255,0.10), rgba(176,107,255,0.05) 40%, transparent 70%);
-    pointer-events: none;
-    z-index: 3;
-    transform: translate(-50%, -50%);
-    transition: opacity 0.3s ease;
-    mix-blend-mode: screen;
-    will-change: transform;
-    opacity: 0;
-  }
-  html[data-theme="light"] .cursor-spotlight {
-    background: radial-gradient(circle, rgba(79,140,255,0.14), rgba(176,107,255,0.07) 40%, transparent 70%);
-    mix-blend-mode: multiply;
-  }
-  .cursor-spotlight.on { opacity: 1; }
-  @media (hover: none) { .cursor-spotlight { display: none; } }
-
-  .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 28px; position: relative; z-index: 2; }
-  h1, h2, h3, h4 { font-family: 'Sora', sans-serif; font-weight: 700; letter-spacing: -0.02em; }
-  a { color: inherit; }
-  .mono { font-family: 'JetBrains Mono', monospace; }
-  img { max-width: 100%; display: block; }
-
-  .scroll-progress {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 2px;
-    background: transparent;
-    z-index: 100;
-    pointer-events: none;
-  }
-  .scroll-progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--blue), var(--purple), var(--teal));
-    transition: width 0.08s linear;
-    box-shadow: 0 0 12px rgba(79,140,255,0.8);
-  }
-
-  nav.topnav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(7, 11, 20, 0.72);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
-    transition: background 0.35s ease, box-shadow 0.35s ease;
-  }
-  html[data-theme="light"] nav.topnav { background: rgba(246, 248, 252, 0.82); }
-  nav.topnav.scrolled {
-    background: rgba(7, 11, 20, 0.92);
-    box-shadow: 0 10px 30px -14px rgba(0,0,0,0.7);
-  }
-  html[data-theme="light"] nav.topnav.scrolled { background: rgba(246, 248, 252, 0.96); }
-
-  .nav-inner {
-    max-width: var(--max-w);
-    margin: 0 auto;
-    padding: 0 28px;
-    height: var(--nav-h);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-  .nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    font-family: 'Sora', sans-serif;
-    font-weight: 700;
-    font-size: 15px;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .nav-logo-mark {
-    position: relative;
-    width: 36px; height: 36px;
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .nav-logo-mark::after {
-    content: "";
-    position: absolute;
-    inset: -4px;
-    border-radius: 14px;
-    background: radial-gradient(circle, rgba(79,140,255,0.45), transparent 70%);
-    opacity: 0;
-    animation: logoPulse 3s ease-in-out infinite;
-    pointer-events: none;
-    z-index: -1;
-  }
-  @keyframes logoPulse {
-    0%, 100% { opacity: 0; transform: scale(0.9); }
-    50% { opacity: 1; transform: scale(1.1); }
-  }
-  .nav-logo:hover .nav-logo-mark { transform: rotate(-8deg) scale(1.08); }
-  .nav-logo-mark svg { width: 36px; height: 36px; }
-  .nav-logo-name { display: none; }
-  @media (min-width: 480px) { .nav-logo-name { display: inline; } }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    list-style: none;
-  }
-  .nav-links a {
-    font-size: 14px;
-    font-weight: 500;
-    text-decoration: none;
-    color: var(--text-muted);
-    position: relative;
-    transition: color 0.25s ease;
-  }
-  .nav-links a::after {
-    content: "";
-    position: absolute;
-    left: 0; bottom: -5px;
-    width: 0; height: 1px;
-    background: linear-gradient(90deg, var(--blue), var(--purple));
-    transition: width 0.3s cubic-bezier(0.16,1,0.3,1);
-  }
-  .nav-links a:hover { color: var(--text); }
-  .nav-links a:hover::after { width: 100%; }
-  .nav-links a.active { color: var(--text); }
-  .nav-links a.active::after { width: 100%; }
-
-  .nav-right { display: flex; align-items: center; gap: 10px; }
-  .nav-cta {
-    background: linear-gradient(135deg, var(--blue), var(--purple));
-    color: #fff;
-    padding: 9px 18px;
-    border-radius: 8px;
-    font-size: 13.5px;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: transform 0.15s ease, box-shadow 0.2s ease;
-    position: relative;
-    overflow: hidden;
-  }
-  .nav-cta::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, var(--purple), var(--blue));
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -10px rgba(79,140,255,0.7); }
-  .nav-cta:hover::before { opacity: 1; }
-  .nav-cta span { position: relative; z-index: 1; }
-
-  .theme-toggle {
-    width: 36px; height: 36px;
-    border-radius: 9px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 15px;
-    cursor: pointer;
-    transition: border-color 0.2s ease, transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
-    flex-shrink: 0;
-  }
-  .theme-toggle:hover { border-color: var(--blue); transform: rotate(20deg); }
-
-  .nav-cv {
-    padding: 8px 14px;
-    font-size: 13px;
-    border-radius: 8px;
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--text);
-    text-decoration: none;
-    font-weight: 600;
-    transition: border-color 0.2s ease, color 0.2s ease;
-    white-space: nowrap;
-  }
-  .nav-cv:hover { border-color: var(--blue); color: var(--blue); }
-
-  .nav-burger {
-    display: none;
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    width: 36px; height: 36px;
-    color: var(--text);
-    cursor: pointer;
-    padding: 0;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-  }
-  .nav-burger span {
-    display: block;
-    width: 16px; height: 2px;
-    background: currentColor;
-    border-radius: 2px;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-  }
-  .nav-burger.active span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
-  .nav-burger.active span:nth-child(2) { opacity: 0; }
-  .nav-burger.active span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
-
-  @media (max-width: 900px) {
-    .nav-links { display: none; }
-    .nav-cta { display: none; }
-    .nav-cv { display: none; }
-    .nav-burger { display: flex; }
-  }
-
-  .mobile-menu {
-    position: fixed;
-    top: var(--nav-h);
-    left: 0; right: 0;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 22px 28px 28px;
-    transform: translateY(-110%);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 49;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 24px 40px -20px rgba(0,0,0,0.6);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .mobile-menu.open { transform: translateY(0); }
-  .mobile-menu a {
-    text-decoration: none;
-    color: var(--text-muted);
-    font-size: 15px;
-    font-weight: 500;
-    padding: 12px 4px;
-    border-bottom: 1px solid var(--border);
-    transition: color 0.2s ease, padding 0.2s ease;
-  }
-  .mobile-menu a:last-child { border-bottom: none; }
-  .mobile-menu a:hover { color: var(--blue); padding-left: 8px; }
-  .mobile-menu .mm-cta {
-    margin-top: 14px;
-    background: linear-gradient(135deg, var(--blue), var(--purple));
-    color: #fff !important;
-    text-align: center;
-    border-radius: 10px;
-    padding: 13px 4px;
-    font-weight: 600;
-    border-bottom: none;
-  }
-  .mobile-menu .mm-cta:hover { padding-left: 4px; }
-
-  .section-full {
-    position: relative;
-    padding: 96px 0;
-    border-top: 1px solid var(--border);
-    scroll-margin-top: var(--nav-h);
-  }
-  .section-full.band-alt { background: var(--band-alt); }
-  .section-full.band-base { background: transparent; }
-  .section-full.band-alt::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(79,140,255,0.03), transparent 30%);
-    pointer-events: none;
-  }
-
-  .section-head { text-align: left; max-width: 660px; margin: 0 0 56px; }
-  .section-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--blue);
-    letter-spacing: 0.04em;
-    margin-bottom: 14px;
-    text-transform: uppercase;
-  }
-  .section-eyebrow::before {
-    content: attr(data-num);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10.5px;
-    padding: 2px 7px;
-    border-radius: 5px;
-    background: var(--blue-soft);
-    color: var(--blue);
-    letter-spacing: 0.02em;
-    animation: eyebrowPulse 2.5s ease-in-out infinite;
-  }
-  @keyframes eyebrowPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(79,140,255,0.4); }
-    50% { box-shadow: 0 0 0 6px rgba(79,140,255,0); }
-  }
-  .section-title { font-size: 30px; margin-bottom: 12px; line-height: 1.2; }
-  .section-title .accent {
-    background: linear-gradient(90deg, var(--blue), var(--purple), var(--teal), var(--blue));
-    background-size: 300% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: shimmerText 8s linear infinite;
-  }
-  .section-sub { color: var(--text-muted); font-size: 15.5px; max-width: 560px; }
-
-  header.hero {
-    padding: 92px 0 56px;
-    scroll-margin-top: var(--nav-h);
-    position: relative;
-    overflow: hidden;
-  }
-  #heroCanvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.7;
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 56px;
-    align-items: center;
-    position: relative;
-    z-index: 2;
-  }
-  .hero-text-col { order: 1; }
-  .hero-photo-frame { order: 2; position: relative; }
-
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--blue);
-    background: var(--blue-soft);
-    padding: 7px 14px;
-    border-radius: 999px;
-    margin-bottom: 22px;
-    border: 1px solid rgba(79,140,255,0.22);
-  }
-  .hero-eyebrow-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 0 0 rgba(52,211,153,0.5);
-    animation: pulseDot 2s ease-in-out infinite;
-  }
-  @keyframes pulseDot {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0.5); }
-    50% { box-shadow: 0 0 0 6px rgba(52,211,153,0); }
-  }
-
-  h1.name {
-    font-size: 46px;
-    line-height: 1.1;
-    margin-bottom: 20px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-  }
-  h1.name .word {
-    display: inline-block;
-    opacity: 0;
-    transform: translateY(28px) rotateX(-40deg);
-    transform-origin: bottom;
-    animation: wordReveal 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
-    animation-delay: calc(var(--i) * 0.06s + 0.15s);
-  }
-  h1.name .word.accent {
-    background: linear-gradient(90deg, var(--blue), var(--purple), var(--teal), var(--blue));
-    background-size: 300% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: wordReveal 0.8s cubic-bezier(0.16,1,0.3,1) forwards,
-               shimmerText 8s linear infinite 1.5s;
-    animation-delay: calc(var(--i) * 0.06s + 0.15s), 1.5s;
-  }
-  @keyframes wordReveal {
-    to { opacity: 1; transform: translateY(0) rotateX(0); }
-  }
-  @keyframes shimmerText { to { background-position: 300% 0; } }
-
-  .hero-desc {
-    font-size: 16.5px;
-    color: var(--text-muted);
-    max-width: 520px;
-    margin-bottom: 26px;
-    line-height: 1.7;
-  }
-  .hero-desc strong { color: var(--text); font-weight: 600; }
-
-  .check-list { list-style: none; margin-bottom: 32px; }
-  .check-list li {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 14.5px; color: var(--text-muted);
-    margin-bottom: 10px;
-  }
-  .check-icon {
-    width: 18px; height: 18px; border-radius: 50%;
-    background: rgba(52,211,153,0.16);
-    color: var(--green);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; flex-shrink: 0;
-    font-weight: 700;
-    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), background 0.3s ease;
-  }
-  .check-list li:hover .check-icon { transform: scale(1.2) rotate(-10deg); background: rgba(52,211,153,0.28); }
-
-  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 22px;
-    border-radius: 10px;
-    font-size: 14.5px;
-    font-weight: 600;
-    text-decoration: none;
-    border: 1px solid transparent;
-    cursor: pointer;
-    font-family: inherit;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease, border-color 0.25s ease;
-    will-change: transform;
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--blue), var(--purple));
-    color: #fff;
-    box-shadow: 0 8px 20px -10px rgba(79,140,255,0.6);
-  }
-  .btn-primary:hover { box-shadow: 0 14px 28px -10px rgba(79,140,255,0.75); }
-  .btn-outline {
-    background: transparent;
-    border-color: var(--border-2);
-    color: var(--text);
-  }
-  .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
-  .btn span { position: relative; z-index: 2; }
-  .btn .ripple {
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.45);
-    transform: scale(0);
-    animation: rippleAnim 0.6s ease-out;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .btn-outline .ripple { background: rgba(79,140,255,0.35); }
-  @keyframes rippleAnim {
-    to { transform: scale(4); opacity: 0; }
-  }
-
-  .hero-photo-frame {
-    position: relative;
-    border-radius: 20px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    aspect-ratio: 3/3.4;
-    overflow: visible;
-    box-shadow:
-      0 0 0 1px rgba(79,140,255,0.18),
-      0 30px 60px -30px rgba(79,140,255,0.4),
-      0 0 80px -20px rgba(176,107,255,0.25);
-    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
-    transform-style: preserve-3d;
-  }
-  .hero-photo-frame::before {
-    content: "";
-    position: absolute;
-    inset: -20px;
-    border-radius: 30px;
-    background: radial-gradient(circle at 30% 30%, rgba(79,140,255,0.22), transparent 65%),
-                radial-gradient(circle at 70% 70%, rgba(176,107,255,0.18), transparent 65%);
-    filter: blur(24px);
-    opacity: 0.85;
-    z-index: -1;
-    pointer-events: none;
-  }
-  .hero-photo-frame::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 20px;
-    box-shadow: inset 0 0 0 1px rgba(79,140,255,0.25);
-    pointer-events: none;
-    z-index: 3;
-  }
-
-  .hero-photo-fallback {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 20px;
-    background: linear-gradient(135deg, rgba(79,140,255,0.18), rgba(176,107,255,0.18));
-    z-index: 0;
-  }
-  .hero-photo-fallback span {
-    font-family: 'Sora', sans-serif;
-    font-size: 92px;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    background: linear-gradient(135deg, var(--blue), var(--purple));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    line-height: 1;
-  }
-
-  .hero-photo-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 25%;
-    border-radius: 20px;
-    z-index: 1;
-  }
-  .hero-photo-img.img-failed { display: none; }
-
-  .float-chip {
-    position: absolute;
-    background: var(--surface-2);
-    border: 1px solid var(--border-2);
-    border-radius: 11px;
-    padding: 9px 13px;
-    display: flex; align-items: center; gap: 8px;
-    font-size: 12.5px;
-    font-weight: 600;
-    box-shadow: 0 12px 26px -14px rgba(0,0,0,0.7);
-    z-index: 4;
-    backdrop-filter: blur(6px);
-  }
-  .float-chip-1 { top: 18px; left: -22px; color: var(--blue); }
-  .float-chip-2 { bottom: 18px; right: -22px; color: var(--teal); }
-  .float-chip-icon { font-size: 14px; }
-  html[data-theme="light"] .float-chip-1 { color: var(--blue-dark); }
-  html[data-theme="light"] .float-chip-2 { color: #0d9488; }
-
-  @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-    .hero-photo-frame {
-      width: 100%;
-      max-width: 340px;
-      min-height: 380px;
-      margin: 0 auto;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1b">
+  <meta name="description" content="Portfolio de Nadège TOVIHOUANDE, développeuse full-stack à Cotonou. Projets web et mobiles, compétences et parcours.">
+  <title>Nadège TOVIHOUANDE — Développeuse Full-Stack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d1b;
+      --bg-raised: #0c1426;
+      --surface: #101b30;
+      --surface-2: #14223a;
+      --border: #263550;
+      --border-soft: #1d2a40;
+      --text: #f1f5fb;
+      --muted: #9aa9bf;
+      --dim: #73839c;
+      --blue: #c8f27c;
+      --cyan: #ff896b;
+      --green: #c8f27c;
+      --max: 1120px;
+      --nav-height: 62px;
     }
-    h1.name { font-size: 34px; }
-    .float-chip-1 { left: -12px; }
-    .float-chip-2 { right: -12px; }
-  }
-  @media (max-width: 480px) {
-    h1.name { font-size: 28px; }
-    .section-title { font-size: 24px; }
-    .hero-photo-frame { max-width: 300px; min-height: 340px; }
-  }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body { position: relative; isolation: isolate; min-height: 100vh; margin: 0; overflow-x: hidden; background: var(--bg); color: var(--text); font: 15px/1.7 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    body::before { content: ''; position: absolute; inset: 0 0 auto; height: 790px; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 78% 17%, rgb(255 137 107 / 11%), transparent 34%), radial-gradient(ellipse at 18% 44%, rgb(177 225 91 / 9%), transparent 36%), linear-gradient(180deg, #111a24 0%, var(--bg) 94%); }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .skip-link { position: fixed; top: 10px; left: 10px; z-index: 100; padding: 10px 14px; transform: translateY(-150%); border-radius: 8px; background: white; color: #07101e; text-decoration: none; }
+    .skip-link:focus { transform: translateY(0); }
+    .site-nav { position: sticky; top: 0; z-index: 30; width: 100%; margin: 0; border-bottom: 1px solid rgb(148 163 184 / 13%); background: rgb(8 13 27 / 92%); backdrop-filter: blur(16px); }
+    .nav-shell { width: min(var(--max), calc(100% - 48px)); min-height: 74px; display: flex; align-items: center; gap: 20px; margin: 0 auto; padding: 7px 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; flex: none; text-decoration: none; }
+    .brand-mark { width: 46px; height: 42px; flex: none; }
+    .brand-mark svg { display: block; width: 100%; height: 100%; }
+    .nav-divider { width: 1px; height: 22px; flex: none; background: var(--border); }
+    .nav-links { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 2vw, 24px); flex: 1; margin: 0; padding: 0; list-style: none; }
+    .nav-links a { color: #b3bfd0; font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: color .2s; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: white; }
+    .nav-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; flex: none; padding: 0 15px; border: 1px solid rgb(200 242 124 / 45%); border-radius: 8px; background: rgb(200 242 124 / 9%); color: #e1f6c4; font-size: 12px; font-weight: 700; text-decoration: none; transition: border-color .2s, background .2s, transform .2s; }
+    .nav-cta:hover { transform: translateY(-1px); border-color: var(--blue); background: rgb(200 242 124 / 16%); }
+    .nav-cta svg, .button svg, .text-link svg { width: 15px; height: 15px; flex: none; }
+    .menu-toggle { display: none; width: 40px; height: 40px; flex: none; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; }
+    .menu-toggle svg { width: 19px; height: 19px; }
 
-  .stats-bar {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    padding: 40px 0;
-  }
-  .stat {
-    text-align: center;
-    border-right: 1px solid var(--border);
-    padding: 0 12px;
-    transition: transform 0.3s ease;
-  }
-  .stat:hover { transform: translateY(-4px); }
-  .stat:last-child { border-right: none; }
-  .stat-num {
-    font-family: 'Sora', sans-serif;
-    font-size: 40px;
-    font-weight: 700;
-    margin-bottom: 6px;
-    background: linear-gradient(135deg, var(--blue), var(--purple), var(--teal), var(--blue));
-    background-size: 300% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    letter-spacing: -0.03em;
-    transition: transform 0.25s ease;
-    line-height: 1;
-    animation: shimmerText 8s linear infinite;
-  }
-  .stat:hover .stat-num { transform: scale(1.1); }
-  .stat-label {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-weight: 500;
-  }
-  @media (max-width: 640px) {
-    .stats-bar { grid-template-columns: 1fr; row-gap: 28px; padding: 32px 0; }
-    .stat { border-right: none; }
-  }
+    .hero { position: relative; display: flex; min-height: 685px; align-items: center; padding: 76px 0 65px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); align-items: center; gap: clamp(42px, 8vw, 98px); }
+    .availability { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 23px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #d6efae; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .availability::before { content: ''; width: 19px; height: 2px; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+    h1 { max-width: 690px; margin-bottom: 20px; font-size: clamp(42px, 5.6vw, 68px); line-height: 1.11; letter-spacing: -.065em; font-weight: 700; }
+    .gradient-text { color: transparent; background: linear-gradient(105deg, #c8f27c 4%, #d9f39e 52%, #ff9678 100%); background-clip: text; -webkit-background-clip: text; }
+    .hero-copy { max-width: 610px; margin-bottom: 27px; color: #adbacd; font-size: 16px; line-height: 1.8; }
+    .hero-copy strong { color: #e5ecf6; font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 29px; }
+    .button { display: inline-flex; min-height: 47px; align-items: center; justify-content: center; gap: 9px; padding: 0 17px; border: 1px solid transparent; border-radius: 9px; font-size: 13px; font-weight: 700; text-decoration: none; transition: transform .2s, background .2s, border-color .2s, box-shadow .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { border-color: #c8f27c; background: linear-gradient(110deg, #d2f590, #b2e26f); color: #152017; box-shadow: 0 9px 24px rgb(161 208 91 / 16%); }
+    .button-primary:hover { box-shadow: 0 12px 30px rgb(161 208 91 / 27%); }
+    .button-ghost { border-color: var(--border); background: rgb(16 27 48 / 72%); color: #e4ebf4; }
+    .button-ghost:hover { border-color: #53647d; background: var(--surface-2); }
+    .hero-socials { display: flex; align-items: center; gap: 9px; color: var(--dim); font-size: 11px; }
+    .hero-socials a { display: inline-flex; align-items: center; gap: 6px; color: #b3c0d3; text-decoration: none; }
+    .hero-socials a:hover { color: var(--cyan); }
+    .hero-socials svg { width: 15px; height: 15px; }
+    .social-sep { color: #526077; }
+    .portrait-stage { position: relative; width: min(100%, 398px); justify-self: end; isolation: isolate; }
+    .portrait-stage::before { content: ''; position: absolute; inset: 12% -12% 7% 9%; z-index: -1; border-radius: 50%; background: radial-gradient(circle, rgb(200 242 124 / 19%), rgb(255 137 107 / 9%) 46%, transparent 70%); filter: blur(18px); }
+    .portrait-frame { position: relative; overflow: hidden; aspect-ratio: 4 / 4.65; border: 1px solid rgb(200 242 124 / 29%); border-radius: 28px 28px 28px 8px; background: linear-gradient(145deg, #1b2a25, #0c1426 65%); box-shadow: 0 26px 80px rgb(0 0 0 / 42%), inset 0 0 0 5px rgb(255 255 255 / 2%); }
+    .portrait-frame::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 55%, rgb(7 13 27 / 60%)); }
+    .portrait { width: 100%; height: 100%; object-fit: cover; object-position: center 21%; }
+    .portrait-label { position: absolute; right: 17px; bottom: 16px; left: 17px; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .portrait-label strong { font: 600 12px 'Poppins', sans-serif; }
+    .portrait-label span { color: #c8d4e6; font-size: 10px; }
+    .floating-chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: 9px; padding: 10px 13px; border: 1px solid rgb(143 165 205 / 22%); border-radius: 12px; background: rgb(14 25 45 / 93%); box-shadow: 0 12px 30px rgb(0 0 0 / 32%); color: #dce7f6; font-size: 11px; font-weight: 600; backdrop-filter: blur(14px); }
+    .floating-chip svg { width: 16px; height: 16px; color: var(--blue); }
+    .chip-top { top: 12%; left: -54px; }
+    .chip-bottom { right: -34px; bottom: 13%; }
+    .hero-scroll { position: absolute; right: 50%; bottom: 21px; display: flex; align-items: center; gap: 9px; transform: translateX(50%); color: #71819a; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .hero-scroll::before { content: ''; width: 1px; height: 20px; background: linear-gradient(var(--blue), transparent); }
 
-  .tech-marquee {
-    position: relative;
-    overflow: hidden;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 20px 0;
-    background: var(--band-alt);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  }
-  .tech-marquee-track {
-    display: flex;
-    gap: 0;
-    width: max-content;
-    animation: marqueeScroll 55s linear infinite;
-  }
-  .tech-marquee-track:hover { animation-play-state: paused; }
-  .tech-marquee-track span {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--text-muted);
-    white-space: nowrap;
-    padding: 0 26px;
-    position: relative;
-    transition: color 0.3s ease;
-  }
-  .tech-marquee-track span:hover { color: var(--blue); }
-  .tech-marquee-track span::after {
-    content: "";
-    position: absolute;
-    right: -3px;
-    top: 50%;
-    width: 4px; height: 4px;
-    border-radius: 50%;
-    background: var(--blue);
-    transform: translateY(-50%);
-    opacity: 0.6;
-    animation: pulseDot 3s ease-in-out infinite;
-  }
-  @keyframes marqueeScroll {
-    to { transform: translateX(-50%); }
-  }
+    .tech-strip { border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); background: rgb(12 20 38 / 55%); }
+    .tech-strip-inner { display: flex; min-height: 74px; align-items: center; justify-content: space-between; gap: 25px; }
+    .tech-label { flex: none; color: #7788a1; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .tech-list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; }
+    .tech-list span { padding: 5px 10px; border: 1px solid rgb(103 126 163 / 16%); border-radius: 999px; background: rgb(19 32 54 / 70%); color: #a8b7cb; font-size: 10px; font-weight: 600; }
 
-  .stagger > * {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1),
-                transform 0.75s cubic-bezier(0.16,1,0.3,1);
-  }
-  .reveal.is-visible .stagger > * { opacity: 1; transform: translateY(0); }
-  .reveal.is-visible .stagger > *:nth-child(1)  { transition-delay: 0.06s; }
-  .reveal.is-visible .stagger > *:nth-child(2)  { transition-delay: 0.14s; }
-  .reveal.is-visible .stagger > *:nth-child(3)  { transition-delay: 0.22s; }
-  .reveal.is-visible .stagger > *:nth-child(4)  { transition-delay: 0.30s; }
-  .reveal.is-visible .stagger > *:nth-child(5)  { transition-delay: 0.38s; }
-  .reveal.is-visible .stagger > *:nth-child(6)  { transition-delay: 0.46s; }
-  .reveal.is-visible .stagger > *:nth-child(7)  { transition-delay: 0.54s; }
-  .reveal.is-visible .stagger > *:nth-child(8)  { transition-delay: 0.62s; }
-  .reveal.is-visible .stagger > *:nth-child(9)  { transition-delay: 0.70s; }
-  .reveal.is-visible .stagger > *:nth-child(10) { transition-delay: 0.78s; }
-  .reveal.is-visible .stagger > *:nth-child(11) { transition-delay: 0.86s; }
-  .reveal.is-visible .stagger > *:nth-child(12) { transition-delay: 0.94s; }
-  .reveal.is-visible .stagger > *:nth-child(13) { transition-delay: 1.02s; }
-  .reveal.is-visible .stagger > *:nth-child(14) { transition-delay: 1.10s; }
+    .section { position: relative; padding: 94px 0; }
+    .section-muted { background: linear-gradient(180deg, rgb(15 25 44 / 36%), rgb(10 17 31 / 30%)); border-top: 1px solid rgb(130 154 190 / 8%); border-bottom: 1px solid rgb(130 154 190 / 8%); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 33px; }
+    .section-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 11px; color: #d2efa0; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .section-kicker::before { content: ''; width: 17px; height: 1px; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+    h2 { max-width: 650px; margin-bottom: 0; font-size: clamp(31px, 4vw, 45px); line-height: 1.18; letter-spacing: -.05em; }
+    .section-intro { max-width: 420px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .project-card { position: relative; display: flex; min-height: 270px; flex-direction: column; overflow: hidden; padding: 24px 25px 21px; border: 1px solid var(--border-soft); border-radius: 15px; background: linear-gradient(145deg, rgb(18 31 53 / 96%), rgb(13 23 41 / 96%)); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 25px; width: 55px; height: 2px; background: linear-gradient(90deg, var(--blue), var(--cyan), transparent); opacity: .8; }
+    .project-card:hover { transform: translateY(-4px); border-color: #3c5e8e; box-shadow: 0 18px 44px rgb(0 0 0 / 23%), 0 0 0 1px rgb(77 141 255 / 8%); }
+    .project-card.featured { background: radial-gradient(ellipse at 92% 4%, rgb(200 242 124 / 8%), transparent 42%), linear-gradient(145deg, #19251e, #0d1729 80%); }
+    .project-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 21px; }
+    .project-no { color: #7586a0; font: 600 10px 'Inter', sans-serif; letter-spacing: .12em; }
+    .project-type { padding: 5px 9px; border: 1px solid rgb(200 242 124 / 22%); border-radius: 999px; background: rgb(200 242 124 / 7%); color: #d2efa0; font-size: 9px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .project-card h3 { margin-bottom: 9px; font-size: 18px; line-height: 1.4; letter-spacing: -.03em; }
+    .project-card p { margin-bottom: 19px; color: #9caec4; font-size: 12px; line-height: 1.75; }
+    .project-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-top: auto; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { padding: 4px 8px; border: 1px solid rgb(120 143 180 / 17%); border-radius: 6px; background: rgb(7 14 27 / 36%); color: #a7b7cc; font-size: 9px; font-weight: 600; }
+    .text-link { display: inline-flex; flex: none; align-items: center; gap: 6px; color: #d2efa0; font-size: 10px; font-weight: 700; text-decoration: none; }
+    .text-link:hover { color: var(--cyan); }
+    .status-note { display: flex; align-items: flex-start; gap: 8px; margin: -3px 0 15px; color: #d8b96b; font-size: 10px; line-height: 1.5; }
+    .status-note::before { content: ''; width: 6px; height: 6px; flex: none; margin-top: 4px; border-radius: 50%; background: #f3bf4e; }
 
-  .approach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .approach-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 30px;
-    position: relative;
-    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s ease;
-    overflow: hidden;
-  }
-  .approach-card::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, var(--blue), var(--purple));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    pointer-events: none;
-  }
-  .approach-card::after {
-    content: "";
-    position: absolute;
-    width: 240px; height: 240px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(79,140,255,0.14), transparent 70%);
-    left: var(--mx);
-    top: var(--my);
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .approach-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -24px rgba(79,140,255,0.55); }
-  .approach-card:hover::before { opacity: 1; }
-  .approach-card:hover::after { opacity: 1; }
-  .approach-card > * { position: relative; z-index: 1; }
+    .skills-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 8vw, 100px); }
+    .skills-copy { max-width: 380px; margin: 15px 0 0; color: var(--muted); font-size: 14px; }
+    .skills-copy strong { color: #e5edf8; font-weight: 600; }
+    .skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .skill-card { padding: 19px 19px 18px; border: 1px solid var(--border-soft); border-radius: 12px; background: rgb(15 27 47 / 79%); }
+    .skill-icon { display: grid; width: 31px; height: 31px; place-items: center; margin-bottom: 12px; border: 1px solid rgb(200 242 124 / 23%); border-radius: 9px 9px 9px 3px; background: rgb(200 242 124 / 9%); color: #d7f69d; font: 700 12px 'Poppins', sans-serif; }
+    .skill-card h3 { margin-bottom: 5px; font-size: 13px; }
+    .skill-card p { margin: 0; color: #91a2ba; font-size: 10px; line-height: 1.7; }
+    .security-callout { display: flex; align-items: center; gap: 15px; margin-top: 15px; padding: 16px 18px; border: 1px solid rgb(255 137 107 / 19%); border-radius: 12px 12px 12px 3px; background: linear-gradient(110deg, rgb(255 137 107 / 8%), rgb(200 242 124 / 4%)); }
+    .security-icon { display: grid; width: 37px; height: 37px; flex: none; place-items: center; border-radius: 10px 10px 10px 3px; background: rgb(255 137 107 / 12%); color: #ffac94; }
+    .security-icon svg { width: 18px; height: 18px; }
+    .security-callout strong { display: block; margin-bottom: 2px; font-size: 11px; }
+    .security-callout p { margin: 0; color: #9eacc1; font-size: 10px; }
 
-  .approach-icon {
-    width: 46px; height: 46px;
-    border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 20px;
-    margin-bottom: 18px;
-    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), background 0.3s ease;
-  }
-  .approach-card:hover .approach-icon { transform: rotate(-8deg) scale(1.1); }
-  .icon-blue { background: var(--blue-soft); color: var(--blue); }
-  .icon-purple { background: var(--purple-soft); color: var(--purple); }
-  .icon-orange { background: var(--orange-soft); color: var(--orange); }
-  .icon-teal { background: var(--teal-soft); color: var(--teal); }
+    .journey-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .journey-card { display: grid; grid-template-columns: 85px 1fr; gap: 14px; padding: 18px 19px; border: 1px solid var(--border-soft); border-radius: 11px; background: rgb(13 23 41 / 78%); }
+    .journey-date { padding-top: 2px; color: #ff9a7f; font-size: 10px; font-weight: 700; }
+    .journey-card h3 { margin: 0 0 4px; font-size: 12px; line-height: 1.55; }
+    .journey-card p { margin: 0; color: #91a2b9; font-size: 10px; line-height: 1.6; }
 
-  .approach-card h3 { font-size: 17px; margin-bottom: 9px; }
-  .approach-card p { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
-  .mini-check { list-style: none; }
-  .mini-check li {
-    font-size: 13px;
-    color: var(--text-muted);
-    display: flex; align-items: center; gap: 8px;
-    margin-bottom: 7px;
-  }
-  .mini-check .check-icon { width: 15px; height: 15px; font-size: 9px; }
-
-  @media (max-width: 900px) { .approach-grid { grid-template-columns: 1fr; } }
-
-  .tech-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 14px;
-  }
-  .tech-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), border-color 0.3s ease, box-shadow 0.3s ease;
-    position: relative;
-    overflow: hidden;
-  }
-  .tech-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at var(--mx) var(--my), rgba(79,140,255,0.18), transparent 60%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-  }
-  .tech-card:hover {
-    transform: translateY(-8px) scale(1.05);
-    border-color: var(--blue);
-    box-shadow: 0 18px 34px -16px rgba(79,140,255,0.6);
-  }
-  .tech-card:hover::before { opacity: 1; }
-  .tech-card:hover .tech-mark { transform: rotate(-8deg) scale(1.15); }
-  .tech-mark {
-    width: 42px; height: 42px;
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Sora', sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
-    animation: floatIcon 4s ease-in-out infinite;
-    animation-delay: calc(var(--i, 0) * 0.2s);
-    position: relative;
-    z-index: 1;
-  }
-  @keyframes floatIcon {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
-  }
-  .tech-name {
-    font-size: 12.5px;
-    font-weight: 500;
-    text-align: center;
-    color: var(--text-muted);
-    line-height: 1.3;
-    position: relative;
-    z-index: 1;
-  }
-  @media (max-width: 900px) { .tech-grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 520px) { .tech-grid { grid-template-columns: repeat(2, 1fr); } }
-
-  .expertise-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-  .expertise-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 26px;
-    transition: border-color 0.3s ease, transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease;
-    position: relative;
-    overflow: hidden;
-  }
-  .expertise-card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0;
-    width: 3px;
-    height: 100%;
-    background: linear-gradient(180deg, var(--blue), var(--purple), var(--teal));
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
-  }
-  .expertise-card:hover {
-    border-color: var(--border-2);
-    transform: translateY(-4px);
-    box-shadow: 0 18px 34px -18px rgba(79,140,255,0.4);
-  }
-  .expertise-card:hover::before { transform: scaleY(1); }
-  .expertise-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-  .expertise-head h3 { font-size: 16.5px; }
-  .expertise-head span.sub {
-    display: block;
-    font-size: 12.5px;
-    color: var(--text-muted);
-    font-weight: 400;
-    margin-top: 2px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    letter-spacing: 0;
-  }
-  .expertise-list { list-style: none; }
-  .expertise-list li {
-    font-size: 13.5px;
-    color: var(--text-muted);
-    padding: 8px 0;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    transition: color 0.25s ease, padding-left 0.25s ease;
-  }
-  .expertise-list li:hover { color: var(--text); padding-left: 6px; }
-  .expertise-list li:last-child { border-bottom: none; padding-bottom: 0; }
-  .expertise-list li::before {
-    content: "";
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    background: var(--blue);
-    flex-shrink: 0;
-    transition: box-shadow 0.3s ease, background 0.3s ease;
-  }
-  .expertise-list li:hover::before {
-    background: var(--purple);
-    box-shadow: 0 0 0 4px rgba(176,107,255,0.2);
-  }
-  @media (max-width: 700px) { .expertise-grid { grid-template-columns: 1fr; } }
-
-  .filter-row {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin-bottom: 40px;
-    flex-wrap: wrap;
-  }
-  .filter-btn {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    font-size: 13.5px;
-    font-weight: 500;
-    padding: 9px 20px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    font-family: inherit;
-    position: relative;
-    overflow: hidden;
-  }
-  .filter-btn::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle, rgba(79,140,255,0.3), transparent 70%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-  .filter-btn.active {
-    background: linear-gradient(135deg, var(--blue), var(--purple));
-    color: #fff;
-    border-color: transparent;
-    box-shadow: 0 8px 20px -10px rgba(79,140,255,0.8);
-    transform: scale(1.04);
-  }
-  .filter-btn:not(.active):hover { border-color: var(--blue); color: var(--text); transform: translateY(-2px); }
-
-  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  .project {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    position: relative;
-    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1),
-                opacity 0.35s ease,
-                border-color 0.3s ease,
-                box-shadow 0.3s ease;
-    will-change: transform;
-    transform-style: preserve-3d;
-  }
-  .project.hidden { display: none; }
-  .project.fading { opacity: 0; transform: scale(0.96) !important; pointer-events: none; }
-  .project::after {
-    content: "";
-    position: absolute;
-    top: 0; left: -70%;
-    width: 45%; height: 100%;
-    background: linear-gradient(115deg, transparent, rgba(255,255,255,0.1), transparent);
-    transform: skewX(-15deg);
-    transition: left 0.8s ease;
-    pointer-events: none;
-  }
-  .project:hover::after { left: 130%; }
-  .project:hover {
-    border-color: var(--border-2);
-    box-shadow: 0 22px 44px -22px rgba(79,140,255,0.55);
-  }
-
-  .project-banner {
-    height: 92px;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    padding: 14px 18px;
-    position: relative;
-    overflow: hidden;
-  }
-  .banner-web { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
-  .banner-mobile { background: linear-gradient(135deg, #134e4a, #22d3c5); }
-  .banner-security { background: linear-gradient(135deg, #581c87, #b06bff); }
-  .banner-progress { background: linear-gradient(135deg, #92400e, #f59e0b); }
-  .banner-web::before,
-  .banner-mobile::before,
-  .banner-security::before,
-  .banner-progress::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      radial-gradient(circle at 20% 30%, rgba(255,255,255,0.22), transparent 40%),
-      radial-gradient(circle at 80% 80%, rgba(255,255,255,0.14), transparent 40%);
-    pointer-events: none;
-    animation: bannerShine 5s ease-in-out infinite;
-  }
-  @keyframes bannerShine {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.6; }
-  }
-  .project-tag {
-    position: relative;
-    background: rgba(255,255,255,0.2);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 4px 11px;
-    border-radius: 999px;
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba(255,255,255,0.2);
-    transition: transform 0.3s ease;
-  }
-  .project:hover .project-tag { transform: translateX(4px); }
-  .project-bar {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    position: absolute;
-    bottom: 12px;
-    left: 18px;
-  }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.55); }
-  .dot:nth-child(1) { animation: pulseDot 2.2s ease-in-out infinite; }
-  .dot:nth-child(2) { animation: pulseDot 2.2s ease-in-out infinite 0.4s; }
-  .dot:nth-child(3) { animation: pulseDot 2.2s ease-in-out infinite 0.8s; }
-
-  .project-body { padding: 22px 22px 24px; }
-  .project-title {
-    font-size: 17px;
-    margin-bottom: 14px;
-    line-height: 1.35;
-    transition: color 0.25s ease;
-  }
-  .project:hover .project-title { color: var(--blue); }
-  .pblock { margin-bottom: 11px; }
-  .pblock-label {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-    font-family: 'JetBrains Mono', monospace;
-  }
-  .pblock-label.probleme { color: #f87171; }
-  .pblock-label.solution { color: var(--blue); }
-  .pblock-label.resultat { color: var(--green); }
-  .pblock-text { font-size: 13.5px; color: var(--text-muted); line-height: 1.65; }
-
-  .project-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 18px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; }
-  .stack-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    padding: 3px 9px;
-    border-radius: 5px;
-    background: var(--surface-2);
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-    transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
-  }
-  .stack-tag:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
-  .project-link {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--blue);
-    text-decoration: none;
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: gap 0.25s ease, color 0.2s ease;
-  }
-  .project-link:hover { gap: 10px; }
-  .project-link svg { flex-shrink: 0; }
-
-  @media (max-width: 780px) { .projects-grid { grid-template-columns: 1fr; } }
-
-  .security-box {
-    display: flex;
-    gap: 24px;
-    align-items: center;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 32px;
-    flex-wrap: wrap;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-  }
-  .security-box:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -22px rgba(176,107,255,0.5); }
-  .security-box::before {
-    content: "";
-    position: absolute;
-    top: -100px; right: -100px;
-    width: 300px; height: 300px;
-    background: radial-gradient(circle, rgba(176,107,255,0.24), transparent 70%);
-    pointer-events: none;
-    animation: glowPulse 4s ease-in-out infinite;
-  }
-  @keyframes glowPulse {
-    0%, 100% { opacity: 0.7; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.15); }
-  }
-  .security-badge {
-    width: 62px; height: 62px;
-    border-radius: 14px;
-    background: var(--purple-soft);
-    border: 1px solid rgba(176,107,255,0.3);
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    color: var(--purple);
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 700;
-    font-size: 14px;
-    position: relative;
-    z-index: 1;
-    animation: floatIcon 4s ease-in-out infinite;
-  }
-  .security-text { position: relative; z-index: 1; }
-  .security-text h3 { font-size: 17px; margin-bottom: 7px; }
-  .security-text p { color: var(--text-muted); font-size: 14.5px; }
-
-  .timeline { position: relative; padding-left: 32px; max-width: 720px; }
-  .timeline::before {
-    content: "";
-    position: absolute;
-    left: 5px; top: 6px; bottom: 6px;
-    width: 1px;
-    background: var(--border);
-  }
-  .timeline-progress {
-    position: absolute;
-    left: 5px; top: 6px;
-    width: 1px;
-    height: calc(100% - 12px);
-    background: linear-gradient(180deg, var(--blue), var(--purple));
-    transform-origin: top;
-    transform: scaleY(0);
-    transition: transform 0.1s linear;
-    will-change: transform;
-    box-shadow: 0 0 12px rgba(79,140,255,0.7);
-  }
-  .tl-item {
-    position: relative;
-    padding-bottom: 32px;
-    opacity: 0;
-    transform: translateX(-30px);
-    transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
-  }
-  .tl-item:last-child { padding-bottom: 0; }
-  .tl-item.is-visible { opacity: 1; transform: translateX(0); }
-  .tl-item:nth-child(2) { transition-delay: 0.05s; }
-  .tl-item:nth-child(3) { transition-delay: 0.10s; }
-  .tl-item:nth-child(4) { transition-delay: 0.15s; }
-  .tl-item:nth-child(5) { transition-delay: 0.20s; }
-  .tl-item:nth-child(6) { transition-delay: 0.25s; }
-  .tl-item::before {
-    content: "";
-    position: absolute;
-    left: -32px; top: 6px;
-    width: 11px; height: 11px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 2px solid var(--blue);
-    transition: box-shadow 0.4s ease, background 0.4s ease, transform 0.4s ease;
-  }
-  .tl-item.is-visible::before {
-    background: var(--blue);
-    box-shadow: 0 0 0 6px var(--blue-soft);
-    transform: scale(1.15);
-    animation: dotBounce 1.6s ease-in-out infinite 0.5s;
-  }
-  @keyframes dotBounce {
-    0%, 100% { box-shadow: 0 0 0 6px var(--blue-soft); }
-    50% { box-shadow: 0 0 0 10px rgba(79,140,255,0.05); }
-  }
-  .tl-date {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--blue);
-    margin-bottom: 5px;
-    letter-spacing: 0.02em;
-  }
-  .tl-title { font-size: 15.5px; font-weight: 600; margin-bottom: 3px; }
-  .tl-sub { font-size: 13.5px; color: var(--text-muted); }
-
-  .contact-banner {
-    position: relative;
-    background: linear-gradient(125deg, var(--blue-dark), var(--blue) 55%, var(--purple));
-    background-size: 200% 200%;
-    border-radius: 20px;
-    padding: 56px 36px;
-    text-align: center;
-    overflow: hidden;
-    margin-bottom: 26px;
-    box-shadow: 0 30px 60px -30px rgba(79,140,255,0.7);
-    animation: bannerGradient 10s ease-in-out infinite;
-  }
-  @keyframes bannerGradient {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
-  .contact-banner::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      radial-gradient(circle at 15% 20%, rgba(255,255,255,0.2), transparent 35%),
-      radial-gradient(circle at 85% 80%, rgba(255,255,255,0.15), transparent 40%);
-    pointer-events: none;
-    animation: bannerShine 6s ease-in-out infinite;
-  }
-  .contact-banner-glow {
-    position: absolute;
-    width: 340px; height: 340px;
-    background: radial-gradient(circle, rgba(255,255,255,0.28), transparent 70%);
-    top: -160px; right: -90px;
-    pointer-events: none;
-    animation: glowPulse 5s ease-in-out infinite;
-  }
-  .contact-banner h2 {
-    position: relative;
-    z-index: 1;
-    color: #fff;
-    font-size: 28px;
-    margin-bottom: 12px;
-    letter-spacing: -0.02em;
-  }
-  .contact-banner p {
-    position: relative;
-    z-index: 1;
-    color: rgba(255,255,255,0.9);
-    font-size: 15.5px;
-    margin-bottom: 28px;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .contact-banner .btn-white {
-    position: relative;
-    z-index: 1;
-    background: #fff;
-    color: var(--blue-dark);
-    border: none;
-  }
-  .contact-banner .btn-white:hover { box-shadow: 0 14px 30px -12px rgba(0,0,0,0.5); transform: translateY(-3px); }
-
-  .contact-form {
-    position: relative;
-    z-index: 1;
-    max-width: 520px;
-    margin: 0 auto;
-    text-align: left;
-  }
-  .form-row { display: flex; gap: 12px; margin-bottom: 12px; }
-  .contact-form input, .contact-form textarea {
-    width: 100%;
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 10px;
-    padding: 13px 15px;
-    color: #fff;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 14px;
-    resize: vertical;
-    transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.3s ease, transform 0.25s ease;
-  }
-  .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(255,255,255,0.68); }
-  .contact-form input:focus, .contact-form textarea:focus {
-    outline: none;
-    border-color: #fff;
-    background: rgba(255,255,255,0.22);
-    box-shadow: 0 0 0 4px rgba(255,255,255,0.12);
-    transform: translateY(-2px);
-  }
-  .contact-form textarea { margin-bottom: 16px; }
-  .contact-form button { width: 100%; justify-content: center; }
-  @media (max-width: 560px) { .form-row { flex-direction: column; } }
-
-  .contact-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-  .contact-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 22px;
-    text-decoration: none;
-    color: var(--text);
-    text-align: left;
-    transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), border-color 0.3s ease, box-shadow 0.3s ease;
-    position: relative;
-    overflow: hidden;
-  }
-  .contact-card::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, var(--blue), var(--purple));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-  }
-  .contact-card:hover {
-    transform: translateY(-6px);
-    border-color: transparent;
-    box-shadow: 0 20px 40px -20px rgba(79,140,255,0.55);
-  }
-  .contact-card:hover::before { opacity: 1; }
-  .contact-card-icon {
-    width: 42px; height: 42px;
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px;
-    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
-  }
-  .contact-card:hover .contact-card-icon { transform: rotate(-10deg) scale(1.12); }
-  .contact-card-label {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-weight: 600;
-  }
-  .contact-card-value {
-    font-size: 14px;
-    font-weight: 600;
-    word-break: break-word;
-    line-height: 1.4;
-  }
-  @media (max-width: 700px) {
-    .contact-cards { grid-template-columns: 1fr; }
-    .contact-banner h2 { font-size: 22px; }
-    .contact-banner { padding: 44px 22px; }
-  }
-
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 56px 0 32px;
-    background: rgba(7, 11, 20, 0.4);
-    position: relative;
-    z-index: 2;
-  }
-  html[data-theme="light"] footer { background: rgba(246, 248, 252, 0.6); }
-
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr;
-    gap: 40px;
-    margin-bottom: 36px;
-  }
-  .footer-brand p {
-    color: var(--text-muted);
-    font-size: 13.5px;
-    margin-top: 12px;
-    max-width: 280px;
-    line-height: 1.65;
-  }
-  .footer-col h4 {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-    margin-bottom: 16px;
-    font-weight: 600;
-  }
-  .footer-col a, .footer-col p {
-    display: block;
-    font-size: 13.5px;
-    color: var(--text-muted);
-    text-decoration: none;
-    margin-bottom: 10px;
-    transition: color 0.25s ease, padding-left 0.25s ease;
-  }
-  .footer-col a:hover { color: var(--blue); padding-left: 4px; }
-
-  .social-row {
-    display: flex;
-    gap: 10px;
-    padding: 30px 0;
-    border-top: 1px solid var(--border);
-    flex-wrap: wrap;
-  }
-  .social-icon {
-    width: 40px; height: 40px;
-    border-radius: 10px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    display: flex; align-items: center; justify-content: center;
-    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
-  }
-  .social-icon:hover {
-    transform: translateY(-4px) rotate(-6deg);
-    border-color: var(--blue);
-    color: var(--blue);
-    background: var(--blue-soft);
-    box-shadow: 0 10px 22px -12px rgba(79,140,255,0.7);
-  }
-
-  .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 26px;
-    border-top: 1px solid var(--border);
-    font-size: 12.5px;
-    color: var(--text-muted);
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  @media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes floatY {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-
-  .hero-eyebrow, .hero-desc, .check-list, .cta-row {
-    opacity: 0;
-    animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
-  }
-  .hero-eyebrow { animation-delay: 0.05s; }
-  .hero-desc    { animation-delay: 0.55s; }
-  .check-list   { animation-delay: 0.70s; }
-  .cta-row      { animation-delay: 0.85s; }
-
-  .hero-photo-frame { opacity: 0; animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.3s forwards; }
-  .float-chip-1 { animation: floatY 4s ease-in-out infinite 0.6s; }
-  .float-chip-2 { animation: floatY 4.6s ease-in-out infinite reverse 0.8s; }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(48px);
-    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1),
-                transform 0.9s cubic-bezier(0.16,1,0.3,1);
-  }
-  .reveal.is-visible { opacity: 1; transform: translateY(0); }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.001ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.001ms !important;
+    .contact-section { padding: 80px 0; }
+    .contact-panel { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 35px; overflow: hidden; padding: 38px 42px; border: 1px solid rgb(200 242 124 / 24%); border-radius: 18px 18px 18px 5px; background: radial-gradient(ellipse at 90% 0%, rgb(255 137 107 / 12%), transparent 43%), linear-gradient(120deg, #15231d, #10182c 75%); }
+    .contact-panel::after { content: ''; position: absolute; top: -115px; right: 23%; width: 260px; height: 260px; border: 1px solid rgb(200 242 124 / 10%); border-radius: 50%; box-shadow: 0 0 0 32px rgb(200 242 124 / 3%), 0 0 0 64px rgb(255 137 107 / 3%); pointer-events: none; }
+    .contact-copy { position: relative; z-index: 1; }
+    .contact-copy .section-kicker { margin-bottom: 8px; }
+    .contact-copy h2 { margin-bottom: 8px; font-size: clamp(27px, 3.6vw, 38px); }
+    .contact-copy p { margin: 0; color: #a8b8cc; font-size: 12px; }
+    .contact-actions { position: relative; z-index: 1; display: flex; flex: none; flex-direction: column; align-items: stretch; gap: 9px; }
+    .contact-actions .button { min-width: 245px; }
+    .contact-phone { color: #9cb1cb; font-size: 10px; text-align: center; text-decoration: none; }
+    .contact-phone:hover { color: var(--cyan); }
+    footer { padding: 21px 0 25px; border-top: 1px solid var(--border-soft); color: #76869e; font-size: 10px; }
+    .site-footer { padding: 52px 0 0; border-top: 1px solid var(--border-soft); background: #070b14; }
+    .footer-main { display: grid; grid-template-columns: 1.25fr .7fr 1fr; gap: clamp(30px, 7vw, 92px); padding-bottom: 37px; }
+    .footer-brand-top { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; }
+    .footer-brand-top .brand-mark { width: 40px; height: 40px; }
+    .footer-signature { color: var(--text); font: 700 13px 'Poppins', sans-serif; letter-spacing: .015em; }
+    .footer-description { max-width: 310px; margin-bottom: 18px; color: #8999ae; font-size: 11px; line-height: 1.8; }
+    .footer-socials { display: flex; gap: 8px; }
+    .footer-social { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid var(--border-soft); border-radius: 9px; background: #0d1524; color: #aab8ca; transition: border-color .2s, color .2s, transform .2s; }
+    .footer-social:hover { transform: translateY(-2px); border-color: var(--cyan); color: var(--cyan); }
+    .footer-social svg { width: 16px; height: 16px; }
+    .footer-column h2 { margin: 2px 0 15px; color: #e5edf7; font: 600 11px 'Inter', sans-serif; letter-spacing: .09em; text-transform: uppercase; }
+    .footer-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .footer-list a, .footer-list li { display: flex; align-items: center; gap: 9px; color: #91a0b4; font-size: 11px; text-decoration: none; transition: color .2s; }
+    .footer-list a:hover { color: #d5f2a0; }
+    .footer-list svg { width: 15px; height: 15px; flex: none; color: #c8f27c; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 0 19px; border-top: 1px solid var(--border-soft); color: #6f7d91; font-size: 9px; }
+    .footer-bottom p { margin: 0; }
+    .back-top { display: inline-flex; align-items: center; gap: 6px; color: #8f9eb2; text-decoration: none; }
+    .back-top:hover { color: #d5f2a0; }
+    .back-top svg { width: 13px; height: 13px; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    @media (max-width: 900px) {
+      .nav-shell { gap: 13px; }
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: 10px; }
+      .nav-cta { padding-inline: 11px; font-size: 10px; }
+      .hero { min-height: 700px; }
+      .hero-grid { gap: 44px; }
+      .chip-top { left: -24px; }
+      .chip-bottom { right: -20px; }
     }
-    .reveal, .hero-eyebrow, h1.name .word, .hero-desc, .check-list, .cta-row, .hero-photo-frame,
-    .stagger > *, .tl-item { opacity: 1; transform: none; }
-    .cursor-spotlight { display: none; }
-  }
-
-  #preloader {
-    position: fixed;
-    inset: 0;
-    z-index: 999;
-    background: var(--bg);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 24px;
-    transition: opacity 0.6s ease, visibility 0.6s ease;
-  }
-  #preloader.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-  .preloader-mark {
-    position: relative;
-    width: 78px; height: 78px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .preloader-mark .ring {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 3px solid var(--border);
-    border-top-color: var(--blue);
-    border-right-color: var(--purple);
-    animation: spinRing 1s linear infinite;
-  }
-  .preloader-mark .core {
-    width: 42px; height: 42px;
-    display: flex; align-items: center; justify-content: center;
-    animation: pulseCore 1.6s ease-in-out infinite;
-  }
-  @keyframes spinRing { to { transform: rotate(360deg); } }
-  @keyframes pulseCore { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.9); } }
-
-  .preloader-text {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12.5px;
-    color: var(--text-muted);
-    letter-spacing: 0.04em;
-  }
-  .preloader-bar {
-    width: 170px; height: 3px;
-    background: var(--border);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .preloader-bar-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--blue), var(--purple));
-    border-radius: 999px;
-    animation: fillBar 1.4s ease forwards;
-  }
-  @keyframes fillBar { to { width: 100%; } }
-
-  body.is-loading { overflow: hidden; }
-
-  .services-grid { grid-template-columns: repeat(3, 1fr); }
-  @media (max-width: 900px) { .services-grid { grid-template-columns: 1fr; } }
-
-  html[data-theme="light"] .project-banner.banner-web { background: linear-gradient(135deg, #1e40af, #3b82f6); }
-  html[data-theme="light"] .project-banner.banner-mobile { background: linear-gradient(135deg, #0f766e, #14b8a6); }
-</style>
+    @media (max-width: 700px) {
+      .wrap { width: min(var(--max), calc(100% - 36px)); }
+      .site-nav { top: 0; width: 100%; }
+      .nav-shell { width: min(var(--max), calc(100% - 36px)); min-height: 60px; justify-content: space-between; padding: 6px 0; }
+      .brand-mark { width: 42px; height: 38px; }
+      .nav-divider, .nav-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { position: absolute; top: calc(100% + 8px); right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 9px 16px 14px; border: 1px solid var(--border); border-radius: 17px; background: rgb(12 20 38 / 97%); box-shadow: 0 18px 44px rgb(0 0 0 / 40%); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { display: block; padding: 10px 4px; font-size: 12px; }
+      .hero { min-height: auto; padding: 64px 0 50px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-copy { max-width: 600px; font-size: 14px; }
+      h1 { font-size: clamp(40px, 10vw, 58px); }
+      .portrait-stage { width: min(76%, 350px); justify-self: center; }
+      .chip-top { left: -30px; }
+      .chip-bottom { right: -25px; }
+      .hero-scroll { display: none; }
+      .tech-strip-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 10px; padding-block: 17px; }
+      .tech-list { justify-content: flex-start; }
+      .section { padding: 68px 0; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+      .section-intro { max-width: 580px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 245px; }
+      .skills-layout { grid-template-columns: 1fr; gap: 27px; }
+      .skills-copy { max-width: 550px; }
+      .contact-panel { align-items: flex-start; flex-direction: column; padding: 29px 25px; }
+      .contact-actions { width: 100%; }
+      .contact-actions .button { min-width: 0; }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 480px) {
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .hero-socials { flex-wrap: wrap; }
+      .portrait-stage { width: 80%; }
+      .floating-chip { padding: 8px 10px; font-size: 9px; }
+      .chip-top { left: -25px; }
+      .chip-bottom { right: -22px; }
+      .skill-grid, .journey-grid { grid-template-columns: 1fr; }
+      .journey-card { grid-template-columns: 76px 1fr; padding: 16px; }
+      .project-card { padding: 21px; }
+      .project-bottom { align-items: flex-start; flex-direction: column; }
+      .footer-bottom { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
 </head>
-<body class="is-loading">
-
-<div id="preloader">
-  <div class="preloader-mark">
-    <div class="ring"></div>
-    <div class="core">
-      <svg width="42" height="42" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="preloaderGrad" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#4f8cff"/>
-            <stop offset="1" stop-color="#b06bff"/>
-          </linearGradient>
-        </defs>
-        <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#preloaderGrad)"/>
-        <path d="M12 27V13.6L14.3 13.6L23.2 24.4V13.6H25.6V27H23.4L14.4 16V27H12Z" fill="white" fill-opacity="0.96"/>
-        <circle cx="31.5" cy="9.5" r="2.2" fill="white" fill-opacity="0.85"/>
-      </svg>
-    </div>
-  </div>
-  <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
-  <div class="preloader-text">chargement du portfolio…</div>
-</div>
-
-<div class="cursor-spotlight" id="cursorSpotlight"></div>
-
-<div class="scroll-progress"><div class="scroll-progress-fill" id="scrollFill"></div></div>
-
-<nav class="topnav" id="topnav">
-  <div class="nav-inner">
-    <a href="#top" class="nav-logo" aria-label="Nadège Tovihouande — Accueil">
-      <span class="nav-logo-mark">
-        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="logoGrad" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#4f8cff"/>
-              <stop offset="1" stop-color="#b06bff"/>
-            </linearGradient>
-          </defs>
-          <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#logoGrad)"/>
-          <rect x="1" y="1" width="38" height="38" rx="11" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-          <path d="M12 27V13.6L14.3 13.6L23.2 24.4V13.6H25.6V27H23.4L14.4 16V27H12Z" fill="white" fill-opacity="0.96"/>
-          <circle cx="31.5" cy="9.5" r="2.2" fill="white" fill-opacity="0.85"/>
-        </svg>
-      </span>
-      <span class="nav-logo-name">Nadège TOVIHOUANDE</span>
-    </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#top" data-target="top">Accueil</a></li>
-      <li><a href="#skills" data-target="skills">Compétences</a></li>
-      <li><a href="#projects" data-target="projects">Projets</a></li>
-      <li><a href="#path" data-target="path">Parcours</a></li>
-    </ul>
-    <div class="nav-right">
-      <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">🌙</button>
-      <a href="Cv_nadegetovihouande.pdf" download class="nav-cv">📄 CV</a>
-      <a href="#contact" class="nav-cta"><span>Me contacter</span></a>
-      <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</nav>
-
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#top">Accueil</a>
-  <a href="#skills">Compétences</a>
-  <a href="#projects">Projets</a>
-  <a href="#path">Parcours</a>
-  <a href="#contact">Contact</a>
-  <a href="Cv_nadegetovihouande.pdf" download>📄 Télécharger mon CV</a>
-  <a href="#contact" class="mm-cta">Me contacter</a>
-</div>
-
-<main>
-
-<!-- ============ HERO ============ -->
-<header class="hero" id="top">
-  <canvas id="heroCanvas"></canvas>
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-text-col">
-        <span class="hero-eyebrow">
-          <span class="hero-eyebrow-dot"></span>
-          Disponible · Cotonou, Bénin
-        </span>
-        <h1 class="name" id="heroName">Je transforme des idées en <span class="accent">applications concrètes</span>, fiables et sécurisées.</h1>
-        <p class="hero-desc">
-          Développeuse Full-Stack basée à Cotonou. Je conçois des applications web et mobiles qui répondent à de vrais
-          besoins : <strong>gestion de projets, e-commerce multi-vendeurs, organisation d'événements</strong> — et j'apprends
-          à les rendre plus sûres grâce à la cybersécurité offensive.
-        </p>
-        <ul class="check-list">
-          <li><span class="check-icon">✓</span>Des applications livrées de bout en bout, pas juste des prototypes</li>
-          <li><span class="check-icon">✓</span>Déploiement et mise en production des applications</li>
-          <li><span class="check-icon">✓</span>Une pratique active de la sécurité offensive</li>
-        </ul>
-        <div class="cta-row">
-          <a class="btn btn-primary magnetic" href="#projects"><span>Voir mes projets →</span></a>
-          <a class="btn btn-outline magnetic" href="https://github.com/Chariane" target="_blank" rel="noopener"><span>Voir mon GitHub</span></a>
-        </div>
-      </div>
-      <div class="hero-photo-frame" id="heroPhoto">
-        <div class="hero-photo-fallback" aria-hidden="true"><span>NT</span></div>
-        <img src="Ma_photo.jpg" alt="Photo de Nadège Tovihouande" class="hero-photo-img" onerror="this.classList.add('img-failed')">
-        <div class="float-chip float-chip-1"><span class="float-chip-icon">⌨</span>Full-Stack</div>
-        <div class="float-chip float-chip-2"><span class="float-chip-icon">🛡</span>Cybersécurité</div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<!-- ============ STATS + MARQUEE ============ -->
-<section id="stats" class="section-full band-base reveal" style="padding: 0;">
-  <div class="wrap">
-    <div class="stats-bar stagger">
-      <div class="stat"><div class="stat-num" data-target="5">+0</div><div class="stat-label">Projets réalisés</div></div>
-      <div class="stat"><div class="stat-num" data-target="2">+0</div><div class="stat-label">Stages en entreprise</div></div>
-      <div class="stat"><div class="stat-num" data-target="13">+0</div><div class="stat-label">Technologies maîtrisées</div></div>
-    </div>
-  </div>
-  <div class="tech-marquee" aria-hidden="true">
-    <div class="tech-marquee-track">
-      <span>React</span><span>Next.js</span><span>TypeScript</span><span>FastAPI</span><span>Python</span><span>Flutter</span><span>Dart</span><span>Laravel</span><span>PHP</span><span>PostgreSQL</span><span>Java</span><span>C / C++</span><span>Docker</span><span>Tailwind</span><span>Git & GitHub</span><span>Machine Learning</span>
-      <span>React</span><span>Next.js</span><span>TypeScript</span><span>FastAPI</span><span>Python</span><span>Flutter</span><span>Dart</span><span>Laravel</span><span>PHP</span><span>PostgreSQL</span><span>Java</span><span>C / C++</span><span>Docker</span><span>Tailwind</span><span>Git & GitHub</span><span>Machine Learning</span>
-    </div>
-  </div>
-</section>
-
-<!-- ============ APPROACH ============ -->
-<section id="approach" class="section-full band-alt reveal">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-eyebrow" data-num="01">Ce que ça change concrètement</div>
-      <h2 class="section-title">Comment mon travail peut <span class="accent">vous aider</span></h2>
-      <p class="section-sub">Je ne me contente pas d'écrire du code, je construis des outils qui résolvent de vrais problèmes.</p>
-    </div>
-    <div class="approach-grid stagger">
-      <div class="approach-card tilt-card">
-        <div class="approach-icon icon-blue">⚙</div>
-        <h3>Des outils qui font gagner du temps</h3>
-        <p>Je conçois des applications qui automatisent des tâches répétitives et centralisent l'information : moins de friction, plus d'efficacité au quotidien.</p>
-        <ul class="mini-check">
-          <li><span class="check-icon">✓</span>API REST avec FastAPI</li>
-          <li><span class="check-icon">✓</span>Interfaces React & Flutter</li>
-        </ul>
-      </div>
-      <div class="approach-card tilt-card">
-        <div class="approach-icon icon-purple">🛡</div>
-        <h3>Des applications plus sûres dès le départ</h3>
-        <p>Comprendre comment un système peut être attaqué me permet de coder différemment — pour livrer des applications plus résistantes aux failles courantes.</p>
-        <ul class="mini-check">
-          <li><span class="check-icon">✓</span>Pentesting sur TryHackMe</li>
-          <li><span class="check-icon">✓</span>Bonnes pratiques sécurité web</li>
-        </ul>
-      </div>
-      <div class="approach-card tilt-card">
-        <div class="approach-icon icon-orange">📊</div>
-        <h3>Des décisions basées sur les données</h3>
-        <p>Ma formation en Machine Learning et mes bases solides en algorithmique me permettent d'aller au-delà de l'interface — jusqu'à la logique qui exploite les données.</p>
-        <ul class="mini-check">
-          <li><span class="check-icon">✓</span>Formation Machine Learning — DataCamp</li>
-          <li><span class="check-icon">✓</span>Structures de données en C/C++ & Java</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SKILLS / TECH ============ -->
-<section id="skills" class="section-full band-base reveal">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-eyebrow" data-num="02">Stack technique</div>
-      <h2 class="section-title">Technologies <span class="accent">maîtrisées</span></h2>
-      <p class="section-sub">Un socle technique complet pour construire des produits de bout en bout.</p>
-    </div>
-    <div class="tech-grid stagger">
-      <div class="tech-card" style="--i:0"><div class="tech-mark" style="background: var(--blue-soft); color: var(--blue);">Re</div><div class="tech-name">React / Next.js</div></div>
-      <div class="tech-card" style="--i:1"><div class="tech-mark" style="background: var(--blue-soft); color: var(--blue);">Ts</div><div class="tech-name">TypeScript</div></div>
-      <div class="tech-card" style="--i:2"><div class="tech-mark" style="background: var(--teal-soft); color: var(--teal);">Fa</div><div class="tech-name">FastAPI</div></div>
-      <div class="tech-card" style="--i:3"><div class="tech-mark" style="background: var(--blue-soft); color: var(--blue);">Py</div><div class="tech-name">Python</div></div>
-      <div class="tech-card" style="--i:4"><div class="tech-mark" style="background: var(--purple-soft); color: var(--purple);">Fl</div><div class="tech-name">Flutter / Dart</div></div>
-      <div class="tech-card" style="--i:5"><div class="tech-mark" style="background: var(--orange-soft); color: var(--orange);">La</div><div class="tech-name">Laravel</div></div>
-      <div class="tech-card" style="--i:6"><div class="tech-mark" style="background: var(--orange-soft); color: var(--orange);">Php</div><div class="tech-name">PHP</div></div>
-      <div class="tech-card" style="--i:7"><div class="tech-mark" style="background: var(--blue-soft); color: var(--blue);">Pg</div><div class="tech-name">PostgreSQL</div></div>
-      <div class="tech-card" style="--i:8"><div class="tech-mark" style="background: var(--teal-soft); color: var(--teal);">C+</div><div class="tech-name">C / C++</div></div>
-      <div class="tech-card" style="--i:9"><div class="tech-mark" style="background: var(--orange-soft); color: var(--orange);">Jv</div><div class="tech-name">Java</div></div>
-      <div class="tech-card" style="--i:10"><div class="tech-mark" style="background: var(--purple-soft); color: var(--purple);">Tw</div><div class="tech-name">Tailwind CSS</div></div>
-      <div class="tech-card" style="--i:11"><div class="tech-mark" style="background: var(--orange-soft); color: var(--orange);">Do</div><div class="tech-name">Docker</div></div>
-      <div class="tech-card" style="--i:12"><div class="tech-mark" style="background: var(--blue-soft); color: var(--blue);">Gh</div><div class="tech-name">Git & GitHub</div></div>
-      <div class="tech-card" style="--i:13"><div class="tech-mark" style="background: var(--teal-soft); color: var(--teal);">ML</div><div class="tech-name">Machine Learning</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ EXPERTISE ============ -->
-<section id="expertise" class="section-full band-alt reveal">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-eyebrow" data-num="03">Domaines d'expertise</div>
-      <h2 class="section-title">Ce que je sais <span class="accent">construire</span></h2>
-    </div>
-    <div class="expertise-grid stagger">
-      <div class="expertise-card">
-        <div class="expertise-head">
-          <div class="approach-icon icon-blue" style="margin-bottom:0;">⚙</div>
-          <div><h3>Développement Full-Stack</h3><span class="sub">Front, back, base de données</span></div>
-        </div>
-        <ul class="expertise-list">
-          <li>API REST en Python (FastAPI) & Laravel</li>
-          <li>Interfaces React.js & Next.js</li>
-          <li>Applications mobiles Flutter</li>
-          <li>Modélisation PostgreSQL, SQLAlchemy, Alembic</li>
-        </ul>
-      </div>
-      <div class="expertise-card">
-        <div class="expertise-head">
-          <div class="approach-icon icon-purple" style="margin-bottom:0;">🛡</div>
-          <div><h3>Cybersécurité</h3><span class="sub">Sécurité offensive & bonnes pratiques</span></div>
-        </div>
-        <ul class="expertise-list">
-          <li>Pentesting pratique sur TryHackMe</li>
-          <li>Reconnaissance & exploitation web</li>
-          <li>Sensibilisation aux failles courantes (OWASP)</li>
-          <li>Sécurité réseau et systèmes — en apprentissage continu</li>
-        </ul>
-      </div>
-      <div class="expertise-card">
-        <div class="expertise-head">
-          <div class="approach-icon icon-orange" style="margin-bottom:0;">📊</div>
-          <div><h3>Algorithmique & Données</h3><span class="sub">C/C++, Java, Machine Learning</span></div>
-        </div>
-        <ul class="expertise-list">
-          <li>Structures de données en C/C++ & Java</li>
-          <li>Formation Machine Learning — DataCamp (en cours)</li>
-          <li>Bases de données relationnelles PostgreSQL</li>
-        </ul>
-      </div>
-      <div class="expertise-card">
-        <div class="expertise-head">
-          <div class="approach-icon icon-teal" style="margin-bottom:0;">🧰</div>
-          <div><h3>Outils & Méthodes</h3><span class="sub">Collaboration et déploiement</span></div>
-        </div>
-        <ul class="expertise-list">
-          <li>Git & GitHub — travail en équipe</li>
-          <li>Docker, Postman</li>
-          <li>VS Code, environnements de dev modernes</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SERVICES ============ -->
-<section id="services" class="section-full band-base reveal">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-eyebrow" data-num="04">Ce que je propose</div>
-      <h2 class="section-title">Mes <span class="accent">services</span></h2>
-      <p class="section-sub">Des solutions concrètes, adaptées à votre besoin et à votre budget.</p>
-    </div>
-    <div class="approach-grid services-grid stagger">
-      <div class="approach-card tilt-card">
-        <div class="approach-icon icon-blue">🖥</div>
-        <h3>Site vitrine</h3>
-        <p>Un site professionnel et moderne pour présenter votre activité, vos services ou votre profil, et être visible en ligne.</p>
-      </div>
-      <div class="approach-card tilt-card">
-        <div class="approach-icon icon-orange">🛒</div>
-        <h3>Boutique en ligne</h3>
-        <p>Une plateforme e-commerce complète : catalogue produits, panier, gestion des commandes, prête à vendre.</p>
-      </div>
-      <div class="approach-card tilt-card">
-        <div class="approach-icon icon-purple">📱</div>
-        <h3>Application mobile</h3>
-        <p>Une application Flutter sur-mesure, fluide et multiplateforme, pensée pour vos utilisateurs.</p>
-      </div>
-      <div class="approach-card tilt-card">
-        <div class="approach-icon icon-blue">🔗</div>
-        <h3>API & intégrations</h3>
-        <p>Connecter vos outils entre eux, automatiser un flux, ou exposer vos données via une API REST fiable.</p>
-      </div>
-      <div class="approach-card tilt-card">
-        <div class="approach-icon icon-orange">♻️</div>
-        <h3>Refonte de site existant</h3>
-        <p>Moderniser un site vieillissant : design actualisé, meilleures performances, expérience repensée.</p>
-      </div>
-      <div class="approach-card tilt-card">
-        <div class="approach-icon icon-purple">🛠</div>
-        <h3>Maintenance & évolutions</h3>
-        <p>Corrections, nouvelles fonctionnalités, suivi dans la durée — pour que votre outil continue de vous servir.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PROJECTS ============ -->
-<section id="projects" class="section-full band-alt reveal">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-eyebrow" data-num="05">Réalisations</div>
-      <h2 class="section-title">Mes <span class="accent">projets</span></h2>
-      <p class="section-sub">Chaque projet part d'un vrai besoin et va jusqu'à une application fonctionnelle.</p>
-    </div>
-
-    <div class="filter-row">
-      <button class="filter-btn active" data-filter="all">Tous les projets</button>
-      <button class="filter-btn" data-filter="web">Web</button>
-      <button class="filter-btn" data-filter="mobile">Mobile</button>
-    </div>
-
-    <div class="projects-grid stagger" id="projects-grid">
-
-      <div class="project tilt-card" data-cat="web">
-        <div class="project-banner banner-web">
-          <span class="project-tag">Full-Stack</span>
-          <div class="project-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-        </div>
-        <div class="project-body">
-          <div class="project-title">Plateforme collaborative de gestion de projets</div>
-          <div class="pblock"><div class="pblock-label probleme">Problème</div><div class="pblock-text">Les équipes manquent d'un espace unique pour suivre l'avancement des tâches et communiquer en temps réel.</div></div>
-          <div class="pblock"><div class="pblock-label solution">Solution</div><div class="pblock-text">Application de gestion de projets avec suivi des tâches et messagerie intégrée, pour centraliser la coordination d'équipe.</div></div>
-          <div class="pblock"><div class="pblock-label resultat">Résultat</div><div class="pblock-text">Un outil opérationnel couvrant tout le cycle : création de tâches, suivi et échanges en temps réel.</div></div>
-          <div class="project-footer">
-            <div class="project-stack"><span class="stack-tag">FastAPI</span><span class="stack-tag">React.js</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">Tailwind</span></div>
-            <a class="project-link" href="https://github.com/Chariane/planer" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.9-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>Code source</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project tilt-card" data-cat="web">
-        <div class="project-banner banner-web">
-          <span class="project-tag">Web</span>
-          <div class="project-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-        </div>
-        <div class="project-body">
-          <div class="project-title">Plateforme web d'organisation d'événements</div>
-          <div class="pblock"><div class="pblock-label probleme">Problème</div><div class="pblock-text">Organiser un événement implique de gérer inscriptions, informations et logistique sans outil centralisé.</div></div>
-          <div class="pblock"><div class="pblock-label solution">Solution</div><div class="pblock-text">Application web permettant de créer, publier et gérer des événements via une API REST dédiée.</div></div>
-          <div class="pblock"><div class="pblock-label resultat">Résultat</div><div class="pblock-text">Un flux complet de création et de suivi d'événements, de la publication à la gestion des participants.</div></div>
-          <div class="project-footer">
-            <div class="project-stack"><span class="stack-tag">FastAPI</span><span class="stack-tag">Next.js</span><span class="stack-tag">PostgreSQL</span></div>
-            <a class="project-link" href="https://github.com/Chariane/my_event" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.9-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>Code source</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project tilt-card" data-cat="web">
-        <div class="project-banner banner-web">
-          <span class="project-tag">Web</span>
-          <div class="project-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-        </div>
-        <div class="project-body">
-          <div class="project-title">Plateforme web de restauration et livraison</div>
-          <div class="pblock"><div class="pblock-label probleme">Problème</div><div class="pblock-text">Les restaurants locaux manquent d'un canal digital simple pour recevoir et suivre des commandes.</div></div>
-          <div class="pblock"><div class="pblock-label solution">Solution</div><div class="pblock-text">Application de mise en relation restaurants/clients, avec gestion de commandes et suivi de livraison.</div></div>
-          <div class="pblock"><div class="pblock-label resultat">Résultat</div><div class="pblock-text">Un parcours de commande fonctionnel, de la sélection des plats au suivi de la livraison.</div></div>
-          <div class="project-footer">
-            <div class="project-stack"><span class="stack-tag">FastAPI</span><span class="stack-tag">React.js</span><span class="stack-tag">PostgreSQL</span></div>
-            <a class="project-link" href="https://github.com/Chariane/LyteFood" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.9-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>Code source</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project tilt-card" data-cat="web">
-        <div class="project-banner banner-web">
-          <span class="project-tag">Web</span>
-          <div class="project-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-        </div>
-        <div class="project-body">
-          <div class="project-title">Plateforme web culturelle béninoise</div>
-          <div class="pblock"><div class="pblock-label probleme">Problème</div><div class="pblock-text">Le patrimoine culturel local manque de visibilité en ligne auprès du grand public.</div></div>
-          <div class="pblock"><div class="pblock-label solution">Solution</div><div class="pblock-text">Site de valorisation culturelle construit avec une architecture back-end Laravel et un front React.</div></div>
-          <div class="pblock"><div class="pblock-label resultat">Résultat</div><div class="pblock-text">Une plateforme présentant le patrimoine béninois de façon structurée et accessible.</div></div>
-          <div class="project-footer">
-            <div class="project-stack"><span class="stack-tag">Laravel</span><span class="stack-tag">React.js</span><span class="stack-tag">PostgreSQL</span></div>
-            <a class="project-link" href="https://github.com/Chariane/culture-benin" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.9-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>Code source</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project tilt-card" data-cat="mobile">
-        <div class="project-banner banner-mobile">
-          <span class="project-tag">Mobile · E-commerce</span>
-          <div class="project-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-        </div>
-        <div class="project-body">
-          <div class="project-title">ShopHub — Marketplace mobile multi-vendeurs</div>
-          <div class="pblock">
-            <div class="pblock-label probleme">Problème</div>
-            <div class="pblock-text">Acheter en ligne auprès de plusieurs vendeurs indépendants reste fragmenté : chaque boutique a son propre canal, sans plateforme unifiée pour les regrouper et sécuriser les transactions.</div>
-          </div>
-          <div class="pblock">
-            <div class="pblock-label solution">Solution</div>
-            <div class="pblock-text">Application mobile Flutter permettant à n'importe qui de s'inscrire comme vendeur et de gérer son propre catalogue, tandis que les acheteurs parcourent, commandent et paient directement via la plateforme. Chaque vendeur dispose d'un espace dédié : gestion produits, suivi commandes, statistiques de vente.</div>
-          </div>
-          <div class="pblock">
-            <div class="pblock-label resultat">Résultat</div>
-            <div class="pblock-text">Une marketplace fonctionnelle avec deux types d'interfaces — acheteur et vendeur — un système de paiement intégré, et la possibilité pour tout utilisateur de devenir vendeur en quelques étapes.</div>
-          </div>
-          <div class="project-footer">
-            <div class="project-stack"><span class="stack-tag">Flutter</span><span class="stack-tag">Dart</span><span class="stack-tag">FastAPI</span><span class="stack-tag">PostgreSQL</span></div>
-            <a class="project-link" href="https://github.com/Chariane" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.9-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>Code source</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project tilt-card" data-cat="mobile">
-        <div class="project-banner banner-progress">
-          <span class="project-tag">🚧 En cours · Mobile</span>
-          <div class="project-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-        </div>
-        <div class="project-body">
-          <div class="project-title">Garage Finder 🚗🔧</div>
-          <div class="pblock"><div class="pblock-label probleme">Problème</div><div class="pblock-text">Trouver rapidement un garage adapté (motos, autos, poids lourds) près de soi manque d'outil simple et centralisé.</div></div>
-          <div class="pblock"><div class="pblock-label solution">Solution</div><div class="pblock-text">Application Flutter avec accueil, liste de garages (recherche par nom, ville ou spécialité), fiche détail (contact, itinéraire) et formulaire d'ajout de garage. Thème clair/sombre inclus.</div></div>
-          <div class="pblock"><div class="pblock-label resultat">État actuel</div><div class="pblock-text">4 écrans fonctionnels avec navigation GoRouter, formulaire validé (5 champs), 3 widgets réutilisables, interface responsive. Données actuellement fictives — le backend n'est pas encore connecté.</div></div>
-          <div class="project-footer">
-            <div class="project-stack"><span class="stack-tag">Flutter</span><span class="stack-tag">Dart</span><span class="stack-tag">GoRouter</span><span class="stack-tag">Provider</span></div>
-            <a class="project-link" href="https://github.com/Chariane/garage_finder" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.9-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>Code source</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============ SECURITY ============ -->
-<section id="security-detail" class="section-full band-base reveal">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-eyebrow" data-num="06">En complément</div>
-      <h2 class="section-title">Sécurité <span class="accent">offensive</span></h2>
-    </div>
-    <div class="security-box">
-      <div class="security-badge">THM</div>
-      <div class="security-text">
-        <h3>Formation continue sur TryHackMe</h3>
-        <p>Pratique régulière du pentesting à travers des salles guidées et des mises en situation réelles — reconnaissance, exploitation web, sécurité réseau et systèmes.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PATH / TIMELINE ============ -->
-<section id="path" class="section-full band-alt reveal">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-eyebrow" data-num="07">Parcours</div>
-      <h2 class="section-title">Formation & <span class="accent">expérience</span></h2>
-    </div>
-    <div class="timeline" id="timeline">
-      <div class="timeline-progress" id="timelineProgress"></div>
-      <div class="tl-item"><div class="tl-date">2026 (en cours)</div><div class="tl-title">Formation Machine Learning</div><div class="tl-sub">DataCamp</div></div>
-      <div class="tl-item"><div class="tl-date">2025 — 2026</div><div class="tl-title">Stagiaire Développeuse Web</div><div class="tl-sub">Kapital Humain et Conseils, Cotonou — FastAPI, React.js, PostgreSQL</div></div>
-      <div class="tl-item"><div class="tl-date">2026</div><div class="tl-title">Formation Dart & Flutter</div><div class="tl-sub">NextFlutter</div></div>
-      <div class="tl-item"><div class="tl-date">2023 — 2026</div><div class="tl-title">Licence en Analyse Informatique et Programmation</div><div class="tl-sub">UAC-ENEAM, Bénin</div></div>
-      <div class="tl-item"><div class="tl-date">2023</div><div class="tl-title">Baccalauréat série D</div><div class="tl-sub">CEG Suru Léré, Bénin</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section id="contact" class="section-full band-base reveal">
-  <div class="wrap">
-    <div class="contact-banner">
-      <div class="contact-banner-glow"></div>
-      <h2>Vous avez une idée de projet ?</h2>
-      <p>Ou vous aimeriez donner plus de visibilité à votre travail ? Parlons-en.</p>
-
-      <form class="contact-form" onsubmit="return sendContactForm(event)">
-        <div class="form-row">
-          <input type="text" id="cf-name" placeholder="Votre nom" required>
-          <input type="email" id="cf-email" placeholder="Votre email" required>
-        </div>
-        <textarea id="cf-message" rows="4" placeholder="Parlez-moi de votre projet ou de votre demande..." required></textarea>
-        <button type="submit" class="btn btn-white magnetic"><span>✉ Envoyer le message</span></button>
-      </form>
-    </div>
-
-    <div class="contact-cards stagger">
-      <a class="contact-card" href="mailto:nadegetovihouande@gmail.com">
-        <div class="contact-card-icon icon-blue">✉</div>
-        <div class="contact-card-label">Email</div>
-        <div class="contact-card-value">nadegetovihouande@gmail.com</div>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-nav">
+    <nav class="nav-shell" aria-label="Navigation principale">
+      <a class="brand" href="#accueil" aria-label="Nadège TOVIHOUANDE, accueil">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 52 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nGlyph" x1="4" y1="8" x2="35" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#D3FF8A"/><stop offset="1" stop-color="#9BCC57"/></linearGradient><linearGradient id="tGlyph" x1="28" y1="8" x2="49" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#FFAA7D"/><stop offset="1" stop-color="#FF705C"/></linearGradient></defs><path d="M4 40V8h7l17 20V8h7v32h-7L11 20v20H4Z" fill="url(#nGlyph)"/><path d="M28 8h21v7h-7v25h-7V15h-7V8Z" fill="url(#tGlyph)"/><path d="m13 17 11 13" stroke="#F7FFE9" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><circle cx="35.5" cy="11.5" r="2" fill="#FFF3DB"/></svg></span>
       </a>
-      <a class="contact-card" href="tel:+2290152821306">
-        <div class="contact-card-icon icon-purple">☎</div>
-        <div class="contact-card-label">Téléphone / WhatsApp</div>
-        <div class="contact-card-value">+229 01 52 82 13 06</div>
-      </a>
-      <a class="contact-card" href="https://github.com/Chariane" target="_blank" rel="noopener">
-        <div class="contact-card-icon icon-orange">⌨</div>
-        <div class="contact-card-label">GitHub</div>
-        <div class="contact-card-value">github.com/Chariane</div>
-      </a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#accueil">Accueil</a></li><li><a href="#projets">Projets</a></li><li><a href="#competences">Compétences</a></li><li><a href="#parcours">Parcours</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="nav-cta" href="#contact">Me contacter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="accueil" aria-labelledby="heroTitle">
+      <div class="wrap hero-grid">
+        <div class="hero-copy-col">
+          <p class="availability">Nadège TOVIHOUANDE · Cotonou, Bénin</p>
+          <h1 id="heroTitle">Je transforme les idées en <span class="gradient-text">applications utiles.</span></h1>
+          <p class="hero-copy">Développeuse full-stack web et mobile, je conçois des produits numériques de bout en bout, de l’interface à l’API, avec une attention particulière à la <strong>fiabilité et à la sécurité.</strong></p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projets">Explorer mes projets <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a class="button button-ghost" href="Cv_nadegetovihouande.pdf" download>Télécharger mon CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 20h14"/></svg></a>
+          </div>
+          <div class="hero-socials">
+            <a href="https://github.com/Chariane" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.9-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.5.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>GitHub</a><span class="social-sep">·</span>
+            <a href="https://www.linkedin.com/in/nad%C3%A8ge-tovihouande-3850922b7/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span class="social-sep">·</span>
+            <a href="mailto:nadegetovihouande@gmail.com">Email</a>
+          </div>
+        </div>
+        <div class="portrait-stage">
+          <div class="portrait-frame"><img class="portrait" src="Ma_photo.jpg" alt="Portrait de Nadège TOVIHOUANDE" width="543" height="724"><div class="portrait-label"><strong>Nadège TOVIHOUANDE</strong><span>Web · Mobile · Sécurité</span></div></div>
+          <div class="floating-chip chip-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg>Full-Stack</div>
+          <div class="floating-chip chip-bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.9 8.5 7 10 4.1-1.5 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Cybersécurité</div>
+        </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">Défiler pour découvrir</div>
+    </section>
+
+    <div class="tech-strip" aria-label="Technologies principales">
+      <div class="wrap tech-strip-inner"><span class="tech-label">Stack principale</span><div class="tech-list"><span>React</span><span>Next.js</span><span>TypeScript</span><span>FastAPI</span><span>Python</span><span>Flutter</span><span>PostgreSQL</span></div></div>
     </div>
-  </div>
-</section>
 
-</main>
+    <section class="section" id="projets" aria-labelledby="projectsTitle">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">Projets & réalisations</p><h2 id="projectsTitle">Du code au produit, <span class="gradient-text">des idées concrètes.</span></h2></div><p class="section-intro">Des applications web et mobiles pensées pour répondre à un besoin réel. Voici une sélection de mes réalisations et de leur avancement.</p></div>
+        <div class="project-grid">
+          <article class="project-card featured">
+            <div class="project-head"><span class="project-no">PROJET · 01</span><span class="project-type">Gestion · Web</span></div>
+            <h3>Planer — gestion collaborative</h3><p>Un espace partagé pour organiser les projets d’équipe, suivre l’avancement des tâches et centraliser les échanges.</p>
+            <div class="project-bottom"><div class="project-tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">Tailwind</span></div><a class="text-link" href="https://github.com/Chariane/planer" target="_blank" rel="noopener noreferrer">Code source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-head"><span class="project-no">PROJET · 02</span><span class="project-type">Événementiel · Web</span></div>
+            <h3>My Event — organiser simplement</h3><p>Une plateforme web pour créer et publier des événements, suivre les inscriptions et gérer les informations pratiques.</p>
+            <div class="project-bottom"><div class="project-tags"><span class="tag">FastAPI</span><span class="tag">Next.js</span><span class="tag">PostgreSQL</span></div><a class="text-link" href="https://github.com/Chariane/my_event" target="_blank" rel="noopener noreferrer">Code source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-head"><span class="project-no">PROJET · 03</span><span class="project-type">Restauration · Web</span></div>
+            <h3>LyteFood — commande & livraison</h3><p>Un parcours de commande qui met en relation restaurants et clients, de la sélection des plats au suivi de livraison.</p>
+            <div class="project-bottom"><div class="project-tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">PostgreSQL</span></div><a class="text-link" href="https://github.com/Chariane/LyteFood" target="_blank" rel="noopener noreferrer">Code source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-head"><span class="project-no">PROJET · 04</span><span class="project-type">Culture · Web</span></div>
+            <h3>Culture Bénin — patrimoine en ligne</h3><p>Une plateforme qui met en valeur le patrimoine culturel béninois à travers une présentation structurée et accessible.</p>
+            <div class="project-bottom"><div class="project-tags"><span class="tag">Laravel</span><span class="tag">React</span><span class="tag">PostgreSQL</span></div><a class="text-link" href="https://github.com/Chariane/culture-benin" target="_blank" rel="noopener noreferrer">Code source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+          </article>
+          <article class="project-card featured">
+            <div class="project-head"><span class="project-no">PROJET · 05</span><span class="project-type">Marketplace · Mobile</span></div>
+            <h3>ShopHub — marketplace multi-vendeurs</h3><p>Une application Flutter avec des espaces acheteurs et vendeurs, un catalogue de produits et le suivi des commandes.</p>
+            <div class="project-bottom"><div class="project-tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span></div><a class="text-link" href="https://github.com/Chariane" target="_blank" rel="noopener noreferrer">Voir GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-head"><span class="project-no">PROJET · 06</span><span class="project-type">Mobile · En cours</span></div>
+            <h3>Garage Finder — garages à proximité</h3><p>Une application Flutter pour rechercher des garages par nom, ville ou spécialité, avec fiche détaillée et formulaire d’ajout.</p><div class="status-note">Interface en cours · données fictives, API à connecter</div>
+            <div class="project-bottom"><div class="project-tags"><span class="tag">Flutter</span><span class="tag">GoRouter</span><span class="tag">Provider</span></div><a class="text-link" href="https://github.com/Chariane/garage_finder" target="_blank" rel="noopener noreferrer">Code source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
+    <section class="section section-muted" id="competences" aria-labelledby="skillsTitle">
+      <div class="wrap skills-layout">
+        <div><p class="section-kicker">Compétences</p><h2 id="skillsTitle">Un profil polyvalent, <span class="gradient-text">du front au back.</span></h2><p class="skills-copy">J’aime comprendre un produit dans son ensemble : <strong>son interface, sa logique, ses données et les enjeux de sécurité.</strong></p></div>
+        <div>
+          <div class="skill-grid">
+            <article class="skill-card"><div class="skill-icon">UI</div><h3>Développement web</h3><p>React, Next.js, TypeScript, Tailwind CSS</p></article>
+            <article class="skill-card"><div class="skill-icon">API</div><h3>Back-end & données</h3><p>Python, FastAPI, Laravel, PHP, PostgreSQL</p></article>
+            <article class="skill-card"><div class="skill-icon">APP</div><h3>Développement mobile</h3><p>Flutter, Dart, interfaces multiplateformes</p></article>
+            <article class="skill-card"><div class="skill-icon">DEV</div><h3>Outils & algorithmique</h3><p>Git, Docker, Postman, C/C++, Java</p></article>
+          </div>
+          <div class="security-callout"><div class="security-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.9 8.5 7 10 4.1-1.5 7-5.4 7-10V6l-7-3Z"/><path d="M9 12h6m-3-3v6"/></svg></div><div><strong>Sécurité & apprentissage continu</strong><p>Pratique sur TryHackMe · sensibilisation aux failles web courantes · bases du Machine Learning</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="parcours" aria-labelledby="journeyTitle">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">Formation & expérience</p><h2 id="journeyTitle">Apprendre, pratiquer, <span class="gradient-text">progresser.</span></h2></div><p class="section-intro">Mon parcours mêle formation informatique, expérience en entreprise et apprentissage autonome.</p></div>
+        <div class="journey-grid">
+          <article class="journey-card"><span class="journey-date">2025 — 2026</span><div><h3>Stage en développement web</h3><p>Kapital Humain et Conseils · Cotonou</p></div></article>
+          <article class="journey-card"><span class="journey-date">2023 — 2026</span><div><h3>Licence en Analyse Informatique et Programmation</h3><p>UAC-ENEAM · Bénin</p></div></article>
+          <article class="journey-card"><span class="journey-date">2026</span><div><h3>Formation Dart & Flutter</h3><p>NextFlutter</p></div></article>
+          <article class="journey-card"><span class="journey-date">En cours</span><div><h3>Machine Learning</h3><p>Formation DataCamp</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contactTitle">
+      <div class="wrap contact-panel">
+        <div class="contact-copy"><p class="section-kicker">Contact</p><h2 id="contactTitle">Une idée à concrétiser ?</h2><p>Parlons de votre projet, d’une collaboration ou de votre besoin.</p></div>
+        <div class="contact-actions"><a class="button button-primary" href="mailto:nadegetovihouande@gmail.com">Écrire à Nadège <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 5 8 7 8-7M5 19h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Z"/></svg></a><a class="contact-phone" href="tel:+2290152821306">+229 01 52 82 13 06</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-main">
       <div class="footer-brand">
-        <a href="#top" class="nav-logo">
-          <span class="nav-logo-mark">
-            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="footerLogoGrad" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stop-color="#4f8cff"/>
-                  <stop offset="1" stop-color="#b06bff"/>
-                </linearGradient>
-              </defs>
-              <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#footerLogoGrad)"/>
-              <rect x="1" y="1" width="38" height="38" rx="11" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-              <path d="M12 27V13.6L14.3 13.6L23.2 24.4V13.6H25.6V27H23.4L14.4 16V27H12Z" fill="white" fill-opacity="0.96"/>
-              <circle cx="31.5" cy="9.5" r="2.2" fill="white" fill-opacity="0.85"/>
-            </svg>
-          </span>
-          Nadège Tovihouande
-        </a>
-        <p>Développeuse Full-Stack basée à Cotonou, passionnée par le web, le mobile et la cybersécurité.</p>
+        <div class="footer-brand-top">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 52 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="footerNGlyph" x1="4" y1="8" x2="35" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#D3FF8A"/><stop offset="1" stop-color="#9BCC57"/></linearGradient><linearGradient id="footerTGlyph" x1="28" y1="8" x2="49" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#FFAA7D"/><stop offset="1" stop-color="#FF705C"/></linearGradient></defs><path d="M4 40V8h7l17 20V8h7v32h-7L11 20v20H4Z" fill="url(#footerNGlyph)"/><path d="M28 8h21v7h-7v25h-7V15h-7V8Z" fill="url(#footerTGlyph)"/><path d="m13 17 11 13" stroke="#F7FFE9" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><circle cx="35.5" cy="11.5" r="2" fill="#FFF3DB"/></svg></span>
+          <span class="footer-signature">Nadège TOVIHOUANDE</span>
+        </div>
+        <p class="footer-description">Développeuse full-stack à Cotonou. Je crée des applications web et mobiles pensées pour être utiles, claires et fiables.</p>
+        <div class="footer-socials" aria-label="Réseaux et contact">
+          <a class="footer-social" href="https://github.com/Chariane" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Nadège"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.9-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.5.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a>
+          <a class="footer-social" href="https://www.linkedin.com/in/nad%C3%A8ge-tovihouande-3850922b7/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Nadège"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+          <a class="footer-social" href="mailto:nadegetovihouande@gmail.com" aria-label="Envoyer un email à Nadège"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+        </div>
       </div>
-      <div class="footer-col">
-        <h4>Navigation</h4>
-        <a href="#top">Accueil</a>
-        <a href="#skills">Compétences</a>
-        <a href="#projects">Projets</a>
-        <a href="#path">Parcours</a>
-        <a href="#contact">Contact</a>
-        <a href="Cv_nadegetovihouande.pdf" download>Télécharger mon CV</a>
+      <div class="footer-column">
+        <h2>Explorer</h2>
+        <ul class="footer-list">
+          <li><a href="#accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/></svg>Accueil</a></li>
+          <li><a href="#projets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>Projets</a></li>
+          <li><a href="#competences"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg>Compétences</a></li>
+          <li><a href="#parcours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Parcours</a></li>
+        </ul>
       </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <p>nadegetovihouande@gmail.com</p>
-        <p>+229 01 52 82 13 06</p>
-        <p>Cotonou, Bénin</p>
+      <div class="footer-column">
+        <h2>Me contacter</h2>
+        <ul class="footer-list">
+          <li><a href="mailto:nadegetovihouande@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>nadegetovihouande@gmail.com</a></li>
+          <li><a href="tel:+2290152821306"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 3h3l2 5-2.2 1.6a15 15 0 0 0 4.6 4.6L16 12l5 2v3c0 2-1.5 4-4 4C10 20 4 14 3 7c0-2.5 2-4 4-4Z"/></svg>+229 01 52 82 13 06</a></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Cotonou, Bénin</span></li>
+          <li><a href="Cv_nadegetovihouande.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h5M12 12v6m-3-3 3 3 3-3"/></svg>Télécharger mon CV</a></li>
+        </ul>
       </div>
     </div>
+    <div class="wrap footer-bottom"><p>© <span id="year">2026</span> Nadège TOVIHOUANDE. Tous droits réservés.</p><a class="back-top" href="#accueil">Retour en haut <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a></div>
+  </footer>
 
-    <div class="social-row">
-      <a class="social-icon" href="https://www.linkedin.com/in/nad%C3%A8ge-tovihouande-3850922b7/" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-      </a>
-      <a class="social-icon" href="https://www.facebook.com/nadege.180905" target="_blank" rel="noopener" aria-label="Facebook">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.5c0-.87.24-1.46 1.49-1.46H16.5V4.36c-.26-.03-1.16-.11-2.2-.11-2.18 0-3.67 1.33-3.67 3.77V10.5h-2.5v3h2.5V21h2.87z"/></svg>
-      </a>
-      <a class="social-icon" href="https://github.com/Chariane" target="_blank" rel="noopener" aria-label="GitHub">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.9-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
-      </a>
-      <a class="social-icon" href="mailto:nadegetovihouande@gmail.com" aria-label="Email">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
-      </a>
-      <a class="social-icon" href="https://x.com/Nadege_19" target="_blank" rel="noopener" aria-label="X (Twitter)">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 3H21l-6.42 7.33L22.5 21h-6.86l-5.37-6.66L4.14 21H1.36l6.87-7.85L1 3h7.02l4.85 6.1L18.24 3zm-1.2 16.17h1.51L7.06 4.75H5.44l11.6 14.42z"/></svg>
-      </a>
-    </div>
-
-    <div class="footer-bottom">
-      <span>© 2026 Nadège Tovihouande — Tous droits réservés</span>
-      <span>Cotonou, Bénin</span>
-    </div>
-  </div>
-</footer>
-
-<script>
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      const preloader = document.getElementById('preloader');
-      preloader.classList.add('hidden');
-      document.body.classList.remove('is-loading');
-      setTimeout(() => preloader.remove(), 700);
-    }, 900);
-  });
-
-  (function splitHeroTitle() {
-    const el = document.getElementById('heroName');
-    if (!el) return;
-    const nodes = Array.from(el.childNodes);
-    let idx = 0;
-    const frag = document.createDocumentFragment();
-    nodes.forEach(node => {
-      if (node.nodeType === 3) {
-        const words = node.textContent.split(/(\s+)/);
-        words.forEach(w => {
-          if (w.trim() === '') { frag.appendChild(document.createTextNode(w)); }
-          else {
-            const span = document.createElement('span');
-            span.className = 'word';
-            span.style.setProperty('--i', idx++);
-            span.textContent = w;
-            frag.appendChild(span);
-          }
-        });
-      } else if (node.nodeType === 1) {
-        const inner = node.textContent.split(/(\s+)/);
-        inner.forEach(w => {
-          if (w.trim() === '') { frag.appendChild(document.createTextNode(w)); }
-          else {
-            const span = document.createElement('span');
-            span.className = 'word accent';
-            span.style.setProperty('--i', idx++);
-            span.textContent = w;
-            frag.appendChild(span);
-          }
-        });
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Ouvrir le menu' : 'Fermer le menu');
+      navLinks.classList.toggle('open', !isOpen);
+    });
+    navLinks.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Ouvrir le menu');
       }
     });
-    el.innerHTML = '';
-    el.appendChild(frag);
-  })();
-
-  (function spotlight() {
-    const el = document.getElementById('cursorSpotlight');
-    if (!el || window.matchMedia('(hover: none)').matches) return;
-    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-    let cx = mx, cy = my;
-    let visible = false;
-    window.addEventListener('mousemove', (e) => {
-      mx = e.clientX; my = e.clientY;
-      if (!visible) { el.classList.add('on'); visible = true; }
-    });
-    window.addEventListener('mouseleave', () => { el.classList.remove('on'); visible = false; });
-    function loop() {
-      cx += (mx - cx) * 0.14;
-      cy += (my - cy) * 0.14;
-      el.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%, -50%)';
-      requestAnimationFrame(loop);
-    }
-    loop();
-  })();
-
-  (function heroParticles() {
-    const canvas = document.getElementById('heroCanvas');
-    if (!canvas) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const ctx = canvas.getContext('2d');
-    let W, H, particles = [], DPR = Math.min(window.devicePixelRatio || 1, 2);
-    const count = () => Math.min(70, Math.floor(window.innerWidth / 22));
-    const mouse = { x: -9999, y: -9999 };
-
-    function resize() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      W = rect.width; H = rect.height;
-      canvas.width = W * DPR; canvas.height = H * DPR;
-      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      initParticles();
-    }
-    function initParticles() {
-      particles = [];
-      const n = count();
-      for (let i = 0; i < n; i++) {
-        particles.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
-          r: Math.random() * 1.6 + 0.6
-        });
-      }
-    }
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      const dotColor = isLight ? 'rgba(37,99,235,0.55)' : 'rgba(120,180,255,0.75)';
-      const lineColor = isLight ? 'rgba(37,99,235,' : 'rgba(120,180,255,';
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > W) p.vx *= -1;
-        if (p.y < 0 || p.y > H) p.vy *= -1;
-
-        const dmx = p.x - mouse.x, dmy = p.y - mouse.y;
-        const md = Math.sqrt(dmx * dmx + dmy * dmy);
-        if (md < 120) {
-          p.x += (dmx / md) * 0.6;
-          p.y += (dmy / md) * 0.6;
-        }
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = dotColor;
-        ctx.fill();
-      }
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i], b = particles[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < 130 * 130) {
-            const alpha = 0.16 * (1 - Math.sqrt(d2) / 130);
-            ctx.strokeStyle = lineColor + alpha + ')';
-            ctx.lineWidth = 0.7;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(draw);
-    }
-    const heroEl = document.querySelector('header.hero');
-    heroEl.addEventListener('mousemove', (e) => {
-      const r = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - r.left;
-      mouse.y = e.clientY - r.top;
-    });
-    heroEl.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
-
-    let resizeTimer;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(resize, 180);
-    });
-    resize();
-    draw();
-  })();
-
-  (function photoParallax() {
-    const frame = document.getElementById('heroPhoto');
-    if (!frame || window.matchMedia('(hover: none)').matches) return;
-    const hero = document.querySelector('header.hero');
-    hero.addEventListener('mousemove', (e) => {
-      const r = hero.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      frame.style.transform = 'perspective(1200px) rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg)';
-    });
-    hero.addEventListener('mouseleave', () => { frame.style.transform = ''; });
-  })();
-
-  const themeToggle = document.getElementById('themeToggle');
-  const htmlEl = document.documentElement;
-  const savedTheme = localStorage.getItem('theme') || 'dark';
-  htmlEl.setAttribute('data-theme', savedTheme);
-  themeToggle.textContent = savedTheme === 'light' ? '☀️' : '🌙';
-
-  themeToggle.addEventListener('click', () => {
-    const isLight = htmlEl.getAttribute('data-theme') === 'light';
-    const next = isLight ? 'dark' : 'light';
-    htmlEl.setAttribute('data-theme', next);
-    themeToggle.textContent = next === 'light' ? '☀️' : '🌙';
-    localStorage.setItem('theme', next);
-  });
-
-  const burger = document.getElementById('navBurger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  burger.addEventListener('click', () => {
-    const open = mobileMenu.classList.toggle('open');
-    burger.classList.toggle('active', open);
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  mobileMenu.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      mobileMenu.classList.remove('open');
-      burger.classList.remove('active');
-      burger.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  const topnav = document.getElementById('topnav');
-  const navLinks = document.querySelectorAll('#navLinks a');
-  const sectionMap = {
-    'top': document.getElementById('top'),
-    'skills': document.getElementById('skills'),
-    'projects': document.getElementById('projects'),
-    'path': document.getElementById('path')
-  };
-
-  function onScrollNav() {
-    if (window.scrollY > 20) topnav.classList.add('scrolled');
-    else topnav.classList.remove('scrolled');
-  }
-  window.addEventListener('scroll', onScrollNav, { passive: true });
-  onScrollNav();
-
-  if ('IntersectionObserver' in window) {
-    const spyObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          navLinks.forEach(a => a.classList.toggle('active', a.dataset.target === id));
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-    Object.values(sectionMap).forEach(el => el && spyObserver.observe(el));
-  }
-
-  const scrollFill = document.getElementById('scrollFill');
-  window.addEventListener('scroll', () => {
-    const h = document.documentElement;
-    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
-    scrollFill.style.width = pct + '%';
-  }, { passive: true });
-
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Ouvrir le menu');
+        menuToggle.focus();
       }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-  const tlObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        tlObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.4 });
-  document.querySelectorAll('.tl-item').forEach(el => tlObserver.observe(el));
-
-  const timelineEl = document.getElementById('timeline');
-  const timelineProgress = document.getElementById('timelineProgress');
-  function updateTimeline() {
-    if (!timelineEl || !timelineProgress) return;
-    const rect = timelineEl.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const start = vh * 0.85;
-    const end = vh * 0.35;
-    const total = rect.height + (start - end);
-    const passed = start - rect.top;
-    const pct = Math.max(0, Math.min(1, passed / total));
-    timelineProgress.style.transform = 'scaleY(' + pct + ')';
-  }
-  if (timelineEl && timelineProgress) {
-    window.addEventListener('scroll', updateTimeline, { passive: true });
-    window.addEventListener('resize', updateTimeline);
-    updateTimeline();
-  }
-
-  const statEls = document.querySelectorAll('.stat-num');
-  const statObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const target = parseInt(el.dataset.target, 10);
-        const stepDelay = Math.max(120, Math.min(320, 1800 / target));
-        let current = 0;
-        el.textContent = '+0';
-        const interval = setInterval(() => {
-          current += 1;
-          el.textContent = '+' + current;
-          if (current >= target) clearInterval(interval);
-        }, stepDelay);
-        statObserver.unobserve(el);
-      }
-    });
-  }, { threshold: 0.6 });
-  statEls.forEach(el => statObserver.observe(el));
-
-  function sendContactForm(e) {
-    e.preventDefault();
-    const name = document.getElementById('cf-name').value;
-    const email = document.getElementById('cf-email').value;
-    const message = document.getElementById('cf-message').value;
-    const subject = encodeURIComponent('Contact portfolio — ' + name);
-    const body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
-    window.location.href = 'mailto:nadegetovihouande@gmail.com?subject=' + subject + '&body=' + body;
-    return false;
-  }
-
-  const supportsHover = window.matchMedia('(hover: hover)').matches;
-  if (supportsHover) {
-    document.querySelectorAll('.approach-card, .tech-card').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        const x = ((e.clientX - r.left) / r.width) * 100;
-        const y = ((e.clientY - r.top) / r.height) * 100;
-        card.style.setProperty('--mx', x + '%');
-        card.style.setProperty('--my', y + '%');
-      });
-    });
-  }
-
-  if (supportsHover) {
-    document.querySelectorAll('.tilt-card').forEach(card => {
-      const max = card.classList.contains('project') ? 4 : 6;
-      card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transition = 'transform 0.15s ease-out, opacity 0.35s ease, border-color 0.3s ease, box-shadow 0.3s ease';
-        card.style.transform = 'perspective(900px) rotateY(' + (x * max).toFixed(2) + 'deg) rotateX(' + (-y * max).toFixed(2) + 'deg) translateY(-6px)';
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transition = '';
-        card.style.transform = '';
-      });
-    });
-  }
-
-  if (supportsHover) {
-    document.querySelectorAll('.magnetic').forEach(btn => {
-      btn.addEventListener('mousemove', (e) => {
-        const r = btn.getBoundingClientRect();
-        const x = e.clientX - r.left - r.width / 2;
-        const y = e.clientY - r.top - r.height / 2;
-        btn.style.transform = 'translate(' + (x * 0.18).toFixed(2) + 'px,' + (y * 0.25 - 2).toFixed(2) + 'px)';
-      });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = '';
-      });
-    });
-  }
-  document.querySelectorAll('.btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      const r = btn.getBoundingClientRect();
-      const size = Math.max(r.width, r.height);
-      const ripple = document.createElement('span');
-      ripple.className = 'ripple';
-      ripple.style.width = ripple.style.height = size + 'px';
-      ripple.style.left = (e.clientX - r.left - size / 2) + 'px';
-      ripple.style.top = (e.clientY - r.top - size / 2) + 'px';
-      btn.appendChild(ripple);
-      setTimeout(() => ripple.remove(), 650);
-    });
-  });
-
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('#projects-grid .project');
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.dataset.filter;
-
-      projectCards.forEach(card => {
-        card.style.transform = '';
-        const match = filter === 'all' || card.dataset.cat === filter;
-        if (match) {
-          card.classList.remove('hidden');
-          requestAnimationFrame(() => card.classList.remove('fading'));
-        } else {
-          card.classList.add('fading');
-          setTimeout(() => card.classList.add('hidden'), 320);
-        }
-      });
-    });
-  });
-</script>
-
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
