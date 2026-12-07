@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#060911">
   <meta name="description" content="Portfolio de Nadège TOVIHOUANDE — Développeuse Full-Stack Web &amp; Mobile à Cotonou. Projets déployés, suggestions de projets et prise de contact.">
   <title>Nadège TOVIHOUANDE — Développeuse Full-Stack Web &amp; Mobile</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 48'%3E%3Cpath d='M4 40L10 8h6.5l11.2 20.5L31.5 8H38l-6 32h-6.5L15.3 19.5 11.5 40Z' fill='%23BEF264'/%3E%3Cpath d='M42 8h21l-1.2 6.5h-7.3L49.7 40h-6.5L48 14.5h-7.2Z' fill='%23FF8A65'/%3E%3Cpath d='M53.5 34.5h10l-1 5.5h-10Z' fill='%23BEF264'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="assets/monogramme-nt.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -189,11 +189,11 @@
       transition: transform 0.4s var(--ease-spring);
     }
     .brand:hover .brand-mark { transform: translateY(-1px) scale(1.06); }
-    .brand-mark svg {
+    .brand-mark img {
       width: 100%;
       height: 100%;
-      overflow: visible;
-      filter: drop-shadow(0 6px 18px rgba(190, 242, 100, 0.16));
+      object-fit: contain;
+      filter: drop-shadow(0 5px 12px rgba(190, 242, 100, 0.14));
     }
 
     /* Sliding Navigation Pill */
@@ -2014,24 +2014,9 @@
 
   <header class="site-nav" id="siteNav">
     <nav class="nav-shell" aria-label="Navigation principale">
-      <!-- Clean Geometric NT_ Tech Monogram (No box, no text beside) -->
       <a class="brand" href="#accueil" aria-label="Nadège TOVIHOUANDE — Accueil">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 68 48" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="logoN" x1="4" y1="8" x2="36" y2="40" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#E4FF9E" />
-                <stop offset="1" stop-color="#84CC16" />
-              </linearGradient>
-              <linearGradient id="logoT" x1="40" y1="8" x2="62" y2="40" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#FFAE8F" />
-                <stop offset="1" stop-color="#FF6B4A" />
-              </linearGradient>
-            </defs>
-            <path d="M4 40 10 8h6.5l11.2 20.5L31.5 8H38l-6 32h-6.5L15.3 19.5 11.5 40H4Z" fill="url(#logoN)" />
-            <path d="M42 8h21l-1.2 6.5h-7.3L49.7 40h-6.5L48 14.5h-7.2L42 8Z" fill="url(#logoT)" />
-            <path d="M53.5 34.5h10l-1 5.5h-10l1-5.5Z" fill="#BEF264" />
-          </svg>
+        <span class="brand-mark">
+          <img src="assets/monogramme-nt.png" alt="" width="1170" height="794">
         </span>
       </a>
 
