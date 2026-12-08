@@ -2063,7 +2063,7 @@
     @media (max-width: 760px) {
       .projects-intro { transform:none; margin-top:6px; }
       .projects-toolbar { display:grid; grid-template-columns:minmax(0,1fr); justify-items:stretch; gap:10px; margin-bottom:24px; }
-      .filter-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:6px; padding:6px; border-radius:18px; }
+      .filter-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; gap:6px; padding:6px; border-radius:18px; }
       .filter-btn { width:100%; min-width:0; min-height:40px; padding:8px 6px; font-size:clamp(11px,2.8vw,13px); white-space:nowrap; }
       .projects-all-btn { justify-self:end; min-width:148px; min-height:42px; margin-left:0; padding-inline:16px; font-size:12px; }
       .wrap { width: min(var(--max), calc(100% - 28px)); }
@@ -2124,8 +2124,7 @@
     }
 
     @media (max-width: 360px) {
-      .filter-tabs { grid-template-columns:1fr; }
-      .filter-btn { min-height:36px; }
+      .filter-btn { min-height:36px; padding-inline:3px; font-size:10px; }
       .projects-all-btn { width:100%; justify-self:stretch; }
     }
 
@@ -2456,7 +2455,6 @@
         <div class="projects-toolbar" data-reveal>
           <div class="filter-tabs" role="tablist" aria-label="Filtrer les projets" data-i18n-aria="aria.filters">
             <button class="filter-btn active" type="button" data-filter="all" data-i18n="proj.fAll">Tous (6)</button>
-            <button class="filter-btn" type="button" data-filter="live" data-i18n="proj.fLive">En ligne (2)</button>
             <button class="filter-btn" type="button" data-filter="web" data-i18n="proj.fWeb">Web (4)</button>
             <button class="filter-btn" type="button" data-filter="mobile" data-i18n="proj.fMobile">Mobile (2)</button>
           </div>
