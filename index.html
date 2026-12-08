@@ -1766,35 +1766,60 @@
     /* =========================================================
        JOURNEY / TIMELINE
        ========================================================= */
-    .journey-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .journey-card {
-      position: relative;
-      display: grid;
-      grid-template-columns: 125px 1fr;
-      gap: 18px;
-      padding: 24px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: rgba(15, 23, 42, 0.72);
-      transition: transform 0.3s var(--ease-spring), border-color 0.25s ease;
-    }
-    .journey-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 138, 101, 0.42);
-    }
-    .journey-date {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--coral);
-      font-size: 12px;
-      font-weight: 600;
-      padding-top: 3px;
-    }
-    .journey-card h3 { margin: 0 0 6px; font-size: 16.5px; line-height: 1.4; }
-    .journey-card p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+    .journey-feature { display:grid; grid-template-columns:minmax(250px,.72fr) minmax(0,1.28fr); gap:26px; align-items:start; }
+    .journey-preview { position:relative; display:grid; grid-template-columns:minmax(0,1.4fr) minmax(210px,.6fr); align-items:center; gap:24px; min-height:260px; padding:clamp(24px,4vw,42px); overflow:hidden; border:1px solid var(--border); border-radius:var(--radius-xl); background:linear-gradient(120deg,rgba(15,23,42,.82),rgba(8,13,23,.72)); box-shadow:0 22px 54px rgba(0,0,0,.18); }
+    .journey-preview-copy { position:relative; z-index:2; max-width:690px; }
+    .journey-preview-copy h3 { margin:5px 0 12px; font:700 clamp(23px,3vw,34px)/1.18 'Space Grotesk',sans-serif; letter-spacing:-.035em; }
+    .journey-preview-copy>p:not(.journey-profile-kicker) { max-width:650px; margin:0; color:var(--muted); }
+    .journey-preview-highlights { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 22px; }
+    .journey-preview-highlights span { padding:7px 11px; border:1px solid var(--border); border-radius:999px; background:rgba(15,23,42,.6); color:var(--muted); font-size:11px; font-weight:650; }
+    .journey-preview-link { min-height:44px; }
+    .journey-preview-link svg { width:17px; height:17px; }
+    .journey-preview-art { position:relative; display:grid; min-height:190px; place-items:center; overflow:hidden; isolation:isolate; }
+    .journey-preview-orbit { position:absolute; width:min(100%,220px); aspect-ratio:1; border:1px solid rgba(190,242,100,.3); border-radius:50%; transform:rotate(-22deg) scaleY(.66); animation:preview-orbit 8s ease-in-out infinite alternate; }
+    .journey-preview-orbit-b { width:min(82%,180px); border-color:rgba(255,138,101,.35); transform:rotate(35deg) scaleY(.7); animation-delay:-3s; }
+    .journey-preview-year { position:relative; z-index:1; display:flex; align-items:center; gap:10px; color:var(--text); font:700 clamp(21px,3vw,30px)/1 'Space Grotesk',sans-serif; letter-spacing:-.04em; }
+    .journey-preview-year i { color:var(--lime); font-style:normal; }
+    @keyframes preview-orbit { from { rotate:-8deg; scale:.96 .68; } to { rotate:8deg; scale:1.05 .72; } }
+    @media (prefers-reduced-motion:reduce) { .journey-preview-orbit { animation:none; } }
+    .journey-profile-card { position:sticky; top:104px; overflow:hidden; border:1px solid var(--border); border-radius:var(--radius-xl); background:linear-gradient(150deg,rgba(15,23,42,.82),rgba(8,13,23,.9)); box-shadow:0 22px 54px rgba(0,0,0,.18); }
+    .journey-photo-stage { position:relative; display:grid; min-height:300px; place-items:end center; overflow:hidden; isolation:isolate; background:radial-gradient(ellipse at 52% 40%,rgba(190,242,100,.16),transparent 55%),radial-gradient(ellipse at 82% 72%,rgba(255,138,101,.16),transparent 50%),linear-gradient(145deg,rgba(19,31,48,.4),rgba(8,13,23,.25)); }
+    .journey-photo-stage::before,.journey-photo-stage::after { position:absolute; content:""; z-index:0; border:1px solid rgba(190,242,100,.24); border-radius:50%; }
+    .journey-photo-stage::before { width:78%; aspect-ratio:1; bottom:-23%; left:11%; }
+    .journey-photo-stage::after { width:62%; aspect-ratio:1; bottom:-13%; left:19%; border-color:rgba(255,138,101,.28); }
+    .journey-photo { position:relative; z-index:1; width:min(80%,240px); height:300px; object-fit:cover; object-position:center 46%; -webkit-mask-image:radial-gradient(ellipse 78% 83% at 50% 45%,#000 58%,rgba(0,0,0,.88) 73%,transparent 100%); mask-image:radial-gradient(ellipse 78% 83% at 50% 45%,#000 58%,rgba(0,0,0,.88) 73%,transparent 100%); filter:grayscale(1) contrast(.96) brightness(.92) drop-shadow(0 16px 26px rgba(0,0,0,.24)); animation:journey-photo-in 1.15s var(--ease-out) both; }
+    @keyframes journey-photo-in { from { opacity:0; transform:translateY(22px) scale(.97); } to { opacity:1; transform:translateY(0) scale(1); } }
+    .journey-profile-copy { padding:22px 24px 24px; }
+    .journey-profile-kicker,.journey-subtitle { margin:0 0 8px; color:var(--lime); font:600 10px 'JetBrains Mono',monospace; letter-spacing:.13em; text-transform:uppercase; }
+    .journey-profile-copy h3 { margin:0 0 7px; font:650 19px/1.3 'Space Grotesk',sans-serif; }
+    .journey-profile-copy p:last-child { margin:0; color:var(--muted); font-size:12.5px; line-height:1.65; }
+    .journey-timeline { position:relative; display:grid; gap:12px; margin:0; padding:0 0 0 19px; list-style:none; }
+    .journey-timeline::before { position:absolute; top:13px; bottom:18px; left:5px; width:1px; content:""; background:linear-gradient(var(--lime),rgba(255,138,101,.45),transparent); }
+    .journey-entry { position:relative; display:grid; grid-template-columns:118px minmax(0,1fr); gap:14px; padding:17px 18px; border:1px solid var(--border); border-radius:16px; background:rgba(15,23,42,.66); transition:transform .3s var(--ease-spring),border-color .25s,box-shadow .3s; }
+    .journey-entry::before { position:absolute; top:23px; left:-20px; width:9px; height:9px; content:""; border:2px solid var(--bg); border-radius:50%; background:var(--lime); box-shadow:0 0 0 3px rgba(190,242,100,.15); }
+    .journey-entry:hover { transform:translateY(-2px); border-color:rgba(190,242,100,.36); box-shadow:0 14px 30px rgba(0,0,0,.14); }
+    .journey-date { padding-top:3px; color:var(--coral); font:600 10px/1.5 'JetBrains Mono',monospace; }
+    .journey-entry h3 { margin:0 0 5px; font-size:14px; line-height:1.4; }
+    .journey-entry p { margin:0; color:var(--muted); font-size:12px; line-height:1.6; }
+    .journey-certifications { margin-top:40px; }
+    .journey-certifications-head { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:16px; }
+    .journey-certifications-head h3 { margin:0; font:650 clamp(20px,2.5vw,27px)/1.2 'Space Grotesk',sans-serif; }
+    .journey-certifications-head p { max-width:440px; margin:0; color:var(--muted); font-size:12px; }
+    .journey-cert-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .journey-cert-card { display:flex; min-width:0; flex-direction:column; overflow:hidden; border:1px solid var(--border); border-radius:17px; background:rgba(15,23,42,.68); text-decoration:none; transition:transform .32s var(--ease-spring),border-color .25s,box-shadow .3s; }
+    .journey-cert-card:hover { transform:translateY(-4px); border-color:rgba(190,242,100,.4); box-shadow:0 18px 38px rgba(0,0,0,.18); }
+    .journey-cert-card:focus-visible { outline:3px solid var(--lime); outline-offset:3px; }
+    .journey-cert-image { display:grid; aspect-ratio:16/10; place-items:center; overflow:hidden; background:#f7f8fa; }
+    .journey-cert-image img { width:100%; height:100%; object-fit:contain; transition:transform .45s var(--ease-out); }
+    .journey-cert-card:hover .journey-cert-image img { transform:scale(1.035); }
+    .journey-cert-copy { padding:14px 15px 16px; }
+    .journey-cert-copy small { display:block; margin-bottom:6px; color:var(--coral); font:600 9px 'JetBrains Mono',monospace; letter-spacing:.08em; text-transform:uppercase; }
+    .journey-cert-copy h4 { margin:0 0 5px; font-size:13px; line-height:1.4; }
+    .journey-cert-copy p { margin:0; color:var(--muted); font-size:11px; line-height:1.55; }
+    .journey-learning { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; }
+    .journey-learning-card { padding:15px 17px; border:1px solid var(--border); border-radius:15px; background:rgba(15,23,42,.48); }
+    .journey-learning-card strong { display:block; margin-bottom:4px; font-size:12px; }
+    .journey-learning-card span { color:var(--muted); font-size:11px; line-height:1.5; }
 
     /* =========================================================
        CONTACT BANNER & FOOTER
@@ -2044,9 +2069,18 @@
       .project-grid,
       .suggestions-grid,
       .skill-grid,
-      .journey-grid,
       .form-grid,
       .brief-actions { grid-template-columns: 1fr; }
+      .journey-feature { grid-template-columns:1fr; gap:20px; }
+      .journey-preview { grid-template-columns:1fr; gap:4px; }
+      .journey-preview-art { position:absolute; right:-54px; bottom:-54px; width:190px; min-height:190px; opacity:.32; pointer-events:none; }
+      .journey-preview-copy { max-width:100%; }
+      .journey-profile-card { position:relative; top:auto; display:grid; grid-template-columns:minmax(150px,.75fr) minmax(0,1.25fr); align-items:center; }
+      .journey-photo-stage,.journey-photo { min-height:220px; height:220px; }
+      .journey-photo { width:min(100%,170px); }
+      .journey-profile-copy { padding:18px; }
+      .journey-entry { grid-template-columns:112px minmax(0,1fr); }
+      .journey-cert-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .contact-panel { flex-direction: column; align-items: flex-start; }
       .contact-actions { width: 100%; min-width: 0; }
       .footer-main { grid-template-columns: 1fr; gap: 28px; }
@@ -2055,7 +2089,6 @@
       .hero-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(5px, 2vw, 10px); }
       .metric-item { min-width: 0; }
       .metric-item small { font-size: clamp(10px, 2.7vw, 11px); line-height: 1.25; min-height: 2.5em; overflow-wrap: normal; word-break: normal; hyphens: none; }
-      .journey-card { grid-template-columns: 1fr; gap: 6px; }
       .cube-stage { flex-direction: column; text-align: center; }
     }
 
@@ -2068,6 +2101,18 @@
       .nav-cta span { font-size: 0; line-height: 0; }
       .nav-cta span::after { content: "Démarrer"; font-size: 10px; line-height: 1; }
       html[lang="en"] .nav-cta span::after { content: "Start"; }
+      .journey-profile-card { grid-template-columns:minmax(112px,.72fr) minmax(0,1.28fr); }
+      .journey-photo-stage,.journey-photo { min-height:190px; height:190px; }
+      .journey-profile-copy { padding:14px 12px; }
+      .journey-profile-copy h3 { font-size:16px; }
+      .journey-profile-copy p:last-child { font-size:11px; }
+      .journey-timeline { gap:10px; padding-left:17px; }
+      .journey-entry { grid-template-columns:1fr; gap:4px; padding:14px; }
+      .journey-entry::before { top:18px; left:-18px; }
+      .journey-certifications-head { display:block; }
+      .journey-certifications-head>p { margin-top:9px; }
+      .journey-cert-grid,.journey-learning { grid-template-columns:1fr; }
+      .journey-certifications { margin-top:32px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2118,8 +2163,10 @@
     html.light .button-ghost:hover { background:#fff; border-color:var(--border-lime); box-shadow:0 10px 26px rgba(15,23,42,.10); }
     html.light .lang-switch { background:#fff; } html.light .lang-btn.active { color:var(--lime-strong); } html.light .nav-cta { color:#172033; }
     html.light .hero-copy, html.light .hero-subtitle, html.light .section-head p, html.light .project-card p, html.light .suggestion-card p, html.light .brief-panel p, html.light .skill-card p, html.light .journey-card p { color:var(--text-secondary); }
+    html.light .journey-profile-copy p:last-child, html.light .journey-entry p, html.light .journey-certifications-head>p, html.light .journey-cert-copy p, html.light .journey-learning-card span { color:var(--text-secondary); }
     html.light .gradient-text { background-image:linear-gradient(105deg,#456b10 5%,#668e22 45%,#a33f1d 96%); }
     html.light .hero-title, html.light .section-head h2, html.light .project-card h3, html.light .suggestion-card h3, html.light .skill-card h3, html.light .journey-card h3 { color:var(--text); }
+    html.light .journey-profile-copy h3, html.light .journey-entry h3, html.light .journey-certifications-head h3, html.light .journey-cert-copy h4, html.light .journey-learning-card strong { color:var(--text); }
     html.light .hero-metrics, html.light .metric-item { color:var(--text-secondary); }
     html.light .visitor-guide-bar, html.light .filter-tabs, html.light .cube-stage, html.light .footer-social { background:rgba(255,255,255,.84); }
     html.light .guide-pill { background:rgba(15,23,42,.025); }
@@ -2131,8 +2178,12 @@
     html.light .portrait-label span { color:#526174; }
     html.light .floating-chip { background:rgba(255,255,255,.96); color:#172033; box-shadow:0 14px 32px rgba(15,23,42,.16); }
     html.light .filter-btn.active { color:var(--lime-strong); }
-    html.light .project-card, html.light .suggestion-card, html.light .brief-panel, html.light .skill-card, html.light .journey-card, html.light .contact-panel, html.light .info-card { background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(246,249,253,.98)); box-shadow:0 16px 42px rgba(15,23,42,.07); }
-    html.light .project-card:hover, html.light .suggestion-card:hover, html.light .skill-card:hover, html.light .journey-card:hover { box-shadow:0 24px 56px rgba(15,23,42,.13); }
+    html.light .project-card, html.light .suggestion-card, html.light .brief-panel, html.light .skill-card, html.light .journey-card, html.light .journey-profile-card, html.light .journey-entry, html.light .journey-cert-card, html.light .journey-learning-card, html.light .contact-panel, html.light .info-card { background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(246,249,253,.98)); box-shadow:0 16px 42px rgba(15,23,42,.07); }
+    html.light .project-card:hover, html.light .suggestion-card:hover, html.light .skill-card:hover, html.light .journey-card:hover, html.light .journey-entry:hover, html.light .journey-cert-card:hover { box-shadow:0 24px 56px rgba(15,23,42,.13); }
+    html.light .journey-photo-stage { background:radial-gradient(ellipse at 52% 40%,rgba(132,176,53,.14),transparent 55%),radial-gradient(ellipse at 82% 72%,rgba(189,81,45,.12),transparent 50%),linear-gradient(145deg,#eef3f7,#e7edf4); }
+    html.light .journey-photo { filter:grayscale(1) contrast(.94) brightness(1.06) drop-shadow(0 14px 24px rgba(30,41,59,.16)); }
+    html.light .journey-preview { background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(243,247,251,.92)); box-shadow:0 16px 42px rgba(15,23,42,.08); }
+    html.light .journey-preview-highlights span { background:rgba(255,255,255,.82); color:#526174; }
     html.light .project-card.is-live { background:radial-gradient(circle at 92% 6%,rgba(132,176,53,.08),transparent 44%),linear-gradient(155deg,#fff,#f3f7fb); }
     html.light .card-preview { background:linear-gradient(145deg,#e8eef6,#f7f9fc); }
     html.light .card-preview-glow { opacity:.45; }
@@ -2192,7 +2243,7 @@
           <li><a href="projets.html" data-i18n="nav.projects">Projets</a></li>
           <li><a href="#idees" data-i18n="nav.services">Services</a></li>
           <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
-          <li><a href="#parcours" data-i18n="nav.journeyCert">Parcours &amp; Certifications</a></li>
+          <li><a href="parcours.html" data-i18n="nav.journeyCert">Parcours &amp; Certifications</a></li>
           <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </div>
@@ -2863,48 +2914,28 @@
     <!-- =========================================================
          JOURNEY / TIMELINE
          ========================================================= -->
-    <section class="section section-alt" id="parcours" aria-labelledby="journeyTitle">
+    <section class="section section-alt" id="parcours-apercu" aria-labelledby="journeyTitle">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <div>
             <p class="section-kicker" data-i18n="journey.kicker">Formation &amp; Expérience</p>
-            <h2 id="journeyTitle" data-i18n-html="journey.title">Apprendre, bâtir et <span class="gradient-text">monter en exigence.</span></h2>
+            <h2 id="journeyTitle" data-fr="Un parcours tourné vers &lt;span class='gradient-text'&gt;la pratique.&lt;/span&gt;" data-en="A path shaped by &lt;span class='gradient-text'&gt;hands-on work.&lt;/span&gt;">Un parcours tourné vers <span class="gradient-text">la pratique.</span></h2>
           </div>
-          <p class="section-intro" data-i18n="journey.intro">Un parcours ancré dans la pratique : expérience en entreprise, formation informatique et apprentissage continu.</p>
+          <p class="section-intro" data-fr="Quelques repères sur mes expériences et ma formation. Retrouvez le parcours complet et les certificats sur leur page dédiée." data-en="A few highlights from my experience and education. Explore the complete timeline and certificates on their dedicated page.">Quelques repères sur mes expériences et ma formation. Retrouvez le parcours complet et les certificats sur leur page dédiée.</p>
         </div>
-
-        <div class="journey-grid">
-          <article class="journey-card" data-reveal style="--delay: 40ms">
-            <span class="journey-date">2025 — 2026</span>
-            <div>
-              <h3 data-i18n="journey.j1.title">Stagiaire Développeuse Web · Kapital Humain et Conseils</h3>
-              <p data-i18n="journey.j1.desc">Cotonou · Conception d’API REST (FastAPI), interfaces React.js, gestion PostgreSQL/SQLAlchemy, revues de code Git/GitHub et évolution produit.</p>
+        <div class="journey-preview" data-reveal>
+          <div class="journey-preview-copy">
+            <p class="journey-profile-kicker" data-i18n="journey.profileKicker">Parcours professionnel</p>
+            <h3 data-fr="De la formation informatique à la &lt;span class='gradient-text'&gt;réalisation de produits.&lt;/span&gt;" data-en="From computing studies to &lt;span class='gradient-text'&gt;building digital products.&lt;/span&gt;">De la formation informatique à la <span class="gradient-text">réalisation de produits.</span></h3>
+            <p data-fr="Licence en Informatique de Gestion, expériences en développement web et mobile, transmission et apprentissage continu." data-en="A degree in business computing, web and mobile development experience, teaching, and continuous learning.">Licence en Informatique de Gestion, expériences en développement web et mobile, transmission et apprentissage continu.</p>
+            <div class="journey-preview-highlights">
+              <span data-fr="ENEAM · UAC · 2023–2026" data-en="ENEAM · UAC · 2023–2026">ENEAM · UAC · 2023–2026</span>
+              <span data-fr="Développement · Formation · Mentorat" data-en="Development · Teaching · Mentoring">Développement · Formation · Mentorat</span>
+              <span data-fr="Certificats &amp; formations continues" data-en="Certificates &amp; continued learning">Certificats &amp; formations continues</span>
             </div>
-          </article>
-
-          <article class="journey-card" data-reveal style="--delay: 90ms">
-            <span class="journey-date">2023 — 2026</span>
-            <div>
-              <h3 data-i18n="journey.j2.title">Licence en Analyse Informatique et Programmation</h3>
-              <p data-i18n="journey.j2.desc">UAC-ENEAM, Bénin · Obtenue en 2026 — spécialisation en développement logiciel et systèmes d’information.</p>
-            </div>
-          </article>
-
-          <article class="journey-card" data-reveal style="--delay: 140ms">
-            <span class="journey-date">2026</span>
-            <div>
-              <h3 data-i18n="journey.j3.title">Formation Dart &amp; Flutter · NextFlutter</h3>
-              <p data-i18n="journey.j3.desc">Architecture mobile multiplateforme, gestion de routes, consommation d’API et composants réactifs.</p>
-            </div>
-          </article>
-
-          <article class="journey-card" data-reveal style="--delay: 190ms">
-            <span class="journey-date" data-i18n="journey.j4.date">2026 · En cours</span>
-            <div>
-              <h3 data-i18n="journey.j4.title">Machine Learning · DataCamp</h3>
-              <p data-i18n="journey.j4.desc">Approfondissement des fondamentaux de l’apprentissage automatique et de la manipulation de données en Python.</p>
-            </div>
-          </article>
+            <a class="button button-primary journey-preview-link" href="parcours.html"><span data-fr="Découvrir mon parcours complet" data-en="Explore my full journey">Découvrir mon parcours complet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="journey-preview-art" aria-hidden="true"><span class="journey-preview-orbit journey-preview-orbit-a"></span><span class="journey-preview-orbit journey-preview-orbit-b"></span><span class="journey-preview-year">2023 <i>→</i> 2026</span></div>
         </div>
       </div>
     </section>
@@ -2976,7 +3007,7 @@
           <li><a href="#projets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg><span data-i18n="footer.proj">Projets &amp; Démos</span></a></li>
           <li><a href="#idees"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="footer.ideas">Cadrage de projet</span></a></li>
           <li><a href="#competences"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg><span data-i18n="nav.skills">Compétences</span></a></li>
-          <li><a href="#parcours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="nav.journey">Parcours</span></a></li>
+          <li><a href="parcours.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="nav.journey">Parcours</span></a></li>
         </ul>
       </div>
 
@@ -3041,13 +3072,13 @@
           'process.kicker': 'A clear process · Regular updates', 'process.title': 'From first idea to launch, <span class="gradient-text">we move forward step by step.</span>', 'process.intro': 'You know where the project stands, what comes next, and which decisions need your input at each stage.', 'process.s1.title': 'Listen & define', 'process.s1.desc': 'We clarify the goal, intended users, constraints, and priorities before agreeing on a realistic scope.', 'process.s1.result': 'shared needs and priorities.', 'process.s2.title': 'Model & design', 'process.s2.desc': 'I map the user flows, data, and architecture, then we validate the approach that best fits the need before development.', 'process.s2.result': 'a clear design and delivery plan.', 'process.s3.title': 'Build & review', 'process.s3.desc': 'I develop features in stages, share progress, and gather your feedback to refine the product.', 'process.s3.result': 'features reviewed together.', 'process.s4.title': 'Deploy & support', 'process.s4.desc': 'I prepare launch based on the project environment, then we agree on any refinements and useful follow-up after delivery.', 'process.s4.result': 'a clear handover and next steps.', 'process.result': 'Outcome:', 'process.cta': 'Let’s discuss your project', 'aria.process': 'Project support steps', 'ideas.kicker': 'Project guidance · Requirements', 'ideas.title': 'Have a project in mind? <span class="gradient-text">Let’s shape it together.</span>', 'ideas.intro': 'Let’s discuss your project. I’ll guide you from <strong>scoping to deployment</strong>, with clear updates along the way. Choose a starting point to prepare our conversation.', 'ideas.s1.title': 'Web Platform & Business Tool', 'ideas.s1.desc': 'Dashboards, role management, workflow automation, and real-time activity tracking.', 'ideas.selectCta': 'Prepare a quote request →', 'ideas.s2.title': 'iOS & Android Mobile App', 'ideas.s2.desc': 'A high-performance cross-platform app with secure sign-in, real-time notifications, and cloud sync.', 'ideas.s3.title': 'E-commerce, Booking & Business Website', 'ideas.s3.desc': 'A conversion-focused website with catalog management, appointments, ticketing, or order tracking.', 'ideas.s4.title': 'REST API, Cloud & Technical Support', 'ideas.s4.desc': 'Secure API design, database modeling, technical migrations, or extra support for your team.',
           'brief.title': 'Tell me what you need', 'brief.badge': 'Interactive guide', 'brief.typeLabel': '1. Type of project', 'brief.c1': 'Full-Stack Web', 'brief.c2': 'Mobile App', 'brief.c3': 'Website & Front End', 'brief.c4': 'API & Security', 'brief.c5': 'Role / Contract', 'brief.nameLabel': '2. Your name or organization', 'brief.namePh': 'e.g. Alex / Studio K', 'brief.timeLabel': '3. Desired timeline', 'brief.t1': 'Urgent (2–4 weeks)', 'brief.t2': 'Mid-term (1–3 months)', 'brief.t3': 'Flexible / Exploring', 'brief.needLabel': '4. Describe your idea or goal', 'brief.needPh': 'e.g. I want to build a management app…', 'brief.sendEmail': 'Request a quote by email', 'brief.sendWa': 'Request a quote on WhatsApp', 'brief.copy': 'Copy summary',
           'skills.kicker': 'Technical expertise', 'skills.title': 'End-to-end skills, <span class="gradient-text">from interface to security.</span>', 'skills.copy': 'I enjoy building cohesive products from end to end: responsive front ends, robust back ends (FastAPI, Django, Laravel), Flutter mobile apps, and sound security practices.', 'skills.cubeTitle': '360° Web & Mobile Architecture', 'skills.cubeDesc': 'Hover over the 3D cube: each layer of my stack works together, from the user interface to APIs and databases.', 'skills.c1.title': 'Front-End Development', 'skills.c1.desc': 'React.js, Next.js, TypeScript, Tailwind CSS, CSS/3D animations, and responsive web interfaces.', 'skills.c2.title': 'Back End & Data', 'skills.c2.desc': 'Python (FastAPI, Django), PHP (Laravel), PostgreSQL, Firebase, SQLAlchemy, Alembic, and REST APIs.', 'skills.c3.title': 'Mobile Development', 'skills.c3.desc': 'Flutter & Dart, Firebase integration (Auth, Firestore), GoRouter, Provider, and cross-platform apps.', 'skills.c4.title': 'Quality, Testing & DevOps', 'skills.c4.desc': 'Git/GitHub (code reviews, branches), Docker, Postman, unit and functional testing, and C/C++.', 'skills.secTitle': 'Offensive security, AI & continuous learning', 'skills.secDesc': 'Regular practice on TryHackMe, AI-assisted code review with systematic validation and testing, and Machine Learning training on DataCamp.',
-          'journey.kicker': 'Education & Experience', 'journey.title': 'Learn, build, and <span class="gradient-text">keep raising the bar.</span>', 'journey.intro': 'A hands-on journey shaped by industry experience, computer science studies, and continuous learning.', 'journey.j1.title': 'Web Developer Intern · Kapital Humain et Conseils', 'journey.j1.desc': 'Cotonou · REST API design (FastAPI), React.js interfaces, PostgreSQL/SQLAlchemy, Git/GitHub code reviews, and product development.', 'journey.j2.title': 'Bachelor’s Degree in Computer Analysis and Programming', 'journey.j2.desc': 'UAC-ENEAM, Benin · Completed in 2026 — focused on software development and information systems.', 'journey.j3.title': 'Dart & Flutter Training · NextFlutter', 'journey.j3.desc': 'Cross-platform mobile architecture, routing, API integration, and reactive components.', 'journey.j4.date': '2026 · In progress', 'journey.j4.title': 'Machine Learning · DataCamp', 'journey.j4.desc': 'Building a deeper understanding of machine learning fundamentals and data manipulation in Python.',
+          'journey.kicker': 'Education & Experience', 'journey.title': 'Learn, build, and <span class="gradient-text">keep raising the bar.</span>', 'journey.intro': 'A hands-on journey shaped by industry experience, computer science studies, and continuous learning.', 'journey.j1.title': 'Web Developer Intern · Kapital Humain et Conseils', 'journey.j1.desc': 'Cotonou · REST API design (FastAPI), React.js interfaces, PostgreSQL/SQLAlchemy, Git/GitHub code reviews, and product development.', 'journey.j2.title': 'Bachelor’s Degree in Computer Analysis and Programming', 'journey.j2.desc': 'UAC-ENEAM, Benin · Completed in 2026 — focused on software development and information systems.', 'journey.j3.title': 'Dart & Flutter Training · NextFlutter', 'journey.j3.desc': 'Cross-platform mobile architecture, routing, API integration, and reactive components.', 'journey.j4.date': '2026 · In progress', 'journey.j4.title': 'Machine Learning · DataCamp', 'journey.j4.desc': 'Building a deeper understanding of machine learning fundamentals and data manipulation in Python.', 'journey.profileKicker': 'Professional journey', 'journey.profileText': 'Web & mobile developer · Cotonou, Benin', 'journey.ambassador.date': 'Since Oct. 2026', 'journey.ambassador.title': 'Ambassador · 10000 Codeurs', 'journey.ambassador.desc': 'Ambassador with 10000 Codeurs since October 29, 2026.', 'journey.payfia.date': 'Since Oct. 2026', 'journey.payfia.title': 'Mobile Developer · Payfia', 'journey.payfia.desc': 'Togo · Remote · Since October 14, 2026.', 'journey.androcrea.date': 'Since Sep. 2026', 'journey.androcrea.title': 'Web & Mobile Development Trainer · AndroCréa', 'journey.androcrea.desc': 'Lokossa, Benin · Remote · Since September 2026.', 'journey.codealpha.date': 'Sep. 20 – Oct. 20, 2026', 'journey.codealpha.title': 'Application Development Intern · CodeAlpha', 'journey.codealpha.desc': 'India · Remote · September 20 to October 20, 2026.', 'journey.kapital.date': '2025 — 2026', 'journey.kapital.title': 'Web Development Internship · Kapital Humain et Conseils', 'journey.kapital.desc': 'Cotonou, Benin · June–August 2025, then March–July 2026.', 'journey.degree.title': 'Bachelor’s Degree in Business Computing', 'journey.degree.desc': 'Computer Analysis and Programming option · ENEAM, University of Abomey-Calavi (UAC), Benin.', 'journey.certKicker': 'Certifications & training', 'journey.certTitle': 'Learn, practice, validate', 'journey.certIntro': 'Focused training and certificates that complement my hands-on experience.', 'journey.cert.training': 'Training scholarship · 2026', 'journey.cert.certificate': 'Certificate · Aug. 24, 2026', 'journey.cert.certificate2025': 'Certificate · Mar. 2025', 'journey.cert.flutterfire.alt': 'FlutterFire Summer Camp certificate', 'journey.cert.flutterfire.title': 'FlutterFire Summer Camp', 'journey.cert.flutterfire.desc': 'Intensive Flutter & Firebase program · Certificate issued October 23, 2026.', 'journey.cert.unodc.alt': 'UNODC-SPARK certificate in cybercrime', 'journey.cert.unodc.title': 'Cybercrime · UNODC / SPARK', 'journey.cert.unodc.desc': 'Cybercrime e-learning course, completed August 24, 2026.', 'journey.cert.cursa.alt': 'Cursa certificate in database design and optimization', 'journey.cert.cursa.title': 'Database design & optimization', 'journey.cert.cursa.desc': '3 h 07 training course · March 6–10, 2025.', 'journey.learning.ml.title': 'Machine Learning · DataCamp', 'journey.learning.ml.desc': 'In progress · 2026', 'journey.learning.security.title': 'Offensive cybersecurity · TryHackMe', 'journey.learning.security.desc': 'Penetration testing · Ongoing learning',
           'contact.kicker': 'A first conversation, made simple', 'contact.title': 'Your next idea deserves <span class="gradient-text">a clear plan.</span>', 'contact.desc': 'Building a product, clarifying a business need, or exploring a full-stack web or mobile opportunity? Tell me a little about your context and we can find the right way forward, from design to deployment, with clear progress updates.', 'contact.note': 'A first idea is enough to get the conversation started.', 'contact.btnEmail': 'Request a quote', 'contact.btnWhatsApp': 'Request a quote on WhatsApp', 'contact.btnCv': 'Download my CV (PDF)', 'footer.desc': 'Full-stack web and mobile developer in Cotonou. I build reliable, fast applications designed to solve real needs.', 'footer.colExplore': 'Explore', 'footer.proj': 'Projects & Demos', 'footer.ideas': 'Project planning', 'footer.colContact': 'Contact', 'footer.cv': 'Download CV (PDF)', 'footer.location': 'Cotonou, Benin', 'footer.rights': 'Designed and built with care.', 'footer.top': 'Back to top',
           'suggestion.saas': 'Describe a web platform or business tool, including dashboards, user roles, workflow automation, and real-time activity tracking.',
           'suggestion.mobile': 'Describe your iOS or Android app, including its key features, sign-in, notifications, and cloud sync needs.',
           'suggestion.vitrine': 'Describe your website, online store, booking flow, catalog, ticketing, or order tracking needs.',
           'suggestion.api': 'Describe your API, cloud, security, database, migration, or technical support needs.',
-          'aria.nav': 'Main navigation', 'aria.loader': 'Loading portfolio', 'aria.metrics': 'Key figures', 'aria.whatsapp': 'Contact me on WhatsApp', 'aria.language': 'Site language', 'aria.menuOpen': 'Open menu', 'aria.menuClose': 'Close menu', 'aria.guide': 'Portfolio quick tour', 'aria.tech': 'Technologies', 'aria.filters': 'Filter projects', 'aria.social': 'Professional networks', 'aria.brandHome': 'Nadège TOVIHOUANDE — Home', 'aria.brandTop': 'Nadège TOVIHOUANDE — Back to top', 'aria.github': 'Nadège on GitHub', 'aria.linkedin': 'Nadège on LinkedIn', 'aria.email': 'Email',
+          'aria.nav': 'Main navigation', 'aria.loader': 'Loading portfolio', 'aria.metrics': 'Key figures', 'aria.journey': 'Professional experience and education', 'aria.learning': 'Ongoing training', 'aria.whatsapp': 'Contact me on WhatsApp', 'aria.language': 'Site language', 'aria.menuOpen': 'Open menu', 'aria.menuClose': 'Close menu', 'aria.guide': 'Portfolio quick tour', 'aria.tech': 'Technologies', 'aria.filters': 'Filter projects', 'aria.social': 'Professional networks', 'aria.brandHome': 'Nadège TOVIHOUANDE — Home', 'aria.brandTop': 'Nadège TOVIHOUANDE — Back to top', 'aria.github': 'Nadège on GitHub', 'aria.linkedin': 'Nadège on LinkedIn', 'aria.email': 'Email',
           'alt.portrait': 'Professional portrait of Nadège TOVIHOUANDE', 'title.cube': 'Hover to pause the 3D rotation',
           'brief.greeting': 'Hello Nadège,', 'brief.nameOrg': 'Name / Organization', 'brief.type': 'Project type', 'brief.timeline': 'Desired timeline', 'brief.description': 'Description', 'brief.source': 'Sent from your portfolio.', 'brief.visitor': 'Portfolio visitor', 'brief.subject': '[Portfolio] Quote request', 'toast.suggestion': 'Suggestion added to the project brief!', 'toast.email': 'Opening your email app with the brief filled in…', 'toast.whatsapp': 'Opening WhatsApp with your message…', 'toast.copied': 'Brief copied to the clipboard!', 'toast.copyFail': 'Could not copy automatically — use the email button.'
         }
@@ -3407,7 +3438,7 @@
         if (navItems.some((link) => link.getAttribute('href') === '#' + initialSection)) setActiveNav(initialSection);
         else updateActiveNavFromScroll();
       });
-      const sections = ['accueil', 'projets', 'idees', 'competences', 'parcours', 'contact']
+      const sections = ['accueil', 'projets', 'idees', 'competences', 'contact']
         .map((id) => document.getElementById(id))
         .filter(Boolean);
       window.addEventListener('resize', updateActiveNavFromScroll, { passive: true });
