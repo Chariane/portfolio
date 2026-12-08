@@ -40,25 +40,42 @@
     html.light .info-card{background:linear-gradient(145deg,#fff,#f5f7fa)}html.light .features li,html.light .tech,html.light .document-tab{background:#fff;color:#435168}html.light .document-tab[aria-selected="true"]{background:rgba(132,176,53,.12);color:#365314}
     html.light .document-view{background:linear-gradient(145deg,#fff,#edf2f8);box-shadow:0 22px 60px rgba(15,23,42,.10)}html.light .document-open:hover{color:var(--lime)}html.light .foot{color:#758196}
     @media(max-width:560px){.theme-toggle{width:34px;height:34px}.top-actions{gap:7px}}
+    .topbar-inner{position:relative}.page-nav{display:flex;align-items:center;gap:2px;padding:4px;border:1px solid var(--border);border-radius:999px;background:rgba(15,23,42,.48)}.page-nav a{position:relative;padding:7px 10px;border:1px solid transparent;border-radius:999px;color:var(--muted);font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap;transition:color .22s,background .22s,border-color .22s,transform .25s var(--ease-out);animation:nav-link-in .5s var(--ease-out) both;animation-delay:calc(var(--i,0)*55ms)}.page-nav a::after{content:"";position:absolute;right:11px;bottom:4px;left:11px;height:1px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--lime),var(--coral));transition:transform .28s var(--ease-out)}.page-nav a:hover{color:var(--text);background:rgba(255,255,255,.045);transform:translateY(-1px)}.page-nav a:hover::after{transform:scaleX(1)}.page-nav a[aria-current="page"]{color:var(--lime);border-color:rgba(190,242,100,.22);background:rgba(190,242,100,.08)}.back-link{transition:transform .25s var(--ease-out),color .2s,border-color .2s,box-shadow .25s}.back-link:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(190,242,100,.1)}.nav-menu-toggle{display:none;place-items:center;width:36px;height:36px;border:1px solid var(--border);border-radius:50%;background:rgba(15,23,42,.7);color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s,transform .25s}.nav-menu-toggle svg{width:17px;height:17px}.nav-menu-toggle:hover{color:var(--lime);border-color:rgba(190,242,100,.45);transform:translateY(-1px)}
+    @keyframes nav-link-in{from{opacity:0;translate:0 -7px}to{opacity:1;translate:0 0}}
+    @media(max-width:1120px){.page-nav{gap:0}.page-nav a{padding-inline:7px;font-size:10px}.brand-name{display:none}}
+    @media(max-width:940px){.topbar-inner{min-height:68px}.nav-menu-toggle{display:grid}.page-nav{position:absolute;top:calc(100% + 8px);right:0;left:0;z-index:3;display:none;padding:8px;border-radius:18px;background:rgba(6,9,17,.97);box-shadow:0 22px 55px rgba(0,0,0,.36)}.page-nav.open{display:block;animation:page-menu-in .28s var(--ease-out) both}.page-nav a{justify-content:center;padding:9px 10px;font-size:12px}.page-nav a::after{display:none}.top-actions{gap:8px}}
+    @keyframes page-menu-in{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @media(max-width:560px){.page-nav{display:none}.page-nav.open{display:block}.topbar-inner{gap:8px}.back-link{padding:8px 10px;font-size:11px}}
+    html.light .page-nav{background:rgba(255,255,255,.82)}html.light .page-nav a{color:#435168}html.light .page-nav a:hover{color:#172033;background:rgba(15,23,42,.045)}html.light .page-nav a[aria-current="page"]{color:#365314;background:rgba(132,176,53,.12)}html.light .nav-menu-toggle{background:#fff;color:#435168}html.light .page-nav.open{background:rgba(255,255,255,.98)}
+    @media(prefers-reduced-motion:reduce){.page-nav a,.back-link,.nav-menu-toggle{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="index.html#projets" aria-label="Nadège TOVIHOUANDE — portfolio">
+      <a class="brand" href="index.html#accueil" aria-label="Nadège TOVIHOUANDE — Retour à l’accueil">
         <img src="assets/monogramme-nt.png" alt="">
         <span class="brand-name">Nadège TOVIHOUANDE</span>
       </a>
+      <nav class="page-nav" id="pageNav" aria-label="Navigation principale">
+        <a href="index.html#accueil" id="navHome">Accueil</a>
+        <a href="projets.html" id="navProjects" aria-current="page">Projets</a>
+        <a href="index.html#idees" id="navServices">Services</a>
+        <a href="index.html#competences" id="navSkills">Compétences</a>
+        <a href="index.html#parcours" id="navJourney">Parcours &amp; Certifications</a>
+        <a href="index.html#contact" id="navContact">Contact</a>
+      </nav>
       <div class="top-actions">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Activer le thème clair" title="Activer le thème clair" aria-pressed="false"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke-linecap="round"/></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.6 8.6 0 1 0 20.5 15.2Z" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="lang-btn" id="languageToggle" type="button" aria-label="Change language">EN</button>
-        <a class="back-link" href="index.html#projets" id="backLink">← Retour aux projets</a>
+        <a class="back-link" href="index.html#accueil" id="backLink">← Retour à l’accueil</a>
+        <button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="pageNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </div>
   </header>
 
   <main class="wrap" id="mainContent">
-    <nav class="breadcrumb" aria-label="Fil d’Ariane" data-reveal="left"><a href="index.html" id="crumbHome">Portfolio</a><span class="crumb-sep">/</span><a href="index.html#projets" id="crumbProjects">Projets</a><span class="crumb-sep">/</span><span id="crumbCurrent"></span></nav>
+    <nav class="breadcrumb" aria-label="Fil d’Ariane" data-reveal="left"><a href="index.html#accueil" id="crumbHome">Portfolio</a><span class="crumb-sep">/</span><a href="projets.html" id="crumbProjects">Projets</a><span class="crumb-sep">/</span><span id="crumbCurrent"></span></nav>
     <section class="hero tilt-surface" data-tilt-max="2.5" data-reveal="right" aria-labelledby="projectTitle">
       <div>
         <p class="kicker" id="projectKicker"></p>
@@ -100,7 +117,7 @@
       <div class="document-view tilt-surface" id="documentView" data-tilt-max="2.5" role="tabpanel"></div>
     </section>
 
-    <footer class="foot"><div class="foot-inner"><span>© <span id="year"></span> Nadège TOVIHOUANDE</span><a href="index.html#projets" id="footerBack">Retour au portfolio</a></div></footer>
+    <footer class="foot"><div class="foot-inner"><span>© <span id="year"></span> Nadège TOVIHOUANDE</span><a href="index.html#accueil" id="footerBack">Retour à l’accueil</a></div></footer>
   </main>
 
   <script>
@@ -169,8 +186,8 @@
 
       const el = (id) => document.getElementById(id);
       const ui = {
-        fr: { back: '← Retour aux projets', home: 'Portfolio', projects: 'Projets', breadcrumb: 'Fil d’Ariane', kicker: 'Étude de projet', overview: 'Contexte & solution', problem: 'Problème résolu', solution: 'Approche proposée', features: 'Fonctionnalités principales', tech: 'Technologies', documents: 'Diagrammes du projet', openDocument: 'Ouvrir le diagramme en taille réelle ↗', live: 'Ouvrir l’application', code: 'Voir le code source', footer: 'Retour au portfolio' },
-        en: { back: '← Back to projects', home: 'Portfolio', projects: 'Projects', breadcrumb: 'Breadcrumb', kicker: 'Project study', overview: 'Context & solution', problem: 'Problem solved', solution: 'Proposed approach', features: 'Key features', tech: 'Technologies', documents: 'Project diagrams', openDocument: 'Open full-size diagram ↗', live: 'Open live application', code: 'View source code', footer: 'Back to portfolio' }
+        fr: { back: '← Retour à l’accueil', home: 'Portfolio', projects: 'Projets', navHome: 'Accueil', navProjects: 'Projets', navServices: 'Services', navSkills: 'Compétences', navJourney: 'Parcours & Certifications', navContact: 'Contact', breadcrumb: 'Fil d’Ariane', kicker: 'Étude de projet', overview: 'Contexte & solution', problem: 'Problème résolu', solution: 'Approche proposée', features: 'Fonctionnalités principales', tech: 'Technologies', documents: 'Diagrammes du projet', openDocument: 'Ouvrir le diagramme en taille réelle ↗', live: 'Ouvrir l’application', code: 'Voir le code source', footer: 'Retour à l’accueil' },
+        en: { back: '← Back to home', home: 'Portfolio', projects: 'Projects', navHome: 'Home', navProjects: 'Projects', navServices: 'Services', navSkills: 'Skills', navJourney: 'Experience & Certifications', navContact: 'Contact', breadcrumb: 'Breadcrumb', kicker: 'Project study', overview: 'Context & solution', problem: 'Problem solved', solution: 'Proposed approach', features: 'Key features', tech: 'Technologies', documents: 'Project diagrams', openDocument: 'Open full-size diagram ↗', live: 'Open live application', code: 'View source code', footer: 'Back to home' }
       };
       let language = 'fr';
       try { language = localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'fr'; } catch (_) {}
@@ -203,6 +220,12 @@
         document.documentElement.lang = language;
         document.title = `${content.title[language]} — ${language === 'en' ? 'Project Study' : 'Étude de projet'} | Nadège TOVIHOUANDE`;
         el('backLink').textContent = copy.back;
+        el('navHome').textContent = copy.navHome;
+        el('navProjects').textContent = copy.navProjects;
+        el('navServices').textContent = copy.navServices;
+        el('navSkills').textContent = copy.navSkills;
+        el('navJourney').textContent = copy.navJourney;
+        el('navContact').textContent = copy.navContact;
         el('crumbHome').textContent = copy.home;
         el('crumbProjects').textContent = copy.projects;
         el('crumbCurrent').textContent = content.title[language];
@@ -221,6 +244,8 @@
         el('projectTech').innerHTML = project.tech.map((name, index) => `<span class="tech" data-reveal="${index % 2 ? 'right' : 'left'}" style="--delay:${index * 55}ms">${name}</span>`).join('');
         el('languageToggle').textContent = language === 'en' ? 'FR' : 'EN';
         el('languageToggle').setAttribute('aria-label', language === 'en' ? 'Changer la langue' : 'Change language');
+        const menuToggle = el('navMenuToggle');
+        menuToggle.setAttribute('aria-label', language === 'en' ? (menuToggle.getAttribute('aria-expanded') === 'true' ? 'Close menu' : 'Open menu') : (menuToggle.getAttribute('aria-expanded') === 'true' ? 'Fermer le menu' : 'Ouvrir le menu'));
         const lightTheme = document.documentElement.classList.contains('light');
         const themeLabel = language === 'en' ? (lightTheme ? 'Switch to dark theme' : 'Switch to light theme') : (lightTheme ? 'Activer le thème sombre' : 'Activer le thème clair');
         themeToggle?.setAttribute('aria-label', themeLabel);
@@ -248,6 +273,20 @@
         try { localStorage.setItem('portfolio-language', language); } catch (_) {}
         setLanguage();
       });
+      const navMenu = el('pageNav');
+      const navMenuToggle = el('navMenuToggle');
+      const closeNavMenu = () => {
+        navMenu.classList.remove('open');
+        navMenuToggle.setAttribute('aria-expanded', 'false');
+        navMenuToggle.setAttribute('aria-label', language === 'en' ? 'Open menu' : 'Ouvrir le menu');
+      };
+      navMenuToggle.addEventListener('click', () => {
+        const open = navMenuToggle.getAttribute('aria-expanded') === 'true';
+        navMenuToggle.setAttribute('aria-expanded', String(!open));
+        navMenuToggle.setAttribute('aria-label', language === 'en' ? (open ? 'Open menu' : 'Close menu') : (open ? 'Ouvrir le menu' : 'Fermer le menu'));
+        navMenu.classList.toggle('open', !open);
+      });
+      navMenu.addEventListener('click', (event) => { if (event.target.closest('a')) closeNavMenu(); });
       setLanguage();
 
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

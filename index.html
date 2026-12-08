@@ -424,6 +424,7 @@
     .button svg { width: 17px; height: 17px; flex: none; transition: transform 0.28s var(--ease-spring); }
     .button:hover svg.arrow-move { transform: translateX(4px); }
     .button:hover svg.dl-move { transform: translateY(2px); }
+    .button:hover svg.eye-move { transform: scale(1.1); }
 
     .button-primary {
       border-color: var(--lime);
@@ -1021,6 +1022,8 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 22px;
     }
+    .projects-all-btn { flex:none; min-width:154px; margin-left:auto; box-shadow:0 12px 30px rgba(190,242,100,.2); }
+    .projects-all-btn:hover { box-shadow:0 18px 42px rgba(190,242,100,.32); }
 
     .project-card {
       position: relative;
@@ -1815,6 +1818,8 @@
     .contact-copy { position: relative; z-index: 1; max-width: 580px; }
     .contact-copy h2 { margin-bottom: 10px; font-size: clamp(28px, 3.8vw, 42px); }
     .contact-copy p { margin: 0; color: var(--text-secondary); font-size: 15px; }
+    .contact-note { display:flex; align-items:center; gap:9px; margin-top:20px!important; color:var(--text-secondary); font-size:12px!important; }
+    .contact-note::before { content:""; width:8px; height:8px; flex:none; border-radius:50%; background:var(--lime); box-shadow:0 0 0 5px rgba(190,242,100,.12),0 0 18px rgba(190,242,100,.45); }
     .contact-actions {
       position: relative;
       z-index: 1;
@@ -2034,7 +2039,7 @@
       .projects-intro { transform:none; margin-top:6px; }
       .wrap { width: min(var(--max), calc(100% - 28px)); }
       .nav-shell { width: min(var(--max), calc(100% - 28px)); }
-      .nav-cta { display: none; }
+      .nav-cta { display: inline-flex; min-height: 36px; padding: 0 9px; gap: 6px; font-size: 10px; }
       .section-head { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 30px; }
       .project-grid,
       .suggestions-grid,
@@ -2047,9 +2052,22 @@
       .footer-main { grid-template-columns: 1fr; gap: 28px; }
       .chip-top { left: -10px; }
       .chip-bottom { right: -10px; }
-      .hero-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .hero-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(5px, 2vw, 10px); }
+      .metric-item { min-width: 0; }
+      .metric-item small { font-size: clamp(10px, 2.7vw, 11px); line-height: 1.25; min-height: 2.5em; overflow-wrap: normal; word-break: normal; hyphens: none; }
       .journey-card { grid-template-columns: 1fr; gap: 6px; }
       .cube-stage { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 560px) {
+      .nav-shell { gap: 8px; }
+      .nav-actions { gap: 4px; }
+      .menu-toggle { width: 34px; height: 34px; }
+      .lang-globe { display: none; }
+      .lang-btn { padding: 4px 6px; font-size: 10px; }
+      .nav-cta span { font-size: 0; line-height: 0; }
+      .nav-cta span::after { content: "Démarrer"; font-size: 10px; line-height: 1; }
+      html[lang="en"] .nav-cta span::after { content: "Start"; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2171,9 +2189,10 @@
       <div class="nav-center" id="navMenu">
         <ul class="nav-links" id="navLinks">
           <li><a href="#accueil" class="active" data-i18n="nav.home">Accueil</a></li>
-          <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
+          <li><a href="projets.html" data-i18n="nav.projects">Projets</a></li>
           <li><a href="#idees" data-i18n="nav.services">Services</a></li>
-          <li><a href="#parcours" data-i18n="nav.journey">Parcours</a></li>
+          <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
+          <li><a href="#parcours" data-i18n="nav.journeyCert">Parcours &amp; Certifications</a></li>
           <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </div>
@@ -2192,7 +2211,7 @@
           <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
 
-        <a class="nav-cta" href="#idees">
+        <a class="nav-cta" href="demarrer.html">
           <span data-i18n="nav.cta">Démarrer un projet</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
@@ -2250,10 +2269,11 @@
                 <path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
-            <a class="button button-ghost" href="Cv_nadegetovihouande.pdf" download>
-              <span data-i18n="hero.btnCv">Télécharger mon CV</span>
-              <svg class="dl-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M12 3v12m-5-5 5 5 5-5M5 20h14" stroke-linecap="round" stroke-linejoin="round" />
+            <a class="button button-ghost" href="Cv_nadegetovihouande.pdf" target="_blank" rel="noopener noreferrer" aria-label="Voir mon CV au format PDF">
+              <span data-i18n="hero.btnCv">Voir mon CV</span>
+              <svg class="eye-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="12" cy="12" r="3" />
               </svg>
             </a>
           </div>
@@ -2375,6 +2395,10 @@
             <button class="filter-btn" type="button" data-filter="web" data-i18n="proj.fWeb">Web (4)</button>
             <button class="filter-btn" type="button" data-filter="mobile" data-i18n="proj.fMobile">Mobile (2)</button>
           </div>
+          <a class="button button-primary projects-all-btn" href="projets.html">
+            <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="proj.viewAll">Voir tout</span>
+          </a>
         </div>
 
         <div class="project-grid" id="projectGrid">
@@ -2631,6 +2655,7 @@
             </div>
           </article>
         </div>
+
       </div>
     </section>
 
@@ -2683,7 +2708,7 @@
                 </div>
                 <h3 data-i18n="ideas.s1.title">Plateforme Web &amp; Outil Métier</h3>
                 <p data-i18n="ideas.s1.desc">Tableaux de bord, gestion des rôles, automatisation des processus internes et suivi d’activité en temps réel.</p>
-                <span class="sug-cta" data-i18n="ideas.selectCta">Sélectionner cette solution →</span>
+                <span class="sug-cta" data-i18n="ideas.selectCta">Préparer une demande de devis →</span>
               </button>
 
               <button class="suggestion-card" type="button" data-suggestion="mobile" data-type="Application Mobile">
@@ -2692,7 +2717,7 @@
                 </div>
                 <h3 data-i18n="ideas.s2.title">Application Mobile iOS &amp; Android</h3>
                 <p data-i18n="ideas.s2.desc">Application multiplateforme performante avec authentification sécurisée, notifications temps réel et synchronisation cloud.</p>
-                <span class="sug-cta" data-i18n="ideas.selectCta">Sélectionner cette solution →</span>
+                <span class="sug-cta" data-i18n="ideas.selectCta">Préparer une demande de devis →</span>
               </button>
 
               <button class="suggestion-card" type="button" data-suggestion="vitrine" data-type="Site Web & Front-end">
@@ -2701,7 +2726,7 @@
                 </div>
                 <h3 data-i18n="ideas.s3.title">E-commerce, Réservation &amp; Vitrine</h3>
                 <p data-i18n="ideas.s3.desc">Plateforme web orientée conversion : gestion de catalogue, prise de rendez-vous, billetterie ou suivi de commandes.</p>
-                <span class="sug-cta" data-i18n="ideas.selectCta">Sélectionner cette solution →</span>
+                <span class="sug-cta" data-i18n="ideas.selectCta">Préparer une demande de devis →</span>
               </button>
 
               <button class="suggestion-card" type="button" data-suggestion="api" data-type="API & Sécurité">
@@ -2710,7 +2735,7 @@
                 </div>
                 <h3 data-i18n="ideas.s4.title">API REST, Cloud &amp; Recrutement</h3>
                 <p data-i18n="ideas.s4.desc">Conception d’API sécurisées, modélisation de bases de données, migration technique ou renfort au sein de votre équipe.</p>
-                <span class="sug-cta" data-i18n="ideas.selectCta">Sélectionner cette solution →</span>
+                <span class="sug-cta" data-i18n="ideas.selectCta">Préparer une demande de devis →</span>
               </button>
             </div>
           </div>
@@ -2754,11 +2779,11 @@
 
             <div class="brief-actions">
               <button class="button button-primary full-btn" type="submit">
-                <span data-i18n="brief.sendEmail">Envoyer mon brief par Email</span>
+                <span data-i18n="brief.sendEmail">Demander un devis par email</span>
                 <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 5 8 7 8-7M5 19h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Z"/></svg>
               </button>
               <button class="button button-coral" type="button" id="sendWhatsAppBtn" data-i18n="brief.sendWa">
-                Discuter sur WhatsApp
+                Demander un devis sur WhatsApp
               </button>
               <button class="button button-ghost" type="button" id="copyBriefBtn" data-i18n="brief.copy">
                 Copier le résumé
@@ -2768,50 +2793,6 @@
         </div>
       </div>
     </section>
-
-
-    <section class="section" id="accompagnement" aria-labelledby="processTitle">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="section-kicker" data-i18n="process.kicker">Une méthode claire · un suivi régulier</p>
-            <h2 id="processTitle" data-i18n-html="process.title">De l’idée au déploiement, <span class="gradient-text">on avance étape par étape.</span></h2>
-          </div>
-          <p class="section-intro" data-i18n="process.intro">Vous savez où en est le projet, ce qui vient ensuite et les décisions à prendre à chaque étape.</p>
-        </div>
-
-        <ol class="process-grid" aria-label="Étapes d’accompagnement" data-i18n-aria="aria.process">
-          <li class="process-card" data-reveal="left" style="--delay:40ms">
-            <div class="process-card-top"><span class="process-number">01 / 04</span><span class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2 1.4-4.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></span></div>
-            <h3 data-i18n="process.s1.title">Écouter &amp; cadrer</h3>
-            <p data-i18n="process.s1.desc">Nous clarifions l’objectif, les utilisateurs concernés, les contraintes et les priorités avant de fixer un périmètre réaliste.</p>
-            <p class="process-result"><strong data-i18n="process.result">À la clé :</strong> <span data-i18n="process.s1.result">des besoins et priorités partagés.</span></p>
-          </li>
-          <li class="process-card" data-reveal="right" style="--delay:100ms">
-            <div class="process-card-top"><span class="process-number">02 / 04</span><span class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="6" rx="1.5"/><rect x="13" y="14" width="8" height="6" rx="1.5"/><path d="M7 10v4a2 2 0 0 0 2 2h4m0-8h2a2 2 0 0 1 2 2v4"/></svg></span></div>
-            <h3 data-i18n="process.s2.title">Modéliser &amp; concevoir</h3>
-            <p data-i18n="process.s2.desc">Je structure les parcours, les données et l’architecture, puis nous validons les choix adaptés au besoin avant le développement.</p>
-            <p class="process-result"><strong data-i18n="process.result">À la clé :</strong> <span data-i18n="process.s2.result">une conception et un plan de réalisation clairs.</span></p>
-          </li>
-          <li class="process-card" data-reveal="left" style="--delay:160ms">
-            <div class="process-card-top"><span class="process-number">03 / 04</span><span class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg></span></div>
-            <h3 data-i18n="process.s3.title">Développer &amp; valider</h3>
-            <p data-i18n="process.s3.desc">Je construis les fonctionnalités par étapes, partage l’avancement et recueille vos retours pour ajuster le produit.</p>
-            <p class="process-result"><strong data-i18n="process.result">À la clé :</strong> <span data-i18n="process.s3.result">des fonctionnalités revues ensemble.</span></p>
-          </li>
-          <li class="process-card" data-reveal="right" style="--delay:220ms">
-            <div class="process-card-top"><span class="process-number">04 / 04</span><span class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m0 0L7 8m5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></span></div>
-            <h3 data-i18n="process.s4.title">Déployer &amp; accompagner</h3>
-            <p data-i18n="process.s4.desc">Je prépare la mise en ligne selon l’environnement du projet, puis nous convenons des ajustements et du suivi utile après livraison.</p>
-            <p class="process-result"><strong data-i18n="process.result">À la clé :</strong> <span data-i18n="process.s4.result">une livraison claire et les prochaines étapes.</span></p>
-          </li>
-        </ol>
-        <div class="process-cta-row" data-reveal>
-          <a class="button button-primary process-cta" href="#contact"><span data-i18n="process.cta">Parlons de votre projet</span><svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-      </div>
-    </section>
-
     <!-- =========================================================
          SKILLS + 3D ROTATING CUBE SHOWCASE
          ========================================================= -->
@@ -2935,21 +2916,19 @@
       <div class="wrap">
         <div class="contact-panel" data-reveal>
           <div class="contact-copy">
-            <p class="section-kicker" data-i18n="contact.kicker">Prise de contact directe</p>
-            <h2 id="contactTitle" data-i18n-html="contact.title">Discutons de votre prochain <span class="gradient-text">produit numérique.</span></h2>
-            <p data-i18n="contact.desc">Analysons vos besoins ou vos idées ensemble : je peux vous accompagner de la conception au déploiement, avec un suivi clair de l’avancement. Je suis aussi disponible pour une opportunité Full-Stack Web/Mobile.</p>
+            <p class="section-kicker" data-i18n="contact.kicker">Un premier échange, simplement</p>
+            <h2 id="contactTitle" data-i18n-html="contact.title">Votre prochaine idée mérite <span class="gradient-text">un vrai plan d’action.</span></h2>
+            <p data-i18n="contact.desc">Un produit à créer, un besoin métier à clarifier ou une opportunité Full-Stack Web/Mobile ? Présentez-moi votre contexte : nous verrons ensemble comment avancer, de la conception au déploiement, avec un suivi clair à chaque étape.</p>
+            <p class="contact-note" data-i18n="contact.note">Une première piste suffit pour lancer la discussion.</p>
           </div>
           <div class="contact-actions">
-            <a class="button button-primary" href="mailto:nadegetovihouande@gmail.com?subject=Prise%20de%20contact%20depuis%20votre%20portfolio">
-              <span data-i18n="contact.btnEmail">Écrire à Nadège</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 5 8 7 8-7M5 19h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Z"/></svg>
+            <a class="button button-primary" href="demarrer.html#briefForm">
+              <span data-i18n="contact.btnEmail">Demander un devis</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h6M9 14h6m-6 4h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
             <a class="button button-whatsapp" href="https://wa.me/2290152821306" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C8.86 3 3.04 8.8 3.04 15.94c0 2.28.6 4.5 1.75 6.47L3 29l6.77-1.77a13.04 13.04 0 0 0 6.24 1.59h.01C23.17 28.82 29 23.02 29 15.88A12.9 12.9 0 0 0 16.02 3Zm0 23.62h-.01c-1.92 0-3.81-.52-5.45-1.51l-.39-.23-4.02 1.05 1.07-3.91-.25-.4a10.72 10.72 0 0 1-1.66-5.68c0-5.92 4.83-10.73 10.77-10.73 2.87 0 5.57 1.12 7.6 3.14a10.65 10.65 0 0 1 3.15 7.58c0 5.92-4.84 10.73-10.81 10.73Zm5.91-8.04c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.31-.83 1.05-1.02 1.26-.19.21-.38.23-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.18-.31-.02-.48.14-.64.14-.14.32-.37.48-.55.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.53-.54-.72-.55l-.61-.01c-.21 0-.56.08-.86.4-.3.31-1.12 1.09-1.12 2.66 0 1.57 1.15 3.08 1.31 3.29.16.21 2.26 3.44 5.48 4.82.77.33 1.37.52 1.84.67.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.76.27-1.41.19-1.55-.08-.14-.29-.22-.61-.38Z"/></svg>
-              <span data-i18n="contact.btnWhatsApp">Écrire sur WhatsApp</span>
-            </a>
-            <a class="button button-ghost" href="Cv_nadegetovihouande.pdf" download data-i18n="contact.btnCv">
-              Télécharger mon CV (PDF)
+              <span data-i18n="contact.btnWhatsApp">Demander un devis sur WhatsApp</span>
             </a>
             <a class="contact-phone" href="tel:+2290152821306">+229 01 52 82 13 06 · Cotonou</a>
           </div>
@@ -3053,24 +3032,24 @@
       const translations = {
         en: {
           'skip': 'Skip to main content', 'loader.label': 'Loading your portfolio',
-          'nav.home': 'Home', 'nav.projects': 'Projects', 'nav.services': 'Services', 'nav.ideas': 'Ideas & Needs', 'nav.process': 'My Approach', 'nav.skills': 'Skills', 'nav.journey': 'Experience', 'nav.contact': 'Contact', 'nav.cta': 'Start a project',
+          'nav.home': 'Home', 'nav.projects': 'Projects', 'nav.services': 'Services', 'nav.ideas': 'Ideas & Needs', 'nav.process': 'My Approach', 'nav.skills': 'Skills', 'nav.journey': 'Experience', 'nav.journeyCert': 'Experience & Certifications', 'nav.contact': 'Contact', 'nav.cta': 'Start a project',
           'hero.available': 'Available · Cotonou, Benin',
           'hero.title': 'I build web and mobile products designed for real-world use.',
           'hero.copy': 'I’m Nadège TOVIHOUANDE, a full-stack web and mobile developer. I help clarify your needs and shape reliable, secure applications, from our first conversation through deployment.',
-          'hero.btnProjects': 'Explore my projects', 'hero.btnNeed': 'Describe your needs', 'hero.btnCv': 'Download my CV', 'hero.guideLabel': 'Quick tour:', 'hero.guideLive': 'Try the 2 live apps', 'hero.guideIdeas': 'Browse app ideas', 'hero.guideStack': 'Stack & technical profile', 'hero.m1': 'Web & mobile projects', 'hero.m2Unit': 'years', 'hero.m2': 'Years of experience', 'hero.m3': 'From idea to launch', 'hero.portraitRole': 'Web & Mobile Developer',
-          'proj.kicker': 'Projects & Work', 'proj.title': 'From real needs to <span class="gradient-text">deployed applications.</span>', 'proj.intro': 'Try the live applications or explore the source code and details of the projects.', 'proj.fAll': 'All (6)', 'proj.fLive': 'Live (2)', 'proj.fWeb': 'Web (4)', 'proj.fMobile': 'Mobile (2)', 'proj.liveBadge': 'Live', 'proj.p1.cat': 'Web · Collaborative SaaS', 'proj.p1.title': 'K-Planer — Team Management', 'proj.p1.desc': 'Brings tasks, time tracking, and real-time team coordination together.', 'proj.openLive': 'Open app', 'proj.details': 'Full details', 'proj.p2.cat': 'Web · Culture & Stories', 'proj.p2.title': 'Danxomè — Beninese Culture', 'proj.p2.desc': 'An editorial platform making Beninese cultural heritage accessible by region.', 'proj.codeBadge': 'Completed · Deployment pending', 'proj.p3.cat': 'Web · Events', 'proj.p3.title': 'My Event — Event Management', 'proj.p3.desc': 'Event publishing and automated registration management through a REST API.', 'proj.openCode': 'View code', 'proj.p4.cat': 'Web · FoodTech', 'proj.p4.title': 'AfriqFood — Food Ordering & Delivery', 'proj.p4.desc': 'Connects customers, restaurants, and couriers from menu selection through payment and delivery tracking.', 'proj.pendingBadge': 'Completed · Deployment pending', 'proj.p5.cat': 'Mobile · Marketplace', 'proj.p5.title': 'ShopHub — Mobile Marketplace', 'proj.p5.desc': 'A multi-vendor app combining shop management with a mobile shopping experience.', 'proj.p6.cat': 'Mobile · Services', 'proj.p6.title': 'Garage Finder — Nearby Services', 'proj.p6.desc': 'Quickly find qualified garages by city and mechanical specialty.',
-          'process.kicker': 'A clear process · Regular updates', 'process.title': 'From first idea to launch, <span class="gradient-text">we move forward step by step.</span>', 'process.intro': 'You know where the project stands, what comes next, and which decisions need your input at each stage.', 'process.s1.title': 'Listen & define', 'process.s1.desc': 'We clarify the goal, intended users, constraints, and priorities before agreeing on a realistic scope.', 'process.s1.result': 'shared needs and priorities.', 'process.s2.title': 'Model & design', 'process.s2.desc': 'I map the user flows, data, and architecture, then we validate the approach that best fits the need before development.', 'process.s2.result': 'a clear design and delivery plan.', 'process.s3.title': 'Build & review', 'process.s3.desc': 'I develop features in stages, share progress, and gather your feedback to refine the product.', 'process.s3.result': 'features reviewed together.', 'process.s4.title': 'Deploy & support', 'process.s4.desc': 'I prepare launch based on the project environment, then we agree on any refinements and useful follow-up after delivery.', 'process.s4.result': 'a clear handover and next steps.', 'process.result': 'Outcome:', 'process.cta': 'Let’s discuss your project', 'aria.process': 'Project support steps', 'ideas.kicker': 'Project guidance · Requirements', 'ideas.title': 'Have a project in mind? <span class="gradient-text">Let’s shape it together.</span>', 'ideas.intro': 'Let’s discuss your project. I’ll guide you from <strong>scoping to deployment</strong>, with clear updates along the way. Choose a starting point to prepare our conversation.', 'ideas.s1.title': 'Web Platform & Business Tool', 'ideas.s1.desc': 'Dashboards, role management, workflow automation, and real-time activity tracking.', 'ideas.selectCta': 'Select this solution →', 'ideas.s2.title': 'iOS & Android Mobile App', 'ideas.s2.desc': 'A high-performance cross-platform app with secure sign-in, real-time notifications, and cloud sync.', 'ideas.s3.title': 'E-commerce, Booking & Business Website', 'ideas.s3.desc': 'A conversion-focused website with catalog management, appointments, ticketing, or order tracking.', 'ideas.s4.title': 'REST API, Cloud & Technical Support', 'ideas.s4.desc': 'Secure API design, database modeling, technical migrations, or extra support for your team.',
-          'brief.title': 'Tell me what you need', 'brief.badge': 'Interactive guide', 'brief.typeLabel': '1. Type of project', 'brief.c1': 'Full-Stack Web', 'brief.c2': 'Mobile App', 'brief.c3': 'Website & Front End', 'brief.c4': 'API & Security', 'brief.c5': 'Role / Contract', 'brief.nameLabel': '2. Your name or organization', 'brief.namePh': 'e.g. Alex / Studio K', 'brief.timeLabel': '3. Desired timeline', 'brief.t1': 'Urgent (2–4 weeks)', 'brief.t2': 'Mid-term (1–3 months)', 'brief.t3': 'Flexible / Exploring', 'brief.needLabel': '4. Describe your idea or goal', 'brief.needPh': 'e.g. I want to build a management app…', 'brief.sendEmail': 'Send project brief by email', 'brief.sendWa': 'Chat on WhatsApp', 'brief.copy': 'Copy summary',
+          'hero.btnProjects': 'Explore my projects', 'hero.btnNeed': 'Describe your needs', 'hero.btnCv': 'View my CV', 'hero.guideLabel': 'Quick tour:', 'hero.guideLive': 'Try the 2 live apps', 'hero.guideIdeas': 'Browse app ideas', 'hero.guideStack': 'Stack & technical profile', 'hero.m1': 'Web & mobile projects', 'hero.m2Unit': 'years', 'hero.m2': 'Years of experience', 'hero.m3': 'From idea to launch', 'hero.portraitRole': 'Web & Mobile Developer',
+          'proj.kicker': 'Projects & Work', 'proj.title': 'From real needs to <span class="gradient-text">deployed applications.</span>', 'proj.intro': 'Try the live applications or explore the source code and details of the projects.', 'proj.viewAll': 'See all projects', 'proj.fAll': 'All (6)', 'proj.fLive': 'Live (2)', 'proj.fWeb': 'Web (4)', 'proj.fMobile': 'Mobile (2)', 'proj.liveBadge': 'Live', 'proj.p1.cat': 'Web · Collaborative SaaS', 'proj.p1.title': 'K-Planer — Team Management', 'proj.p1.desc': 'Brings tasks, time tracking, and real-time team coordination together.', 'proj.openLive': 'Open app', 'proj.details': 'Full details', 'proj.p2.cat': 'Web · Culture & Stories', 'proj.p2.title': 'Danxomè — Beninese Culture', 'proj.p2.desc': 'An editorial platform making Beninese cultural heritage accessible by region.', 'proj.codeBadge': 'Completed · Deployment pending', 'proj.p3.cat': 'Web · Events', 'proj.p3.title': 'My Event — Event Management', 'proj.p3.desc': 'Event publishing and automated registration management through a REST API.', 'proj.openCode': 'View code', 'proj.p4.cat': 'Web · FoodTech', 'proj.p4.title': 'AfriqFood — Food Ordering & Delivery', 'proj.p4.desc': 'Connects customers, restaurants, and couriers from menu selection through payment and delivery tracking.', 'proj.pendingBadge': 'Completed · Deployment pending', 'proj.p5.cat': 'Mobile · Marketplace', 'proj.p5.title': 'ShopHub — Mobile Marketplace', 'proj.p5.desc': 'A multi-vendor app combining shop management with a mobile shopping experience.', 'proj.p6.cat': 'Mobile · Services', 'proj.p6.title': 'Garage Finder — Nearby Services', 'proj.p6.desc': 'Quickly find qualified garages by city and mechanical specialty.',
+          'process.kicker': 'A clear process · Regular updates', 'process.title': 'From first idea to launch, <span class="gradient-text">we move forward step by step.</span>', 'process.intro': 'You know where the project stands, what comes next, and which decisions need your input at each stage.', 'process.s1.title': 'Listen & define', 'process.s1.desc': 'We clarify the goal, intended users, constraints, and priorities before agreeing on a realistic scope.', 'process.s1.result': 'shared needs and priorities.', 'process.s2.title': 'Model & design', 'process.s2.desc': 'I map the user flows, data, and architecture, then we validate the approach that best fits the need before development.', 'process.s2.result': 'a clear design and delivery plan.', 'process.s3.title': 'Build & review', 'process.s3.desc': 'I develop features in stages, share progress, and gather your feedback to refine the product.', 'process.s3.result': 'features reviewed together.', 'process.s4.title': 'Deploy & support', 'process.s4.desc': 'I prepare launch based on the project environment, then we agree on any refinements and useful follow-up after delivery.', 'process.s4.result': 'a clear handover and next steps.', 'process.result': 'Outcome:', 'process.cta': 'Let’s discuss your project', 'aria.process': 'Project support steps', 'ideas.kicker': 'Project guidance · Requirements', 'ideas.title': 'Have a project in mind? <span class="gradient-text">Let’s shape it together.</span>', 'ideas.intro': 'Let’s discuss your project. I’ll guide you from <strong>scoping to deployment</strong>, with clear updates along the way. Choose a starting point to prepare our conversation.', 'ideas.s1.title': 'Web Platform & Business Tool', 'ideas.s1.desc': 'Dashboards, role management, workflow automation, and real-time activity tracking.', 'ideas.selectCta': 'Prepare a quote request →', 'ideas.s2.title': 'iOS & Android Mobile App', 'ideas.s2.desc': 'A high-performance cross-platform app with secure sign-in, real-time notifications, and cloud sync.', 'ideas.s3.title': 'E-commerce, Booking & Business Website', 'ideas.s3.desc': 'A conversion-focused website with catalog management, appointments, ticketing, or order tracking.', 'ideas.s4.title': 'REST API, Cloud & Technical Support', 'ideas.s4.desc': 'Secure API design, database modeling, technical migrations, or extra support for your team.',
+          'brief.title': 'Tell me what you need', 'brief.badge': 'Interactive guide', 'brief.typeLabel': '1. Type of project', 'brief.c1': 'Full-Stack Web', 'brief.c2': 'Mobile App', 'brief.c3': 'Website & Front End', 'brief.c4': 'API & Security', 'brief.c5': 'Role / Contract', 'brief.nameLabel': '2. Your name or organization', 'brief.namePh': 'e.g. Alex / Studio K', 'brief.timeLabel': '3. Desired timeline', 'brief.t1': 'Urgent (2–4 weeks)', 'brief.t2': 'Mid-term (1–3 months)', 'brief.t3': 'Flexible / Exploring', 'brief.needLabel': '4. Describe your idea or goal', 'brief.needPh': 'e.g. I want to build a management app…', 'brief.sendEmail': 'Request a quote by email', 'brief.sendWa': 'Request a quote on WhatsApp', 'brief.copy': 'Copy summary',
           'skills.kicker': 'Technical expertise', 'skills.title': 'End-to-end skills, <span class="gradient-text">from interface to security.</span>', 'skills.copy': 'I enjoy building cohesive products from end to end: responsive front ends, robust back ends (FastAPI, Django, Laravel), Flutter mobile apps, and sound security practices.', 'skills.cubeTitle': '360° Web & Mobile Architecture', 'skills.cubeDesc': 'Hover over the 3D cube: each layer of my stack works together, from the user interface to APIs and databases.', 'skills.c1.title': 'Front-End Development', 'skills.c1.desc': 'React.js, Next.js, TypeScript, Tailwind CSS, CSS/3D animations, and responsive web interfaces.', 'skills.c2.title': 'Back End & Data', 'skills.c2.desc': 'Python (FastAPI, Django), PHP (Laravel), PostgreSQL, Firebase, SQLAlchemy, Alembic, and REST APIs.', 'skills.c3.title': 'Mobile Development', 'skills.c3.desc': 'Flutter & Dart, Firebase integration (Auth, Firestore), GoRouter, Provider, and cross-platform apps.', 'skills.c4.title': 'Quality, Testing & DevOps', 'skills.c4.desc': 'Git/GitHub (code reviews, branches), Docker, Postman, unit and functional testing, and C/C++.', 'skills.secTitle': 'Offensive security, AI & continuous learning', 'skills.secDesc': 'Regular practice on TryHackMe, AI-assisted code review with systematic validation and testing, and Machine Learning training on DataCamp.',
           'journey.kicker': 'Education & Experience', 'journey.title': 'Learn, build, and <span class="gradient-text">keep raising the bar.</span>', 'journey.intro': 'A hands-on journey shaped by industry experience, computer science studies, and continuous learning.', 'journey.j1.title': 'Web Developer Intern · Kapital Humain et Conseils', 'journey.j1.desc': 'Cotonou · REST API design (FastAPI), React.js interfaces, PostgreSQL/SQLAlchemy, Git/GitHub code reviews, and product development.', 'journey.j2.title': 'Bachelor’s Degree in Computer Analysis and Programming', 'journey.j2.desc': 'UAC-ENEAM, Benin · Completed in 2026 — focused on software development and information systems.', 'journey.j3.title': 'Dart & Flutter Training · NextFlutter', 'journey.j3.desc': 'Cross-platform mobile architecture, routing, API integration, and reactive components.', 'journey.j4.date': '2026 · In progress', 'journey.j4.title': 'Machine Learning · DataCamp', 'journey.j4.desc': 'Building a deeper understanding of machine learning fundamentals and data manipulation in Python.',
-          'contact.kicker': 'Get in touch', 'contact.title': 'Let’s talk about your next <span class="gradient-text">digital product.</span>', 'contact.desc': 'Let’s explore your needs or ideas together. I can support you from design through deployment, with clear progress updates. I’m also open to full-stack web and mobile opportunities.', 'contact.btnEmail': 'Email Nadège', 'contact.btnWhatsApp': 'Message me on WhatsApp', 'contact.btnCv': 'Download my CV (PDF)', 'footer.desc': 'Full-stack web and mobile developer in Cotonou. I build reliable, fast applications designed to solve real needs.', 'footer.colExplore': 'Explore', 'footer.proj': 'Projects & Demos', 'footer.ideas': 'Project planning', 'footer.colContact': 'Contact', 'footer.cv': 'Download CV (PDF)', 'footer.location': 'Cotonou, Benin', 'footer.rights': 'Designed and built with care.', 'footer.top': 'Back to top',
+          'contact.kicker': 'A first conversation, made simple', 'contact.title': 'Your next idea deserves <span class="gradient-text">a clear plan.</span>', 'contact.desc': 'Building a product, clarifying a business need, or exploring a full-stack web or mobile opportunity? Tell me a little about your context and we can find the right way forward, from design to deployment, with clear progress updates.', 'contact.note': 'A first idea is enough to get the conversation started.', 'contact.btnEmail': 'Request a quote', 'contact.btnWhatsApp': 'Request a quote on WhatsApp', 'contact.btnCv': 'Download my CV (PDF)', 'footer.desc': 'Full-stack web and mobile developer in Cotonou. I build reliable, fast applications designed to solve real needs.', 'footer.colExplore': 'Explore', 'footer.proj': 'Projects & Demos', 'footer.ideas': 'Project planning', 'footer.colContact': 'Contact', 'footer.cv': 'Download CV (PDF)', 'footer.location': 'Cotonou, Benin', 'footer.rights': 'Designed and built with care.', 'footer.top': 'Back to top',
           'suggestion.saas': 'Describe a web platform or business tool, including dashboards, user roles, workflow automation, and real-time activity tracking.',
           'suggestion.mobile': 'Describe your iOS or Android app, including its key features, sign-in, notifications, and cloud sync needs.',
           'suggestion.vitrine': 'Describe your website, online store, booking flow, catalog, ticketing, or order tracking needs.',
           'suggestion.api': 'Describe your API, cloud, security, database, migration, or technical support needs.',
           'aria.nav': 'Main navigation', 'aria.loader': 'Loading portfolio', 'aria.metrics': 'Key figures', 'aria.whatsapp': 'Contact me on WhatsApp', 'aria.language': 'Site language', 'aria.menuOpen': 'Open menu', 'aria.menuClose': 'Close menu', 'aria.guide': 'Portfolio quick tour', 'aria.tech': 'Technologies', 'aria.filters': 'Filter projects', 'aria.social': 'Professional networks', 'aria.brandHome': 'Nadège TOVIHOUANDE — Home', 'aria.brandTop': 'Nadège TOVIHOUANDE — Back to top', 'aria.github': 'Nadège on GitHub', 'aria.linkedin': 'Nadège on LinkedIn', 'aria.email': 'Email',
           'alt.portrait': 'Professional portrait of Nadège TOVIHOUANDE', 'title.cube': 'Hover to pause the 3D rotation',
-          'brief.greeting': 'Hello Nadège,', 'brief.nameOrg': 'Name / Organization', 'brief.type': 'Project type', 'brief.timeline': 'Desired timeline', 'brief.description': 'Description', 'brief.source': 'Sent from your portfolio.', 'brief.visitor': 'Portfolio visitor', 'brief.subject': '[Portfolio] New project brief', 'toast.suggestion': 'Suggestion added to the project brief!', 'toast.email': 'Opening your email app with the brief filled in…', 'toast.whatsapp': 'Opening WhatsApp with your message…', 'toast.copied': 'Brief copied to the clipboard!', 'toast.copyFail': 'Could not copy automatically — use the email button.'
+          'brief.greeting': 'Hello Nadège,', 'brief.nameOrg': 'Name / Organization', 'brief.type': 'Project type', 'brief.timeline': 'Desired timeline', 'brief.description': 'Description', 'brief.source': 'Sent from your portfolio.', 'brief.visitor': 'Portfolio visitor', 'brief.subject': '[Portfolio] Quote request', 'toast.suggestion': 'Suggestion added to the project brief!', 'toast.email': 'Opening your email app with the brief filled in…', 'toast.whatsapp': 'Opening WhatsApp with your message…', 'toast.copied': 'Brief copied to the clipboard!', 'toast.copyFail': 'Could not copy automatically — use the email button.'
         }
       };
       const languageButtons = document.querySelectorAll('.lang-btn');
@@ -3388,7 +3367,7 @@
       const navMenu = document.getElementById('navMenu');
 
       const setActiveNav = (id) => {
-        const match = navItems.find((a) => a.getAttribute('href') === `#${id}`);
+        const match = navItems.find((a) => a.getAttribute('href') === `#${id}` || (id === 'projets' && a.getAttribute('href') === 'projets.html'));
         if (!match) return;
         navItems.forEach((a) => {
           a.classList.toggle('active', a === match);
@@ -3428,7 +3407,7 @@
         if (navItems.some((link) => link.getAttribute('href') === '#' + initialSection)) setActiveNav(initialSection);
         else updateActiveNavFromScroll();
       });
-      const sections = ['accueil', 'projets', 'idees', 'accompagnement', 'competences', 'parcours', 'contact']
+      const sections = ['accueil', 'projets', 'idees', 'competences', 'parcours', 'contact']
         .map((id) => document.getElementById(id))
         .filter(Boolean);
       window.addEventListener('resize', updateActiveNavFromScroll, { passive: true });
@@ -3663,14 +3642,14 @@
         const timeline = visitorTimeline.selectedOptions[0]?.textContent || visitorTimeline.value;
         const details = visitorNeed.value.trim();
         if (currentLanguage === 'en') {
-          return `${translations.en['brief.greeting']}\n\n${translations.en['brief.nameOrg']}: ${name}\n${translations.en['brief.type']}: ${selectedNeedType}\n${translations.en['brief.timeline']}: ${timeline}\n\n${translations.en['brief.description']}:\n${details}\n\n${translations.en['brief.source']}`;
+          return `${translations.en['brief.greeting']}\n\nI’d like to request a quote for the following need.\n\n${translations.en['brief.nameOrg']}: ${name}\n${translations.en['brief.type']}: ${selectedNeedType}\n${translations.en['brief.timeline']}: ${timeline}\n\n${translations.en['brief.description']}:\n${details}\n\n${translations.en['brief.source']}`;
         }
-        return `Bonjour Nadège,\n\nNom / Organisation : ${name}\nType de besoin : ${selectedNeedType}\nDélai souhaité : ${timeline}\n\nDescription :\n${details}\n\nEnvoyé depuis votre portfolio.`;
+        return `Bonjour Nadège,\n\nJe souhaite demander un devis pour le besoin suivant.\n\nNom / Organisation : ${name}\nType de besoin : ${selectedNeedType}\nDélai souhaité : ${timeline}\n\nDescription :\n${details}\n\nEnvoyé depuis votre portfolio.`;
       };
 
       briefForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const subject = encodeURIComponent(currentLanguage === 'en' ? `${translations.en['brief.subject']} · ${selectedNeedType}` : `[Portfolio] Nouveau brief · ${selectedNeedType}`);
+        const subject = encodeURIComponent(currentLanguage === 'en' ? `${translations.en['brief.subject']} · ${selectedNeedType}` : `[Portfolio] Demande de devis · ${selectedNeedType}`);
         const body = encodeURIComponent(buildBriefText());
         window.location.href = `mailto:nadegetovihouande@gmail.com?subject=${subject}&body=${body}`;
         showToast(currentLanguage === 'en' ? translations.en['toast.email'] : 'Ouverture de votre messagerie avec le brief pré-rempli...');
