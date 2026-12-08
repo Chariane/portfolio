@@ -2334,7 +2334,7 @@
             <span class="guide-label" data-i18n="hero.guideLabel">Parcours rapide :</span>
             <a class="guide-pill" href="#projets" data-filter-jump="live">
               <span class="live-badge-dot" aria-hidden="true"></span>
-              <span data-i18n="hero.guideLive">Tester les 2 apps en ligne</span>
+              <span data-i18n="hero.guideLive">Tester les apps en ligne</span>
             </a>
             <a class="guide-pill coral" href="#idees" data-i18n="hero.guideIdeas">Voir des suggestions d’apps</a>
             <a class="guide-pill" href="#competences" data-i18n="hero.guideStack">Stack &amp; Profil technique</a>
@@ -3140,15 +3140,9 @@
         }
         const activeNeedChip = document.querySelector('#needTypeChips .choice-chip.active');
         if (activeNeedChip) selectedNeedType = activeNeedChip.textContent.trim();
-        document.querySelectorAll('[data-suggestion]').forEach((el) => {
-          const key = `suggestion.${el.dataset.suggestion}`;
-          if (!el.hasAttribute('data-prefill-fr')) el.dataset.prefillFr = el.dataset.prefill || '';
-          const previousPrefill = el.dataset.prefill || '';
-          const localizedPrefill = currentLanguage === 'en' ? (translations.en[key] || el.dataset.prefillFr) : el.dataset.prefillFr;
-          const needInput = document.getElementById('visitorNeed');
-          if (needInput && needInput.value === previousPrefill) needInput.value = localizedPrefill;
-          el.dataset.prefill = localizedPrefill;
-        });
+        if (activeNeedChip && lastSuggestedBrief && visitorNeed?.value.trim() === lastSuggestedBrief) {
+          applyNeedPrompt(activeNeedChip.dataset.value, true);
+        }
         if (themeToggle) {
           const light = document.documentElement.classList.contains('light');
           const themeLabel = currentLanguage === 'en' ? (light ? 'Switch to dark theme' : 'Switch to light theme') : (light ? 'Activer le thème sombre' : 'Activer le thème clair');
@@ -3639,6 +3633,32 @@
 
       let selectedNeedType = 'Web Full-Stack';
       let toastTimer = null;
+      let lastSuggestedBrief = '';
+      const briefPrompts = {
+        fr: {
+          'Web Full-Stack': 'Je souhaite créer une plateforme web ou un outil métier pour [décrire le besoin, les utilisateurs concernés et les fonctionnalités prioritaires].',
+          'Application Mobile': 'Je souhaite créer une application mobile pour [public visé et usage principal], avec notamment [fonctionnalités souhaitées].',
+          'Site Web & Front-end': 'Je souhaite créer ou moderniser un site web pour [activité ou public], afin de [objectif principal].',
+          'API & Sécurité': 'Je souhaite concevoir ou améliorer une API ou un système pour [usage], avec des besoins en [intégrations, données ou sécurité].',
+          'Opportunité / Poste': 'Je recherche un renfort en développement pour [mission, équipe ou produit], avec une disponibilité souhaitée de [durée ou rythme].'
+        },
+        en: {
+          'Web Full-Stack': 'I’d like to build a web platform or business tool for [describe the need, users, and priority features].',
+          'Application Mobile': 'I’d like to build a mobile app for [target users and main use], including [key features].',
+          'Site Web & Front-end': 'I’d like to create or improve a website for [business or audience] to [main goal].',
+          'API & Sécurité': 'I’d like to design or improve an API or system for [use case], with needs around [integrations, data, or security].',
+          'Opportunité / Poste': 'I’m looking for development support for [mission, team, or product], with availability of [duration or schedule].'
+        }
+      };
+      const applyNeedPrompt = (type, force = false) => {
+        const prompt = briefPrompts[currentLanguage]?.[type];
+        if (typeof prompt !== 'string' || !prompt.trim()) return;
+        const current = visitorNeed.value.trim();
+        if (force || !current || current === lastSuggestedBrief) {
+          visitorNeed.value = prompt;
+          lastSuggestedBrief = prompt;
+        }
+      };
 
       const showToast = (msg) => {
         toast.textContent = msg;
@@ -3654,7 +3674,10 @@
       };
 
       needChips.forEach((chip) => {
-        chip.addEventListener('click', () => setNeedChip(chip.dataset.value));
+        chip.addEventListener('click', () => {
+          setNeedChip(chip.dataset.value);
+          applyNeedPrompt(chip.dataset.value);
+        });
       });
 
       suggestionCards.forEach((card) => {
@@ -3662,7 +3685,7 @@
           suggestionCards.forEach((c) => c.classList.remove('selected'));
           card.classList.add('selected');
           setNeedChip(card.dataset.type);
-          visitorNeed.value = card.dataset.prefill;
+          applyNeedPrompt(card.dataset.type, true);
           visitorNeed.focus();
           showToast(currentLanguage === 'en' ? translations.en['toast.suggestion'] : 'Suggestion appliquée au guide de brief !');
         });
