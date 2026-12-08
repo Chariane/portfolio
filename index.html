@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060911">
+  <script>try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.classList.replace('dark','light')}catch(_){}</script>
   <meta name="description" content="Portfolio de Nadège TOVIHOUANDE — Développeuse Full-Stack Web &amp; Mobile à Cotonou. Projets déployés, suggestions de projets et prise de contact.">
   <title>Nadège TOVIHOUANDE — Développeuse Full-Stack Web &amp; Mobile</title>
   <link rel="icon" type="image/png" href="assets/monogramme-nt.png">
@@ -196,7 +197,7 @@
       filter: drop-shadow(0 5px 12px rgba(190, 242, 100, 0.14));
     }
 
-    /* Sliding Navigation Pill */
+    /* Stable active link navigation */
     .nav-center {
       position: relative;
       display: flex;
@@ -205,19 +206,6 @@
       border: 1px solid var(--border);
       border-radius: 999px;
       background: rgba(15, 23, 42, 0.55);
-    }
-    .nav-indicator {
-      position: absolute;
-      top: 5px;
-      left: 5px;
-      height: calc(100% - 10px);
-      width: 0;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(190, 242, 100, 0.16), rgba(255, 138, 101, 0.12));
-      border: 1px solid rgba(190, 242, 100, 0.28);
-      pointer-events: none;
-      transition: transform 0.42s var(--ease-spring), width 0.42s var(--ease-spring), opacity 0.25s ease;
-      opacity: 0;
     }
     .nav-links {
       position: relative;
@@ -233,16 +221,24 @@
       display: inline-flex;
       align-items: center;
       padding: 8px 14px;
+      border: 1px solid transparent;
       border-radius: 999px;
       color: var(--muted);
       font-size: 13px;
       font-weight: 600;
       text-decoration: none;
       white-space: nowrap;
-      transition: color 0.25s ease, transform 0.25s ease;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a.active { color: var(--lime-soft); }
+    .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, .045); }
+    .nav-links a.active {
+      color: var(--lime-soft);
+      border-color: rgba(190, 242, 100, .24);
+      background: linear-gradient(135deg, rgba(190, 242, 100, .14), rgba(255, 138, 101, .08));
+    }
+    .nav-links a, .nav-cta, .lang-btn, .menu-toggle { cursor: pointer; }
+    html { scroll-padding-top: 88px; }
+    section[id] { scroll-margin-top: 88px; }
 
     .nav-actions { display: flex; align-items: center; gap: 10px; flex: none; }
 
@@ -619,21 +615,36 @@
       padding-top: 16px;
       border-top: 1px solid var(--border-soft);
     }
+    .hero-metrics .metric-item { transition: opacity .55s ease, transform .65s var(--ease-out); }
+    .hero-metrics.is-animating .metric-item { opacity: 0; transform: translateY(12px); }
+    .hero-metrics.is-visible .metric-item { opacity: 1; transform: translateY(0); }
+    .hero-metrics.is-visible .metric-item:nth-child(2) { transition-delay: 100ms; }
+    .hero-metrics.is-visible .metric-item:nth-child(3) { transition-delay: 200ms; }
     .metric-item strong {
       display: block;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 24px;
+      font-size: clamp(17px, 3vw, 24px);
       font-weight: 700;
       line-height: 1.1;
       color: var(--text);
+      white-space: nowrap;
     }
     .metric-item strong span { color: var(--lime); }
     .metric-item.coral strong span { color: var(--coral); }
+    .metric-item strong .metric-number { color: var(--text); font-variant-numeric: tabular-nums; }
     .metric-item small {
       display: block;
       margin-top: 4px;
+      min-height: 2.6em;
       color: var(--muted);
       font-size: 12px;
+      line-height: 1.3;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
     }
 
     /* 3D Portrait Stage */
@@ -887,6 +898,50 @@
       font-size: 15px;
       line-height: 1.72;
     }
+    .ideas-intro-card {
+      position: relative;
+      width: min(100%, 520px);
+      flex: 0 1 520px;
+      padding: 23px 25px 23px 30px;
+      overflow: hidden;
+      border: 1px solid rgba(190, 242, 100, .3);
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(255, 138, 101, .1), transparent 48%),
+        linear-gradient(145deg, rgba(19, 31, 42, .96), rgba(9, 15, 27, .96));
+      box-shadow: 0 20px 48px rgba(0, 0, 0, .28), 0 0 32px rgba(190, 242, 100, .05);
+      color: #dbe5ee;
+      font-size: 15px;
+      line-height: 1.75;
+      transform-style: preserve-3d;
+      transition: opacity .75s var(--ease-out), transform .85s var(--ease-out), box-shadow .35s ease, border-color .35s ease;
+    }
+    .ideas-intro-card::before {
+      content: '';
+      position: absolute;
+      top: 17px;
+      bottom: 17px;
+      left: 0;
+      width: 3px;
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(180deg, var(--lime), var(--coral));
+      box-shadow: 0 0 18px rgba(190, 242, 100, .35);
+    }
+    .ideas-intro-card::after {
+      content: '';
+      position: absolute;
+      right: 16px;
+      top: 17px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 14px rgba(190, 242, 100, .65);
+    }
+    .ideas-intro-card strong { color: var(--lime-soft); font-weight: 700; text-shadow: 0 0 18px rgba(190, 242, 100, .12); }
+    .ideas-intro-card[data-reveal] { opacity: 0; transform: perspective(1000px) rotateY(-11deg) translate3d(44px, 12px, 0); transition-delay: var(--delay, 0ms); }
+    .ideas-intro-card[data-reveal].is-visible { opacity: 1; transform: perspective(1000px) rotateY(0) translate3d(0, 0, 0); }
+    .ideas-intro-card:hover { border-color: rgba(190, 242, 100, .48); box-shadow: 0 28px 60px rgba(0, 0, 0, .34), 0 0 38px rgba(190, 242, 100, .08); }
 
     /* Scroll reveal animations */
     [data-reveal] {
@@ -963,6 +1018,7 @@
 
     .project-card {
       position: relative;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       border: 1px solid var(--border);
@@ -991,9 +1047,12 @@
     /* Visual App Preview Window inside each Card */
     .card-preview {
       position: relative;
-      height: 210px;
+      height: 222px;
       padding: 18px 20px 0;
       overflow: hidden;
+      display: block;
+      color: inherit;
+      text-decoration: none;
       border-bottom: 1px solid var(--border-soft);
       background: linear-gradient(180deg, rgba(8, 13, 24, 0.9), rgba(13, 21, 38, 0.6));
       cursor: pointer;
@@ -1102,17 +1161,6 @@
       transition: transform 0.55s var(--ease-out);
     }
     .project-card:hover .mockup-shot { transform: scale(1.04); }
-    .modal-preview-img {
-      width: 100%;
-      max-height: 280px;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      margin-bottom: 18px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-    }
-
     /* Phone Mockup */
     .mockup-phone-stage {
       position: relative;
@@ -1254,16 +1302,11 @@
       gap: 12px;
       margin-bottom: 8px;
     }
+    .card-actions a { text-decoration: none; }
     .project-card h3 {
       margin: 0;
       font-size: 19.5px;
       line-height: 1.25;
-    }
-    .project-no {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--dim);
-      flex: none;
     }
     .project-desc {
       margin-bottom: 14px;
@@ -1337,6 +1380,47 @@
       border-color: var(--coral);
       background: rgba(255, 138, 101, 0.24);
     }
+
+    /* Project preview modal */
+    .project-modal {
+      width: min(820px, calc(100vw - 32px));
+      max-width: none;
+      max-height: min(90vh, 920px);
+      padding: clamp(20px, 3vw, 30px);
+      overflow: auto;
+      border: 1px solid rgba(190, 242, 100, .3);
+      border-radius: 24px;
+      background: linear-gradient(150deg, rgba(14, 22, 38, .99), rgba(6, 10, 19, .99));
+      color: var(--text);
+      box-shadow: 0 32px 100px rgba(0, 0, 0, .7), 0 0 50px rgba(190, 242, 100, .06);
+    }
+    .project-modal[open] { animation: modal-enter .32s var(--ease-out) both; }
+    .project-modal::backdrop { background: rgba(2, 5, 11, .78); backdrop-filter: blur(9px); }
+    @keyframes modal-enter { from { opacity: 0; transform: translateY(18px) scale(.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .project-modal-head { position: relative; padding-right: 50px; margin-bottom: 18px; }
+    .project-modal-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .project-modal-meta .project-category { font-size: 11px; }
+    .project-modal-close { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.04); color: var(--text); font-size: 23px; line-height: 1; cursor: pointer; transition: transform .2s, border-color .2s, color .2s; }
+    .project-modal-close:hover { transform: rotate(90deg); border-color: var(--lime); color: var(--lime); }
+    .project-modal h2 { margin: 0; font-size: clamp(23px, 4vw, 32px); line-height: 1.2; }
+    .project-modal-visual { position: relative; height: clamp(190px, 36vw, 280px); margin-bottom: 18px; overflow: hidden; border: 1px solid var(--border); border-radius: 15px; background: #080d17; }
+    .project-modal-visual > .card-preview { height: 100%; padding: 16px 18px 0; border: 0; pointer-events: none; }
+    .project-modal-visual .mockup-browser { height: calc(100% - 38px); }
+    .project-modal-visual .mockup-body.has-shot { height: calc(100% - 28px); }
+    .project-modal-visual .mockup-shot { object-fit: contain; background: #060911; }
+    .project-modal-visual .mockup-phone-stage { transform: scale(1.12); transform-origin: bottom center; }
+    .project-modal-summary { margin: 0 0 18px; color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
+    .project-modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .project-modal-panel { min-width: 0; padding: 16px; border: 1px solid var(--border); border-radius: 15px; background: rgba(6, 10, 19, .72); }
+    .project-modal-panel h3 { margin: 0 0 9px; color: var(--lime); font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .project-modal-panel p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .project-modal-panel ul { display: grid; gap: 6px; margin: 0; padding-left: 17px; color: var(--muted); font-size: 13px; }
+    .project-modal-tech { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .project-modal-tech .tag { margin: 0; }
+    .project-modal-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .project-modal-actions .card-btn { min-height: 40px; }
+    @media (max-width: 560px) { .project-modal { width: calc(100vw - 20px); max-height: 94vh; padding: 17px; border-radius: 19px; } .project-modal-grid { grid-template-columns: 1fr; } .project-modal-visual { height: 205px; } }
+    @media (prefers-reduced-motion: reduce) { .project-modal[open] { animation: none; } }
 
     /* =========================================================
        VISITOR GUIDANCE: SUGGESTIONS & PROJECT BRIEF BUILDER
@@ -1717,6 +1801,13 @@
       gap: 10px;
       min-width: 260px;
     }
+    .button-whatsapp { border-color: #25d366; background: linear-gradient(125deg, #40e17a, #20c861); color: #07140b; box-shadow: 0 10px 28px rgba(37, 211, 102, .18); }
+    .button-whatsapp:hover { border-color: #68f094; background: #25d366; box-shadow: 0 14px 32px rgba(37, 211, 102, .28); }
+    .button-whatsapp svg { width: 19px; height: 19px; }
+    .whatsapp-float { position: fixed; right: 22px; bottom: 22px; z-index: 45; display: grid; width: 58px; height: 58px; place-items: center; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; background: #25d366; color: #06140a; box-shadow: 0 10px 30px rgba(0,0,0,.38), 0 0 0 5px rgba(37,211,102,.12); transition: transform .25s var(--ease-spring), box-shadow .25s; }
+    .whatsapp-float:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 16px 36px rgba(0,0,0,.42), 0 0 0 8px rgba(37,211,102,.14); }
+    .whatsapp-float svg { width: 30px; height: 30px; }
+    @media (max-width: 560px) { .whatsapp-float { right: 14px; bottom: 14px; width: 52px; height: 52px; } .whatsapp-float svg { width: 27px; height: 27px; } }
     .contact-phone {
       color: var(--text-secondary);
       font-family: 'JetBrains Mono', monospace;
@@ -1759,6 +1850,9 @@
     }
     .footer-social:hover { transform: translateY(-3px); border-color: var(--lime); color: var(--lime); }
     .footer-social svg { width: 17px; height: 17px; }
+    .footer-social.whatsapp-social { color: #25d366; border-color: rgba(37, 211, 102, .3); }
+    .footer-social.whatsapp-social:hover { border-color: #25d366; color: #25d366; box-shadow: 0 8px 22px rgba(37, 211, 102, .16); }
+    .footer-social.whatsapp-social svg { width: 19px; height: 19px; }
     .footer-column h2 {
       margin: 4px 0 18px;
       color: var(--text);
@@ -1803,110 +1897,8 @@
     .back-top svg { width: 14px; height: 14px; }
 
     /* =========================================================
-       PROJECT PREVIEW MODAL & TOAST
+       TOAST FEEDBACK
        ========================================================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background: rgba(3, 6, 12, 0.82);
-      backdrop-filter: blur(12px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s ease;
-    }
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .modal-dialog {
-      position: relative;
-      width: min(760px, 100%);
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 30px;
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-lime);
-      background: linear-gradient(160deg, #0f172a, #070b14);
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
-      transform: translateY(20px) scale(0.96);
-      transition: transform 0.35s var(--ease-spring);
-    }
-    .modal-backdrop.open .modal-dialog { transform: translateY(0) scale(1); }
-    .modal-close {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text);
-      cursor: pointer;
-      transition: border-color 0.2s, transform 0.25s var(--ease-spring);
-    }
-    .modal-close:hover { border-color: var(--coral); transform: rotate(90deg); }
-    .modal-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .modal-dialog h3 { font-size: 26px; margin-bottom: 10px; padding-right: 44px; }
-    .modal-summary { color: var(--text-secondary); font-size: 15px; margin-bottom: 20px; line-height: 1.7; }
-    .modal-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-    .modal-box {
-      padding: 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: rgba(6, 9, 17, 0.55);
-    }
-    .modal-box h4 {
-      margin: 0 0 8px;
-      font-size: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--lime);
-    }
-    .modal-box.coral h4 { color: var(--coral); }
-    .modal-box p, .modal-box ul {
-      margin: 0;
-      padding-left: 16px;
-      color: var(--muted);
-      font-size: 13.5px;
-      line-height: 1.65;
-    }
-    .modal-box p { padding-left: 0; }
-    .modal-note {
-      margin-bottom: 20px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(190, 242, 100, 0.25);
-      background: rgba(190, 242, 100, 0.06);
-      color: var(--lime-soft);
-      font-size: 12.5px;
-    }
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border-soft);
-    }
-
     .toast {
       position: fixed;
       right: 24px;
@@ -1953,7 +1945,6 @@
         border: 1px solid var(--border);
         box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
       }
-      .nav-center.mobile-open .nav-indicator { display: none; }
       .nav-center.mobile-open .nav-links {
         flex-direction: column;
         align-items: stretch;
@@ -1981,7 +1972,6 @@
       .suggestions-grid,
       .skill-grid,
       .journey-grid,
-      .modal-grid,
       .form-grid,
       .brief-actions { grid-template-columns: 1fr; }
       .contact-panel { flex-direction: column; align-items: flex-start; }
@@ -2002,7 +1992,70 @@
         animation-iteration-count: 1 !important;
       }
       [data-reveal] { opacity: 1; transform: none; }
+      .ideas-intro-card[data-reveal] { opacity: 1; transform: none; }
     }
+
+    /* Persistent light theme: keep every surface and text contrast readable. */
+    .theme-toggle { display:grid; place-items:center; width:38px; height:38px; flex:none; border:1px solid var(--border); border-radius:50%; background:var(--surface); color:var(--text-secondary); cursor:pointer; transition:color .2s,border-color .2s,background .2s,transform .2s; }
+    .theme-toggle:hover { color:var(--lime); border-color:var(--border-lime); transform:translateY(-1px); }
+    .theme-icon { width:17px; height:17px; }
+    .theme-icon-moon { display:none; }
+    html.light { color-scheme:light; --bg:#f3f6fb; --bg-elevated:#e9eff7; --surface:rgba(255,255,255,.88); --surface-solid:#fff; --surface-2:#f1f5f9; --border:rgba(30,41,59,.14); --border-soft:rgba(30,41,59,.09); --border-lime:rgba(77,115,17,.30); --border-coral:rgba(190,78,39,.28); --lime:#527b16; --lime-strong:#3f6212; --lime-soft:#365314; --coral:#bd512d; --coral-strong:#a33f1d; --coral-soft:#8f3417; --text:#172033; --text-secondary:#435168; --muted:#526174; --dim:#5e6b7e; }
+    html.light .theme-icon-sun { display:none; } html.light .theme-icon-moon { display:block; }
+    html.light .ambient-bg { opacity:.55; } html.light .grid-overlay { opacity:.11; }
+    html.light .site-nav { background:rgba(248,250,253,.9); }
+    html.light .site-nav.scrolled { background:rgba(248,250,253,.96); box-shadow:0 10px 35px rgba(15,23,42,.08); }
+    html.light .nav-center { background:rgba(255,255,255,.88); border-color:rgba(30,41,59,.13); box-shadow:0 5px 18px rgba(15,23,42,.045); }
+    html.light .nav-links a { color:#526174; }
+    html.light .nav-links a:hover { background:rgba(15,23,42,.045); color:#172033; }
+    html.light .nav-links a.active { color:var(--lime-strong); background:linear-gradient(135deg,rgba(132,176,53,.15),rgba(216,105,66,.08)); border-color:rgba(82,123,22,.22); }
+    html.light .nav-center.mobile-open { background:rgba(255,255,255,.98); box-shadow:0 24px 50px rgba(15,23,42,.16); }
+    html.light .button-ghost { background:rgba(255,255,255,.92); color:#172033; border-color:rgba(30,41,59,.16); }
+    html.light .button-ghost:hover { background:#fff; border-color:var(--border-lime); box-shadow:0 10px 26px rgba(15,23,42,.10); }
+    html.light .lang-switch { background:#fff; } html.light .lang-btn.active { color:var(--lime-strong); } html.light .nav-cta { color:#172033; }
+    html.light .hero-copy, html.light .hero-subtitle, html.light .section-head p, html.light .project-card p, html.light .suggestion-card p, html.light .brief-panel p, html.light .skill-card p, html.light .journey-card p { color:var(--text-secondary); }
+    html.light .gradient-text { background-image:linear-gradient(105deg,#456b10 5%,#668e22 45%,#a33f1d 96%); }
+    html.light .hero-title, html.light .section-head h2, html.light .project-card h3, html.light .suggestion-card h3, html.light .skill-card h3, html.light .journey-card h3 { color:var(--text); }
+    html.light .hero-metrics, html.light .metric-item { color:var(--text-secondary); }
+    html.light .visitor-guide-bar, html.light .filter-tabs, html.light .cube-stage, html.light .footer-social { background:rgba(255,255,255,.84); }
+    html.light .guide-pill { background:rgba(15,23,42,.025); }
+    html.light .tech-strip { background:rgba(233,239,247,.78); }
+    html.light .tech-pill { background:#fff; border-color:rgba(30,41,59,.14); color:#334155; box-shadow:0 3px 10px rgba(15,23,42,.035); }
+    html.light .tech-pill:hover { color:var(--lime-strong); border-color:var(--border-lime); }
+    html.light .section-alt { background:linear-gradient(180deg,rgba(226,233,242,.58),rgba(243,246,251,.24)); }
+    html.light .portrait-label { background:rgba(255,255,255,.94); border-color:rgba(30,41,59,.14); color:#172033; }
+    html.light .portrait-label span { color:#526174; }
+    html.light .floating-chip { background:rgba(255,255,255,.96); color:#172033; box-shadow:0 14px 32px rgba(15,23,42,.16); }
+    html.light .filter-btn.active { color:var(--lime-strong); }
+    html.light .project-card, html.light .suggestion-card, html.light .brief-panel, html.light .skill-card, html.light .journey-card, html.light .contact-panel, html.light .info-card { background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(246,249,253,.98)); box-shadow:0 16px 42px rgba(15,23,42,.07); }
+    html.light .project-card:hover, html.light .suggestion-card:hover, html.light .skill-card:hover, html.light .journey-card:hover { box-shadow:0 24px 56px rgba(15,23,42,.13); }
+    html.light .project-card.is-live { background:radial-gradient(circle at 92% 6%,rgba(132,176,53,.08),transparent 44%),linear-gradient(155deg,#fff,#f3f7fb); }
+    html.light .card-preview { background:linear-gradient(145deg,#e8eef6,#f7f9fc); }
+    html.light .card-preview-glow { opacity:.45; }
+    html.light .mockup-browser, html.light .mockup-phone { --text:#f8fafc; --text-secondary:#cbd5e1; --muted:#a8b4c6; --lime:#bef264; --lime-soft:#ecfccb; --coral:#ff8a65; --coral-soft:#ffedd5; box-shadow:0 14px 35px rgba(15,23,42,.18); }
+    html.light .project-modal-visual { --text:#f8fafc; --text-secondary:#cbd5e1; --muted:#a8b4c6; --lime:#bef264; --lime-soft:#ecfccb; --coral:#ff8a65; --coral-soft:#ffedd5; }
+    html.light .project-card .tag, html.light .project-modal .tag { background:#f3f6fa; color:#435168; border-color:rgba(30,41,59,.12); }
+    html.light .filter-btn, html.light .choice-chip, html.light .form-control { background:#fff; color:var(--text-secondary); }
+    html.light .filter-btn.active, html.light .choice-chip.active { color:var(--lime-strong); background:rgba(132,176,53,.12); }
+    html.light .form-control::placeholder { color:#68758a; } html.light .form-control option { background:#fff; color:var(--text); }
+    html.light .security-callout { background:rgba(132,176,53,.09); border-color:rgba(82,123,22,.22); }
+    html.light .security-callout p, html.light .contact-panel p, html.light .footer-copy { color:var(--text-secondary); }
+    html.light .cube-caption, html.light .tech-pill, html.light .tag { color:var(--text-secondary); }
+    html.light .site-footer { background:linear-gradient(180deg,transparent,rgba(226,233,242,.72)); } html.light .footer-social { background:rgba(255,255,255,.8); }
+    html.light .ideas-intro-card { background:linear-gradient(145deg,#fff,#eef3f9); color:#435168; }
+    html.light .ideas-intro-card strong { color:var(--lime-strong); text-shadow:none; }
+    html.light .portrait-frame { background:linear-gradient(145deg,#e7f0d7,#eaf0f7 68%); box-shadow:0 24px 58px rgba(15,23,42,.18); }
+    html.light .portrait-frame::after { background:linear-gradient(180deg,transparent 52%,rgba(10,18,28,.66) 100%); }
+    html.light .brief-step-badge { color:var(--coral-strong); }
+    html.light .cube-face { color:#d9f99d; }
+    html.light .cube-face:nth-child(even) { color:#ffedd5; }
+    html.light .project-modal { background:#f7f9fc; color:var(--text); box-shadow:0 32px 100px rgba(15,23,42,.25); }
+    html.light .project-modal::backdrop { background:rgba(25,35,51,.48); }
+    html.light .project-modal-visual { background:#e8eef6; } html.light .project-modal-visual .mockup-shot { background:#f8fafc; }
+    html.light .project-modal-panel { background:rgba(255,255,255,.9); } html.light .project-modal-close { background:#fff; }
+    html.light .toast { background:#fff; color:var(--text); border-color:var(--border-lime); box-shadow:0 12px 35px rgba(15,23,42,.18); }
+    html.light .site-footer { background:linear-gradient(180deg,transparent,#e8edf4); }
+    @media(max-width:760px){.theme-toggle{width:35px;height:35px}.nav-actions{gap:7px}}
   </style>
 </head>
 <body>
@@ -2021,7 +2074,6 @@
       </a>
 
       <div class="nav-center" id="navMenu">
-        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
         <ul class="nav-links" id="navLinks">
           <li><a href="#accueil" class="active" data-i18n="nav.home">Accueil</a></li>
           <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
@@ -2033,6 +2085,10 @@
       </div>
 
       <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Activer le thème clair" title="Activer le thème clair" aria-pressed="false">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke-linecap="round"/></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.6 8.6 0 1 0 20.5 15.2Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
         <!-- Language Switcher FR / EN -->
         <div class="lang-switch" role="group" aria-label="Langue du site" data-i18n-aria="aria.language">
           <span class="lang-globe" aria-hidden="true">
@@ -2084,7 +2140,7 @@
           </h1>
 
           <p class="hero-copy" data-i18n-html="hero.copy">
-            Je suis <strong>Nadège TOVIHOUANDE</strong>. Développeuse <strong>Web &amp; Mobile Full-Stack</strong>, je conçois et déploie des applications rapides, fiables et sécurisées, du front-end jusqu’aux API et bases de données.
+            Je suis <strong>Nadège TOVIHOUANDE</strong>, développeuse <strong>Web &amp; Mobile Full-Stack</strong>. J’analyse votre besoin et conçois des applications utiles, fiables et sécurisées, du premier échange jusqu’au déploiement.
           </p>
 
           <div class="hero-actions">
@@ -2119,17 +2175,17 @@
             <a class="guide-pill" href="#competences" data-i18n="hero.guideStack">Stack &amp; Profil technique</a>
           </div>
 
-          <div class="hero-metrics">
+          <div class="hero-metrics" id="heroMetrics" aria-label="Chiffres clés" data-i18n-aria="aria.metrics">
             <div class="metric-item">
-              <strong>6<span>+</span></strong>
+              <strong><span class="metric-number" data-count="6">6</span><span>+</span></strong>
               <small data-i18n="hero.m1">Projets Web &amp; Mobile</small>
             </div>
             <div class="metric-item coral">
-              <strong data-i18n-html="hero.m2Val">+3 <span>ans</span></strong>
-              <small data-i18n="hero.m2">D’expérience en développement</small>
+              <strong><span>+</span><span class="metric-number" data-count="3">3</span> <span class="metric-unit" data-i18n="hero.m2Unit">ans</span></strong>
+              <small data-i18n="hero.m2">Années d’expérience</small>
             </div>
             <div class="metric-item">
-              <strong>100<span>%</span></strong>
+              <strong><span class="metric-number" data-count="100">100</span><span>%</span></strong>
               <small data-i18n="hero.m3">Du besoin au déploiement</small>
             </div>
           </div>
@@ -2187,7 +2243,6 @@
         <span class="tech-pill"><span class="tech-dot"></span>PostgreSQL</span>
         <span class="tech-pill"><span class="tech-dot"></span>SQLAlchemy</span>
         <span class="tech-pill"><span class="tech-dot"></span>Docker &amp; Git</span>
-        <span class="tech-pill"><span class="tech-dot"></span>TryHackMe Security</span>
         <!-- Duplicate for seamless infinite loop -->
         <span class="tech-pill"><span class="tech-dot"></span>React.js</span>
         <span class="tech-pill"><span class="tech-dot"></span>Next.js</span>
@@ -2201,7 +2256,6 @@
         <span class="tech-pill"><span class="tech-dot"></span>PostgreSQL</span>
         <span class="tech-pill"><span class="tech-dot"></span>SQLAlchemy</span>
         <span class="tech-pill"><span class="tech-dot"></span>Docker &amp; Git</span>
-        <span class="tech-pill"><span class="tech-dot"></span>TryHackMe Security</span>
       </div>
     </div>
 
@@ -2229,14 +2283,14 @@
           </div>
           <div class="filter-hint">
             <span class="live-badge-dot" aria-hidden="true"></span>
-            <span data-i18n="proj.hint">Cliquez sur une carte pour voir les détails</span>
+            <span data-i18n="proj.hint">Cliquez sur une carte pour un aperçu, puis sur « Détail complet » pour la fiche.</span>
           </div>
         </div>
 
         <div class="project-grid" id="projectGrid">
           <!-- PROJECT 01: K-PLANER (DEPLOYED - NO GITHUB LINK) -->
           <article class="project-card is-live" data-category="web live" data-tilt data-tilt-max="5" data-reveal style="--delay: 40ms" data-project="k-planer">
-            <div class="card-preview" data-open-modal="k-planer">
+            <a class="card-preview project-preview-link" href="projet.html?project=k-planer">
               <div class="card-preview-glow" style="background: radial-gradient(circle at 80% 10%, rgba(190,242,100,0.16), transparent 60%);"></div>
               <div class="preview-status-row">
                 <span class="status-pill live"><span class="pulse-dot" style="width:7px;height:7px;"></span><span data-i18n="proj.liveBadge">En ligne</span></span>
@@ -2251,12 +2305,11 @@
                   <img class="mockup-shot" src="assets/k-planer-preview.png" alt="Écran d'accueil de l'application K-Planer" loading="lazy">
                 </div>
               </div>
-            </div>
+            </a>
 
             <div class="card-body">
               <div class="card-title-row">
                 <h3 data-i18n="proj.p1.title">K-Planer — Gestion d’équipe</h3>
-                <span class="project-no">#01</span>
               </div>
               <p class="project-desc" data-i18n="proj.p1.desc">Centralise tâches, suivi du temps et coordination d’équipe en temps réel.</p>
               <div class="project-tags">
@@ -2267,14 +2320,14 @@
                   <span data-i18n="proj.openLive">Voir l’app</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
-                <button class="card-btn" type="button" data-open-modal="k-planer" data-i18n="proj.details">Détails</button>
+                <a class="card-btn project-details-link" href="projet.html?project=k-planer" data-i18n="proj.details">Détail complet</a>
               </div>
             </div>
           </article>
 
           <!-- PROJECT 02: DANXOME / CULTURE BENIN (DEPLOYED - NO GITHUB LINK) -->
           <article class="project-card is-live coral-accent" data-category="web live" data-tilt data-tilt-max="5" data-reveal style="--delay: 100ms" data-project="culture-benin">
-            <div class="card-preview" data-open-modal="culture-benin">
+            <a class="card-preview project-preview-link" href="projet.html?project=culture-benin">
               <div class="card-preview-glow" style="background: radial-gradient(circle at 80% 10%, rgba(255,138,101,0.18), transparent 60%);"></div>
               <div class="preview-status-row">
                 <span class="status-pill live"><span class="pulse-dot" style="width:7px;height:7px;"></span><span data-i18n="proj.liveBadge">En ligne</span></span>
@@ -2289,12 +2342,11 @@
                   <img class="mockup-shot" src="assets/danxome-preview.jpg" alt="Écran d'accueil de Danxomè — Culture Bénin" loading="lazy">
                 </div>
               </div>
-            </div>
+            </a>
 
             <div class="card-body">
               <div class="card-title-row">
                 <h3 data-i18n="proj.p2.title">Danxomè — Culture Bénin</h3>
-                <span class="project-no">#02</span>
               </div>
               <p class="project-desc" data-i18n="proj.p2.desc">Plateforme éditoriale rendant le patrimoine culturel béninois accessible par territoires.</p>
               <div class="project-tags">
@@ -2305,17 +2357,17 @@
                   <span data-i18n="proj.openLive">Voir l’app</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
-                <button class="card-btn" type="button" data-open-modal="culture-benin" data-i18n="proj.details">Détails</button>
+                <a class="card-btn project-details-link" href="projet.html?project=culture-benin" data-i18n="proj.details">Détail complet</a>
               </div>
             </div>
           </article>
 
           <!-- PROJECT 03: MY EVENT (CODE READY) -->
           <article class="project-card" data-category="web" data-tilt data-tilt-max="5" data-reveal style="--delay: 40ms" data-project="my-event">
-            <div class="card-preview" data-open-modal="my-event">
+            <a class="card-preview project-preview-link" href="projet.html?project=my-event">
               <div class="card-preview-glow" style="background: radial-gradient(circle at 20% 20%, rgba(190,242,100,0.12), transparent 60%);"></div>
               <div class="preview-status-row">
-                <span class="status-pill code" data-i18n="proj.codeBadge">Code disponible</span>
+                <span class="status-pill code" data-i18n="proj.codeBadge">Terminé · Déploiement à venir</span>
                 <span class="project-category" data-i18n="proj.p3.cat">Web · Événementiel</span>
               </div>
               <div class="mockup-browser">
@@ -2336,12 +2388,11 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </a>
 
             <div class="card-body">
               <div class="card-title-row">
                 <h3 data-i18n="proj.p3.title">My Event — Événementiel</h3>
-                <span class="project-no">#03</span>
               </div>
               <p class="project-desc" data-i18n="proj.p3.desc">Publication d’événements et gestion automatisée des inscriptions via API REST.</p>
               <div class="project-tags">
@@ -2352,17 +2403,17 @@
                   <span data-i18n="proj.openCode">Voir le code</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
-                <button class="card-btn" type="button" data-open-modal="my-event" data-i18n="proj.details">Détails</button>
+                <a class="card-btn project-details-link" href="projet.html?project=my-event" data-i18n="proj.details">Détail complet</a>
               </div>
             </div>
           </article>
 
-          <!-- PROJECT 04: LYTEFOOD (CODE READY) -->
-          <article class="project-card coral-accent" data-category="web" data-tilt data-tilt-max="5" data-reveal style="--delay: 100ms" data-project="lytefood">
-            <div class="card-preview" data-open-modal="lytefood">
+          <!-- PROJECT 04: AFRIQFOOD (CODE READY) -->
+          <article class="project-card coral-accent" data-category="web" data-tilt data-tilt-max="5" data-reveal style="--delay: 100ms" data-project="afriqfood">
+            <a class="card-preview project-preview-link" href="projet.html?project=afriqfood">
               <div class="card-preview-glow" style="background: radial-gradient(circle at 80% 20%, rgba(255,138,101,0.14), transparent 60%);"></div>
               <div class="preview-status-row">
-                <span class="status-pill code" data-i18n="proj.codeBadge">Code disponible</span>
+                <span class="status-pill code" data-i18n="proj.codeBadge">Terminé · Déploiement à venir</span>
                 <span class="project-category" data-i18n="proj.p4.cat">Web · FoodTech</span>
               </div>
               <div class="mockup-browser">
@@ -2385,14 +2436,13 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </a>
 
             <div class="card-body">
               <div class="card-title-row">
-                <h3 data-i18n="proj.p4.title">LyteFood — Commande &amp; livraison</h3>
-                <span class="project-no">#04</span>
+                <h3 data-i18n="proj.p4.title">AfriqFood — Commande &amp; livraison</h3>
               </div>
-              <p class="project-desc" data-i18n="proj.p4.desc">Digitalise la commande en ligne et le suivi de livraison entre restaurants et clients.</p>
+              <p class="project-desc" data-i18n="proj.p4.desc">Relie clients, restaurant et livreurs, du choix du menu au paiement et au suivi de la livraison.</p>
               <div class="project-tags">
                 <span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">PostgreSQL</span>
               </div>
@@ -2401,17 +2451,17 @@
                   <span data-i18n="proj.openCode">Voir le code</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
-                <button class="card-btn" type="button" data-open-modal="lytefood" data-i18n="proj.details">Détails</button>
+                <a class="card-btn project-details-link" href="projet.html?project=afriqfood" data-i18n="proj.details">Détail complet</a>
               </div>
             </div>
           </article>
 
           <!-- PROJECT 05: SHOPHUB (MOBILE CODE READY) -->
           <article class="project-card" data-category="mobile" data-tilt data-tilt-max="5" data-reveal style="--delay: 40ms" data-project="shophub">
-            <div class="card-preview" data-open-modal="shophub">
+            <a class="card-preview project-preview-link" href="projet.html?project=shophub">
               <div class="card-preview-glow" style="background: radial-gradient(circle at 50% 10%, rgba(190,242,100,0.14), transparent 60%);"></div>
               <div class="preview-status-row">
-                <span class="status-pill code" data-i18n="proj.codeMobileBadge">Code disponible · Mobile</span>
+                <span class="status-pill code" data-i18n="proj.pendingBadge">Terminé · Déploiement à venir</span>
                 <span class="project-category" data-i18n="proj.p5.cat">Mobile · Marketplace</span>
               </div>
               <div class="mockup-phone-stage">
@@ -2429,12 +2479,11 @@
                   <div class="ui-task"><div class="ui-bar"></div><div class="ui-bar sm"></div></div>
                 </div>
               </div>
-            </div>
+            </a>
 
             <div class="card-body">
               <div class="card-title-row">
                 <h3 data-i18n="proj.p5.title">ShopHub — Marketplace mobile</h3>
-                <span class="project-no">#05</span>
               </div>
               <p class="project-desc" data-i18n="proj.p5.desc">Application multi-vendeurs réunissant gestion de boutique et parcours d’achat mobile.</p>
               <div class="project-tags">
@@ -2445,17 +2494,17 @@
                   <span data-i18n="proj.openCode">Voir le code</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
-                <button class="card-btn" type="button" data-open-modal="shophub" data-i18n="proj.details">Détails</button>
+                <a class="card-btn project-details-link" href="projet.html?project=shophub" data-i18n="proj.details">Détail complet</a>
               </div>
             </div>
           </article>
 
-          <!-- PROJECT 06: GARAGE FINDER (MOBILE WIP) -->
+          <!-- PROJECT 06: GARAGE FINDER (COMPLETED · AWAITING DEPLOYMENT) -->
           <article class="project-card coral-accent" data-category="mobile" data-tilt data-tilt-max="5" data-reveal style="--delay: 100ms" data-project="garage-finder">
-            <div class="card-preview" data-open-modal="garage-finder">
+            <a class="card-preview project-preview-link" href="projet.html?project=garage-finder">
               <div class="card-preview-glow" style="background: radial-gradient(circle at 50% 10%, rgba(255,138,101,0.16), transparent 60%);"></div>
               <div class="preview-status-row">
-                <span class="status-pill wip" data-i18n="proj.wipBadge">En cours · Prototype</span>
+                <span class="status-pill code" data-i18n="proj.pendingBadge">Terminé · Déploiement à venir</span>
                 <span class="project-category" data-i18n="proj.p6.cat">Mobile · Services</span>
               </div>
               <div class="mockup-phone-stage">
@@ -2472,12 +2521,11 @@
                   <div class="ui-task"><div class="ui-bar"></div><div class="ui-bar sm"></div></div>
                 </div>
               </div>
-            </div>
+            </a>
 
             <div class="card-body">
               <div class="card-title-row">
                 <h3 data-i18n="proj.p6.title">Garage Finder — Proximité</h3>
-                <span class="project-no">#06</span>
               </div>
               <p class="project-desc" data-i18n="proj.p6.desc">Localisation rapide de garages qualifiés par ville et spécialité mécanique.</p>
               <div class="project-tags">
@@ -2488,13 +2536,38 @@
                   <span data-i18n="proj.openCode">Voir le code</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
-                <button class="card-btn" type="button" data-open-modal="garage-finder" data-i18n="proj.details">Détails</button>
+                <a class="card-btn project-details-link" href="projet.html?project=garage-finder" data-i18n="proj.details">Détail complet</a>
               </div>
             </div>
           </article>
         </div>
       </div>
     </section>
+
+    <dialog class="project-modal" id="projectPreviewDialog" aria-labelledby="projectModalTitle">
+      <div class="project-modal-head">
+        <div class="project-modal-meta">
+          <span id="projectModalStatus"></span>
+          <span class="project-category" id="projectModalCategory"></span>
+        </div>
+        <button class="project-modal-close" id="projectModalClose" type="button" aria-label="Fermer l’aperçu">×</button>
+        <h2 id="projectModalTitle"></h2>
+      </div>
+      <div class="project-modal-visual" id="projectModalVisual" aria-hidden="true"></div>
+      <p class="project-modal-summary" id="projectModalSummary"></p>
+      <div class="project-modal-grid">
+        <section class="project-modal-panel">
+          <h3 id="projectModalProblemTitle"></h3>
+          <p id="projectModalProblem"></p>
+        </section>
+        <section class="project-modal-panel">
+          <h3 id="projectModalFeaturesTitle"></h3>
+          <ul id="projectModalFeatures"></ul>
+          <div class="project-modal-tech" id="projectModalTech"></div>
+        </section>
+      </div>
+      <div class="project-modal-actions" id="projectModalActions"></div>
+    </dialog>
 
     <!-- =========================================================
          GUIDED VISITOR SECTION: SUGGESTIONS + PROJECT BRIEF BUILDER
@@ -2506,8 +2579,8 @@
             <p class="section-kicker" data-i18n="ideas.kicker">Accompagnement · Cadrage de besoin</p>
             <h2 id="ideasTitle" data-i18n-html="ideas.title">Un projet en tête ? <span class="gradient-text">Structurons votre besoin.</span></h2>
           </div>
-          <p class="section-intro" data-i18n-html="ideas.intro">
-            Sélectionnez une <strong>catégorie de solution</strong> ci-dessous pour pré-remplir votre cahier des charges simplifié et me contacter directement.
+          <p class="section-intro ideas-intro-card" data-i18n-html="ideas.intro" data-reveal data-tilt data-tilt-max="3" style="--delay: 130ms">
+            Parlons de vos idées et de vos besoins. Je peux vous apporter un regard technique, vous accompagner dans la <strong>modélisation et la conception</strong>, puis le développement, le déploiement et le suivi de l’avancement. Choisissez une piste pour préparer notre échange.
           </p>
         </div>
 
@@ -2731,12 +2804,16 @@
           <div class="contact-copy">
             <p class="section-kicker" data-i18n="contact.kicker">Prise de contact directe</p>
             <h2 id="contactTitle" data-i18n-html="contact.title">Discutons de votre prochain <span class="gradient-text">produit numérique.</span></h2>
-            <p data-i18n="contact.desc">Disponible pour un poste Full-Stack Web/Mobile, un stage avancé ou la réalisation de votre application sur mesure.</p>
+            <p data-i18n="contact.desc">Analysons vos besoins ou vos idées ensemble : je peux vous accompagner de la conception au déploiement, avec un suivi clair de l’avancement. Je suis aussi disponible pour une opportunité Full-Stack Web/Mobile.</p>
           </div>
           <div class="contact-actions">
             <a class="button button-primary" href="mailto:nadegetovihouande@gmail.com?subject=Prise%20de%20contact%20depuis%20votre%20portfolio">
               <span data-i18n="contact.btnEmail">Écrire à Nadège</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 5 8 7 8-7M5 19h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Z"/></svg>
+            </a>
+            <a class="button button-whatsapp" href="https://wa.me/2290152821306" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C8.86 3 3.04 8.8 3.04 15.94c0 2.28.6 4.5 1.75 6.47L3 29l6.77-1.77a13.04 13.04 0 0 0 6.24 1.59h.01C23.17 28.82 29 23.02 29 15.88A12.9 12.9 0 0 0 16.02 3Zm0 23.62h-.01c-1.92 0-3.81-.52-5.45-1.51l-.39-.23-4.02 1.05 1.07-3.91-.25-.4a10.72 10.72 0 0 1-1.66-5.68c0-5.92 4.83-10.73 10.77-10.73 2.87 0 5.57 1.12 7.6 3.14a10.65 10.65 0 0 1 3.15 7.58c0 5.92-4.84 10.73-10.81 10.73Zm5.91-8.04c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.31-.83 1.05-1.02 1.26-.19.21-.38.23-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.18-.31-.02-.48.14-.64.14-.14.32-.37.48-.55.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.53-.54-.72-.55l-.61-.01c-.21 0-.56.08-.86.4-.3.31-1.12 1.09-1.12 2.66 0 1.57 1.15 3.08 1.31 3.29.16.21 2.26 3.44 5.48 4.82.77.33 1.37.52 1.84.67.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.76.27-1.41.19-1.55-.08-.14-.29-.22-.61-.38Z"/></svg>
+              <span data-i18n="contact.btnWhatsApp">Écrire sur WhatsApp</span>
             </a>
             <a class="button button-ghost" href="Cv_nadegetovihouande.pdf" download data-i18n="contact.btnCv">
               Télécharger mon CV (PDF)
@@ -2774,6 +2851,9 @@
           <a class="footer-social" href="mailto:nadegetovihouande@gmail.com" aria-label="Email">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
           </a>
+          <a class="footer-social whatsapp-social" href="https://wa.me/2290152821306" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-i18n-aria="aria.whatsapp">
+            <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C8.86 3 3.04 8.8 3.04 15.94c0 2.28.6 4.5 1.75 6.47L3 29l6.77-1.77a13.04 13.04 0 0 0 6.24 1.59h.01C23.17 28.82 29 23.02 29 15.88A12.9 12.9 0 0 0 16.02 3Zm0 23.62h-.01c-1.92 0-3.81-.52-5.45-1.51l-.39-.23-4.02 1.05 1.07-3.91-.25-.4a10.72 10.72 0 0 1-1.66-5.68c0-5.92 4.83-10.73 10.77-10.73 2.87 0 5.57 1.12 7.6 3.14a10.65 10.65 0 0 1 3.15 7.58c0 5.92-4.84 10.73-10.81 10.73Zm5.91-8.04c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.31-.83 1.05-1.02 1.26-.19.21-.38.23-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.18-.31-.02-.48.14-.64.14-.14.32-.37.48-.55.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.53-.54-.72-.55l-.61-.01c-.21 0-.56.08-.86.4-.3.31-1.12 1.09-1.12 2.66 0 1.57 1.15 3.08 1.31 3.29.16.21 2.26 3.44 5.48 4.82.77.33 1.37.52 1.84.67.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.76.27-1.41.19-1.55-.08-.14-.29-.22-.61-.38Z"/></svg>
+          </a>
         </div>
       </div>
 
@@ -2808,38 +2888,33 @@
     </div>
   </footer>
 
-  <!-- =========================================================
-       PROJECT PREVIEW MODAL
-       ========================================================= -->
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-    <div class="modal-dialog">
-              <button class="modal-close" id="modalClose" type="button" aria-label="Fermer l'aperçu" data-i18n-aria="aria.modalClose">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>
-      </button>
-      <div class="modal-meta" id="modalMeta"></div>
-      <h3 id="modalTitle"></h3>
-      <img class="modal-preview-img" id="modalImage" src="" alt="" hidden>
-      <p class="modal-summary" id="modalSummary"></p>
-      <div class="modal-grid">
-        <div class="modal-box">
-          <h4 data-i18n="modal.problemTitle">Problème résolu</h4>
-          <p id="modalProblem"></p>
-        </div>
-        <div class="modal-box coral">
-          <h4 data-i18n="modal.stackTitle">Fonctionnalités &amp; Stack</h4>
-          <ul id="modalFeatures"></ul>
-        </div>
-      </div>
-      <div class="modal-note" id="modalNote" hidden></div>
-      <div class="modal-actions" id="modalActions"></div>
-    </div>
-  </div>
+  <a class="whatsapp-float" href="https://wa.me/2290152821306" target="_blank" rel="noopener noreferrer" aria-label="Me contacter sur WhatsApp" data-i18n-aria="aria.whatsapp">
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C8.86 3 3.04 8.8 3.04 15.94c0 2.28.6 4.5 1.75 6.47L3 29l6.77-1.77a13.04 13.04 0 0 0 6.24 1.59h.01C23.17 28.82 29 23.02 29 15.88A12.9 12.9 0 0 0 16.02 3Zm0 23.62h-.01c-1.92 0-3.81-.52-5.45-1.51l-.39-.23-4.02 1.05 1.07-3.91-.25-.4a10.72 10.72 0 0 1-1.66-5.68c0-5.92 4.83-10.73 10.77-10.73 2.87 0 5.57 1.12 7.6 3.14a10.65 10.65 0 0 1 3.15 7.58c0 5.92-4.84 10.73-10.81 10.73Zm5.91-8.04c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.31-.83 1.05-1.02 1.26-.19.21-.38.23-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.18-.31-.02-.48.14-.64.14-.14.32-.37.48-.55.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.53-.54-.72-.55l-.61-.01c-.21 0-.56.08-.86.4-.3.31-1.12 1.09-1.12 2.66 0 1.57 1.15 3.08 1.31 3.29.16.21 2.26 3.44 5.48 4.82.77.33 1.37.52 1.84.67.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.76.27-1.41.19-1.55-.08-.14-.29-.22-.61-.38Z"/></svg>
+  </a>
 
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (() => {
+      const themeToggle = document.getElementById('themeToggle');
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      const syncTheme = () => {
+        const light = document.documentElement.classList.contains('light');
+        themeToggle?.setAttribute('aria-pressed', String(light));
+        const english = document.documentElement.lang === 'en';
+        const label = english ? (light ? 'Switch to dark theme' : 'Switch to light theme') : (light ? 'Activer le thème sombre' : 'Activer le thème clair');
+        themeToggle?.setAttribute('aria-label', label);
+        themeToggle?.setAttribute('title', label);
+        if (themeMeta) themeMeta.content = light ? '#f3f6fb' : '#060911';
+      };
+      themeToggle?.addEventListener('click', () => {
+        const light = document.documentElement.classList.toggle('light');
+        document.documentElement.classList.toggle('dark', !light);
+        try { localStorage.setItem('portfolio-theme', light ? 'light' : 'dark'); } catch (_) {}
+        syncTheme();
+      });
+      syncTheme();
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const translations = {
@@ -2848,19 +2923,19 @@
           'nav.home': 'Home', 'nav.projects': 'Projects', 'nav.ideas': 'Ideas & Needs', 'nav.skills': 'Skills', 'nav.journey': 'Experience', 'nav.contact': 'Contact', 'nav.cta': 'Start a project',
           'hero.available': 'Available · Cotonou, Benin',
           'hero.title': 'I build web and mobile products designed for real-world use.',
-          'hero.copy': 'I’m Nadège TOVIHOUANDE, a full-stack web and mobile developer. I design and ship fast, reliable, and secure applications, from the front end to APIs and databases.',
-          'hero.btnProjects': 'Explore my projects', 'hero.btnNeed': 'Describe your needs', 'hero.btnCv': 'Download my CV', 'hero.guideLabel': 'Quick tour:', 'hero.guideLive': 'Try the 2 live apps', 'hero.guideIdeas': 'Browse app ideas', 'hero.guideStack': 'Stack & technical profile', 'hero.m1': 'Web & mobile projects', 'hero.m2Val': '+3 <span>years</span>', 'hero.m2': 'of development experience', 'hero.m3': 'From requirements to deployment', 'hero.portraitRole': 'Web & Mobile Developer',
-          'proj.kicker': 'Projects & Work', 'proj.title': 'From real needs to <span class="gradient-text">deployed applications.</span>', 'proj.intro': 'Try the 2 live applications or explore the source code and details of the other projects.', 'proj.fAll': 'All (6)', 'proj.fLive': 'Live (2)', 'proj.fWeb': 'Web (4)', 'proj.fMobile': 'Mobile (2)', 'proj.hint': 'Select a card to see project details', 'proj.liveBadge': 'Live', 'proj.p1.cat': 'Web · Collaborative SaaS', 'proj.p1.title': 'K-Planer — Team Management', 'proj.p1.desc': 'Brings tasks, time tracking, and real-time team coordination together.', 'proj.openLive': 'Open app', 'proj.details': 'Details', 'proj.p2.cat': 'Web · Culture & Stories', 'proj.p2.title': 'Danxomè — Beninese Culture', 'proj.p2.desc': 'An editorial platform making Beninese cultural heritage accessible by region.', 'proj.codeBadge': 'Source code available', 'proj.p3.cat': 'Web · Events', 'proj.p3.title': 'My Event — Event Management', 'proj.p3.desc': 'Event publishing and automated registration management through a REST API.', 'proj.openCode': 'View code', 'proj.p4.cat': 'Web · FoodTech', 'proj.p4.title': 'LyteFood — Food Ordering & Delivery', 'proj.p4.desc': 'Streamlines online orders and delivery tracking for restaurants and customers.', 'proj.codeMobileBadge': 'Source code available · Mobile', 'proj.p5.cat': 'Mobile · Marketplace', 'proj.p5.title': 'ShopHub — Mobile Marketplace', 'proj.p5.desc': 'A multi-vendor app combining shop management with a mobile shopping experience.', 'proj.wipBadge': 'In progress · Prototype', 'proj.p6.cat': 'Mobile · Services', 'proj.p6.title': 'Garage Finder — Nearby Services', 'proj.p6.desc': 'Quickly find qualified garages by city and mechanical specialty.',
-          'ideas.kicker': 'Project guidance · Requirements', 'ideas.title': 'Have a project in mind? <span class="gradient-text">Let’s shape it together.</span>', 'ideas.intro': 'Choose a solution category below to pre-fill a simple project brief and contact me directly.', 'ideas.s1.title': 'Web Platform & Business Tool', 'ideas.s1.desc': 'Dashboards, role management, workflow automation, and real-time activity tracking.', 'ideas.selectCta': 'Select this solution →', 'ideas.s2.title': 'iOS & Android Mobile App', 'ideas.s2.desc': 'A high-performance cross-platform app with secure sign-in, real-time notifications, and cloud sync.', 'ideas.s3.title': 'E-commerce, Booking & Business Website', 'ideas.s3.desc': 'A conversion-focused website with catalog management, appointments, ticketing, or order tracking.', 'ideas.s4.title': 'REST API, Cloud & Technical Support', 'ideas.s4.desc': 'Secure API design, database modeling, technical migrations, or extra support for your team.',
+          'hero.copy': 'I’m Nadège TOVIHOUANDE, a full-stack web and mobile developer. I help clarify your needs and shape reliable, secure applications, from our first conversation through deployment.',
+          'hero.btnProjects': 'Explore my projects', 'hero.btnNeed': 'Describe your needs', 'hero.btnCv': 'Download my CV', 'hero.guideLabel': 'Quick tour:', 'hero.guideLive': 'Try the 2 live apps', 'hero.guideIdeas': 'Browse app ideas', 'hero.guideStack': 'Stack & technical profile', 'hero.m1': 'Web & mobile projects', 'hero.m2Unit': 'years', 'hero.m2': 'Years of experience', 'hero.m3': 'From idea to launch', 'hero.portraitRole': 'Web & Mobile Developer',
+          'proj.kicker': 'Projects & Work', 'proj.title': 'From real needs to <span class="gradient-text">deployed applications.</span>', 'proj.intro': 'Try the 2 live applications or explore the source code and details of the other projects.', 'proj.fAll': 'All (6)', 'proj.fLive': 'Live (2)', 'proj.fWeb': 'Web (4)', 'proj.fMobile': 'Mobile (2)', 'proj.hint': 'Select a card for a quick preview, then choose “Full details” to open its project page.', 'proj.liveBadge': 'Live', 'proj.p1.cat': 'Web · Collaborative SaaS', 'proj.p1.title': 'K-Planer — Team Management', 'proj.p1.desc': 'Brings tasks, time tracking, and real-time team coordination together.', 'proj.openLive': 'Open app', 'proj.details': 'Full details', 'proj.p2.cat': 'Web · Culture & Stories', 'proj.p2.title': 'Danxomè — Beninese Culture', 'proj.p2.desc': 'An editorial platform making Beninese cultural heritage accessible by region.', 'proj.codeBadge': 'Completed · Deployment pending', 'proj.p3.cat': 'Web · Events', 'proj.p3.title': 'My Event — Event Management', 'proj.p3.desc': 'Event publishing and automated registration management through a REST API.', 'proj.openCode': 'View code', 'proj.p4.cat': 'Web · FoodTech', 'proj.p4.title': 'AfriqFood — Food Ordering & Delivery', 'proj.p4.desc': 'Connects customers, restaurants, and couriers from menu selection through payment and delivery tracking.', 'proj.pendingBadge': 'Completed · Deployment pending', 'proj.p5.cat': 'Mobile · Marketplace', 'proj.p5.title': 'ShopHub — Mobile Marketplace', 'proj.p5.desc': 'A multi-vendor app combining shop management with a mobile shopping experience.', 'proj.p6.cat': 'Mobile · Services', 'proj.p6.title': 'Garage Finder — Nearby Services', 'proj.p6.desc': 'Quickly find qualified garages by city and mechanical specialty.',
+          'ideas.kicker': 'Project guidance · Requirements', 'ideas.title': 'Have a project in mind? <span class="gradient-text">Let’s shape it together.</span>', 'ideas.intro': 'Let’s talk through your ideas and needs. I can bring a technical perspective and support you through <strong>modeling and design</strong>, development, deployment, and progress updates. Choose a starting point to prepare our conversation.', 'ideas.s1.title': 'Web Platform & Business Tool', 'ideas.s1.desc': 'Dashboards, role management, workflow automation, and real-time activity tracking.', 'ideas.selectCta': 'Select this solution →', 'ideas.s2.title': 'iOS & Android Mobile App', 'ideas.s2.desc': 'A high-performance cross-platform app with secure sign-in, real-time notifications, and cloud sync.', 'ideas.s3.title': 'E-commerce, Booking & Business Website', 'ideas.s3.desc': 'A conversion-focused website with catalog management, appointments, ticketing, or order tracking.', 'ideas.s4.title': 'REST API, Cloud & Technical Support', 'ideas.s4.desc': 'Secure API design, database modeling, technical migrations, or extra support for your team.',
           'brief.title': 'Tell me what you need', 'brief.badge': 'Interactive guide', 'brief.typeLabel': '1. Type of project', 'brief.c1': 'Full-Stack Web', 'brief.c2': 'Mobile App', 'brief.c3': 'Website & Front End', 'brief.c4': 'API & Security', 'brief.c5': 'Role / Contract', 'brief.nameLabel': '2. Your name or organization', 'brief.namePh': 'e.g. Alex / Studio K', 'brief.timeLabel': '3. Desired timeline', 'brief.t1': 'Urgent (2–4 weeks)', 'brief.t2': 'Mid-term (1–3 months)', 'brief.t3': 'Flexible / Exploring', 'brief.needLabel': '4. Describe your idea or goal', 'brief.needPh': 'e.g. I want to build a management app…', 'brief.sendEmail': 'Send project brief by email', 'brief.sendWa': 'Chat on WhatsApp', 'brief.copy': 'Copy summary',
           'skills.kicker': 'Technical expertise', 'skills.title': 'End-to-end skills, <span class="gradient-text">from interface to security.</span>', 'skills.copy': 'I enjoy building cohesive products from end to end: responsive front ends, robust back ends (FastAPI, Django, Laravel), Flutter mobile apps, and sound security practices.', 'skills.cubeTitle': '360° Web & Mobile Architecture', 'skills.cubeDesc': 'Hover over the 3D cube: each layer of my stack works together, from the user interface to APIs and databases.', 'skills.c1.title': 'Front-End Development', 'skills.c1.desc': 'React.js, Next.js, TypeScript, Tailwind CSS, CSS/3D animations, and responsive web interfaces.', 'skills.c2.title': 'Back End & Data', 'skills.c2.desc': 'Python (FastAPI, Django), PHP (Laravel), PostgreSQL, Firebase, SQLAlchemy, Alembic, and REST APIs.', 'skills.c3.title': 'Mobile Development', 'skills.c3.desc': 'Flutter & Dart, Firebase integration (Auth, Firestore), GoRouter, Provider, and cross-platform apps.', 'skills.c4.title': 'Quality, Testing & DevOps', 'skills.c4.desc': 'Git/GitHub (code reviews, branches), Docker, Postman, unit and functional testing, and C/C++.', 'skills.secTitle': 'Offensive security, AI & continuous learning', 'skills.secDesc': 'Regular practice on TryHackMe, AI-assisted code review with systematic validation and testing, and Machine Learning training on DataCamp.',
           'journey.kicker': 'Education & Experience', 'journey.title': 'Learn, build, and <span class="gradient-text">keep raising the bar.</span>', 'journey.intro': 'A hands-on journey shaped by industry experience, computer science studies, and continuous learning.', 'journey.j1.title': 'Web Developer Intern · Kapital Humain et Conseils', 'journey.j1.desc': 'Cotonou · REST API design (FastAPI), React.js interfaces, PostgreSQL/SQLAlchemy, Git/GitHub code reviews, and product development.', 'journey.j2.title': 'Bachelor’s Degree in Computer Analysis and Programming', 'journey.j2.desc': 'UAC-ENEAM, Benin · Completed in 2026 — focused on software development and information systems.', 'journey.j3.title': 'Dart & Flutter Training · NextFlutter', 'journey.j3.desc': 'Cross-platform mobile architecture, routing, API integration, and reactive components.', 'journey.j4.date': '2026 · In progress', 'journey.j4.title': 'Machine Learning · DataCamp', 'journey.j4.desc': 'Building a deeper understanding of machine learning fundamentals and data manipulation in Python.',
-          'contact.kicker': 'Get in touch', 'contact.title': 'Let’s talk about your next <span class="gradient-text">digital product.</span>', 'contact.desc': 'Open to full-stack web/mobile roles, advanced internships, and building custom applications.', 'contact.btnEmail': 'Email Nadège', 'contact.btnCv': 'Download my CV (PDF)', 'footer.desc': 'Full-stack web and mobile developer in Cotonou. I build reliable, fast applications designed to solve real needs.', 'footer.colExplore': 'Explore', 'footer.proj': 'Projects & Demos', 'footer.ideas': 'Project planning', 'footer.colContact': 'Contact', 'footer.cv': 'Download CV (PDF)', 'footer.location': 'Cotonou, Benin', 'footer.rights': 'Designed and built with care.', 'footer.top': 'Back to top', 'modal.problemTitle': 'The problem', 'modal.stackTitle': 'Features & Stack',
+          'contact.kicker': 'Get in touch', 'contact.title': 'Let’s talk about your next <span class="gradient-text">digital product.</span>', 'contact.desc': 'Let’s explore your needs or ideas together. I can support you from design through deployment, with clear progress updates. I’m also open to full-stack web and mobile opportunities.', 'contact.btnEmail': 'Email Nadège', 'contact.btnWhatsApp': 'Message me on WhatsApp', 'contact.btnCv': 'Download my CV (PDF)', 'footer.desc': 'Full-stack web and mobile developer in Cotonou. I build reliable, fast applications designed to solve real needs.', 'footer.colExplore': 'Explore', 'footer.proj': 'Projects & Demos', 'footer.ideas': 'Project planning', 'footer.colContact': 'Contact', 'footer.cv': 'Download CV (PDF)', 'footer.location': 'Cotonou, Benin', 'footer.rights': 'Designed and built with care.', 'footer.top': 'Back to top',
           'suggestion.saas': 'Describe a web platform or business tool, including dashboards, user roles, workflow automation, and real-time activity tracking.',
           'suggestion.mobile': 'Describe your iOS or Android app, including its key features, sign-in, notifications, and cloud sync needs.',
           'suggestion.vitrine': 'Describe your website, online store, booking flow, catalog, ticketing, or order tracking needs.',
           'suggestion.api': 'Describe your API, cloud, security, database, migration, or technical support needs.',
-          'aria.nav': 'Main navigation', 'aria.language': 'Site language', 'aria.menuOpen': 'Open menu', 'aria.menuClose': 'Close menu', 'aria.guide': 'Portfolio quick tour', 'aria.tech': 'Technologies', 'aria.filters': 'Filter projects', 'aria.modalClose': 'Close project details', 'aria.social': 'Professional networks', 'aria.brandHome': 'Nadège TOVIHOUANDE — Home', 'aria.brandTop': 'Nadège TOVIHOUANDE — Back to top', 'aria.github': 'Nadège on GitHub', 'aria.linkedin': 'Nadège on LinkedIn', 'aria.email': 'Email',
+          'aria.nav': 'Main navigation', 'aria.metrics': 'Key figures', 'aria.whatsapp': 'Contact me on WhatsApp', 'aria.language': 'Site language', 'aria.menuOpen': 'Open menu', 'aria.menuClose': 'Close menu', 'aria.guide': 'Portfolio quick tour', 'aria.tech': 'Technologies', 'aria.filters': 'Filter projects', 'aria.social': 'Professional networks', 'aria.brandHome': 'Nadège TOVIHOUANDE — Home', 'aria.brandTop': 'Nadège TOVIHOUANDE — Back to top', 'aria.github': 'Nadège on GitHub', 'aria.linkedin': 'Nadège on LinkedIn', 'aria.email': 'Email',
           'alt.portrait': 'Professional portrait of Nadège TOVIHOUANDE', 'title.cube': 'Hover to pause the 3D rotation',
           'brief.greeting': 'Hello Nadège,', 'brief.nameOrg': 'Name / Organization', 'brief.type': 'Project type', 'brief.timeline': 'Desired timeline', 'brief.description': 'Description', 'brief.source': 'Sent from your portfolio.', 'brief.visitor': 'Portfolio visitor', 'brief.subject': '[Portfolio] New project brief', 'toast.suggestion': 'Suggestion added to the project brief!', 'toast.email': 'Opening your email app with the brief filled in…', 'toast.whatsapp': 'Opening WhatsApp with your message…', 'toast.copied': 'Brief copied to the clipboard!', 'toast.copyFail': 'Could not copy automatically — use the email button.'
         }
@@ -2931,6 +3006,12 @@
           if (needInput && needInput.value === previousPrefill) needInput.value = localizedPrefill;
           el.dataset.prefill = localizedPrefill;
         });
+        if (themeToggle) {
+          const light = document.documentElement.classList.contains('light');
+          const themeLabel = currentLanguage === 'en' ? (light ? 'Switch to dark theme' : 'Switch to light theme') : (light ? 'Activer le thème sombre' : 'Activer le thème clair');
+          themeToggle.setAttribute('aria-label', themeLabel);
+          themeToggle.setAttribute('title', themeLabel);
+        }
         languageButtons.forEach((button) => {
           const active = button.dataset.lang === currentLanguage;
           button.classList.toggle('active', active);
@@ -2938,7 +3019,6 @@
         });
         try { localStorage.setItem('portfolio-language', currentLanguage); } catch (_) {}
         if (roleEl) roleEl.textContent = roleLabels[currentLanguage][0];
-        if (currentProjectKey && !modal.hidden) openProjectModal(currentProjectKey);
       };
       languageButtons.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
 
@@ -3165,42 +3245,60 @@
       }
 
       // =========================================================
-      // 5. NAVBAR SCROLL PROGRESS, ACTIVE PILL & MOBILE MENU
+      // 5. NAVBAR SCROLL PROGRESS, ACTIVE LINK & MOBILE MENU
       // =========================================================
       const siteNav = document.getElementById('siteNav');
       const scrollProgress = document.getElementById('scrollProgress');
       const navLinksContainer = document.getElementById('navLinks');
-      const navIndicator = document.getElementById('navIndicator');
       const navItems = Array.from(navLinksContainer.querySelectorAll('a'));
       const menuToggle = document.getElementById('menuToggle');
       const navMenu = document.getElementById('navMenu');
 
-      const moveNavIndicator = (link) => {
-        if (!link || !navIndicator || window.innerWidth <= 1020) return;
-        navIndicator.style.opacity = '1';
-        navIndicator.style.width = `${link.offsetWidth}px`;
-        navIndicator.style.transform = `translateX(${link.offsetLeft}px)`;
-      };
-
       const setActiveNav = (id) => {
         const match = navItems.find((a) => a.getAttribute('href') === `#${id}`);
         if (!match) return;
-        navItems.forEach((a) => a.classList.toggle('active', a === match));
-        moveNavIndicator(match);
+        navItems.forEach((a) => {
+          a.classList.toggle('active', a === match);
+          if (a === match) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      };
+
+      let navScrollTarget = null;
+      let navSettleTimer = null;
+
+      const updateActiveNavFromScroll = () => {
+        let currentId = sections[0].id;
+        const activeLine = siteNav.offsetHeight + 80;
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= activeLine) currentId = section.id;
+        }
+        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+          currentId = sections[sections.length - 1].id;
+        }
+        setActiveNav(currentId);
+      };
+
+      const finishNavScroll = () => {
+        if (navSettleTimer) clearTimeout(navSettleTimer);
+        navSettleTimer = null;
+        navScrollTarget = null;
+      };
+
+      const scheduleNavScrollFinish = () => {
+        if (navSettleTimer) clearTimeout(navSettleTimer);
+        navSettleTimer = setTimeout(finishNavScroll, 180);
       };
 
       window.addEventListener('load', () => {
-        const active = navLinksContainer.querySelector('a.active') || navItems[0];
-        moveNavIndicator(active);
+        const initialSection = window.location.hash.slice(1);
+        if (navItems.some((link) => link.getAttribute('href') === '#' + initialSection)) setActiveNav(initialSection);
+        else updateActiveNavFromScroll();
       });
-      window.addEventListener('resize', () => {
-        const active = navLinksContainer.querySelector('a.active') || navItems[0];
-        moveNavIndicator(active);
-      }, { passive: true });
-
       const sections = ['accueil', 'projets', 'idees', 'competences', 'parcours', 'contact']
         .map((id) => document.getElementById(id))
         .filter(Boolean);
+      window.addEventListener('resize', updateActiveNavFromScroll, { passive: true });
 
       window.addEventListener('scroll', () => {
         const y = window.scrollY;
@@ -3208,13 +3306,26 @@
         const pct = maxScroll > 0 ? Math.min(100, (y / maxScroll) * 100) : 0;
         scrollProgress.style.width = `${pct.toFixed(1)}%`;
         siteNav.classList.toggle('scrolled', y > 24);
-
-        let currentId = sections[0].id;
-        for (const sec of sections) {
-          if (y + 150 >= sec.offsetTop) currentId = sec.id;
-        }
-        setActiveNav(currentId);
+        if (navScrollTarget) scheduleNavScrollFinish();
+        else updateActiveNavFromScroll();
       }, { passive: true });
+      document.addEventListener('scrollend', () => {
+        if (navScrollTarget) finishNavScroll();
+      });
+      const resumeNavScrollSpy = () => {
+        if (!navScrollTarget) return;
+        finishNavScroll();
+        updateActiveNavFromScroll();
+      };
+      window.addEventListener('wheel', resumeNavScrollSpy, { passive: true });
+      window.addEventListener('touchstart', resumeNavScrollSpy, { passive: true });
+      window.addEventListener('hashchange', () => {
+        const sectionId = window.location.hash.slice(1);
+        if (!navItems.some((link) => link.getAttribute('href') === '#' + sectionId)) return;
+        navScrollTarget = sectionId;
+        setActiveNav(sectionId);
+        scheduleNavScrollFinish();
+      });
 
       const closeMobileMenu = () => {
         navMenu.classList.remove('mobile-open');
@@ -3232,8 +3343,13 @@
       navLinksContainer.addEventListener('click', (e) => {
         const link = e.target.closest('a');
         if (link) {
+          const sectionId = link.hash.slice(1);
+          if (sections.some((section) => section.id === sectionId)) {
+            navScrollTarget = sectionId;
+            setActiveNav(sectionId);
+            scheduleNavScrollFinish();
+          }
           closeMobileMenu();
-          moveNavIndicator(link);
         }
       });
 
@@ -3279,225 +3395,88 @@
       });
 
       // =========================================================
-      // 8. PROJECT MODAL (APERÇU & DÉTAILS)
+      // 8. PROJECT DETAIL PAGES
       // =========================================================
-      const projectsData = {
+      const projectModal = document.getElementById('projectPreviewDialog');
+      const modalCopy = {
+        fr: { problem: 'Le défi', features: 'Fonctionnalités & stack', details: 'Détail complet', close: 'Fermer l’aperçu' },
+        en: { problem: 'The problem', features: 'Features & stack', details: 'Full details', close: 'Close preview' }
+      };
+      const projectHighlights = {
         'k-planer': {
-          title: 'K-Planer — Gestion collaborative de projets',
-          badge: 'Déployé en ligne · Render',
-          badgeClass: 'live',
-          category: 'Web Full-Stack · FastAPI / React / PostgreSQL',
-          image: 'assets/k-planer-preview.png',
-          imageAlt: 'Aperçu de l’écran d’accueil de K-Planer',
-          summary: 'Un espace de travail structuré permettant aux équipes de planifier leurs projets, assigner des tâches, suivre la progression et échanger au même endroit.',
-          problem: 'Les petites équipes perdent souvent du temps entre les tableurs, les messages dispersés et l’absence de vue claire sur qui fait quoi. K-Planer centralise tâches, statuts et discussions.',
-          features: [
-            'Authentification sécurisée et gestion d’espaces collaboratifs',
-            'Tableaux de tâches organisés par statut et priorité',
-            'Messagerie intégrée pour fluidifier la coordination',
-            'API REST FastAPI connectée à PostgreSQL'
-          ],
-          note: 'Info démo : l’application est hébergée sur Render. Si elle était en veille, le premier chargement peut prendre 15 à 30 secondes.',
-          liveUrl: 'https://k-planer-demo.onrender.com/login',
-          codeUrl: 'https://github.com/Chariane/planer'
+          fr: { problem: 'Les petites équipes manquent souvent d’un espace unique pour organiser les projets, répartir les responsabilités et garder une vue claire sur l’avancement.', features: ['Espaces de travail et projets collaboratifs', 'Gestion des tâches, priorités et statuts', 'Échanges centralisés entre membres'] },
+          en: { problem: 'Small teams often lack one shared space to organize projects, assign responsibilities, and keep a clear view of progress.', features: ['Collaborative workspaces and projects', 'Tasks, priorities, and status tracking', 'Centralized team discussions'] }
         },
         'culture-benin': {
-          title: 'Danxomè (Culture Bénin) — Patrimoine en ligne',
-          badge: 'Déployé en ligne · Render',
-          badgeClass: 'live',
-          category: 'Web Full-Stack · Laravel / React / PostgreSQL',
-          image: 'assets/danxome-preview.jpg',
-          imageAlt: 'Aperçu de l’écran d’accueil de Danxomè — Culture Bénin',
-          summary: 'Plateforme éditoriale et interactive dédiée à la mise en valeur du patrimoine culturel, historique et artistique du Bénin à travers les récits et les territoires.',
-          problem: 'Le patrimoine culturel local manque souvent de plateformes numériques structurées, esthétiques et accessibles pour être découvert par les jeunes générations et les visiteurs.',
-          features: [
-            'Catalogue culturel structuré par thématiques et régions',
-            'Interface React fluide couplée à un back-end Laravel robuste',
-            'Base PostgreSQL optimisée pour la recherche de contenus',
-            'Design éditorial pensé pour valoriser l’identité visuelle'
-          ],
-          note: 'Info démo : l’application est hébergée sur Render. Un délai de réveil de quelques secondes peut survenir à la première ouverture.',
-          liveUrl: 'https://culture-benin-z0gc.onrender.com/',
-          codeUrl: 'https://github.com/Chariane/culture-benin'
+          fr: { problem: 'Le patrimoine béninois a besoin d’espaces numériques accessibles qui aident chacun à découvrir des récits, des lieux et des traditions.', features: ['Catalogue culturel organisé par thèmes', 'Récits et contenus éditoriaux', 'Expérience adaptée au mobile'] },
+          en: { problem: 'Beninese heritage needs accessible digital spaces that help people discover stories, places, and traditions.', features: ['Cultural catalog organized by theme', 'Editorial stories and content', 'Mobile-friendly experience'] }
         },
         'my-event': {
-          title: 'My Event — Organisation d’événements simplifiée',
-          badge: 'Code disponible · Déploiement à venir',
-          badgeClass: 'code',
-          category: 'Web Full-Stack · FastAPI / Next.js / PostgreSQL',
-          summary: 'Plateforme web conçue pour créer des événements, publier les informations essentielles et gérer les inscriptions en ligne.',
-          problem: 'Organiser un événement sans outil dédié entraîne des inscriptions manuelles fastidieuses et des oublis d’informations pratiques pour les participants.',
-          features: [
-            'Création et publication rapide de pages d’événements',
-            'Suivi en temps réel des participants et places disponibles',
-            'Front-end Next.js réactif et API REST FastAPI',
-            'Code source complet et structuré consultable sur GitHub'
-          ],
-          note: 'Ce projet n’est pas encore déployé en ligne. Vous pouvez inspecter l’architecture et le code complet directement sur GitHub.',
-          codeUrl: 'https://github.com/Chariane/my_event'
+          fr: { problem: 'La diffusion d’un événement et le suivi manuel des inscriptions peuvent disperser les informations et compliquer l’organisation.', features: ['Publication des informations événementielles', 'Inscriptions en ligne', 'Suivi des participants'] },
+          en: { problem: 'Publishing event information and tracking registrations manually can scatter details and complicate planning.', features: ['Event information publishing', 'Online registrations', 'Attendee tracking'] }
         },
-        'lytefood': {
-          title: 'LyteFood — Commande & livraison de repas',
-          badge: 'Code disponible · Déploiement à venir',
-          badgeClass: 'code',
-          category: 'Web Full-Stack · FastAPI / React / PostgreSQL',
-          summary: 'Application web mettant en relation les restaurants et leurs clients : parcours de commande intuitif, panier et suivi de livraison.',
-          problem: 'Les restaurants de proximité ont besoin d’un canal simple pour exposer leurs menus et recevoir des commandes sans friction.',
-          features: [
-            'Catalogue dynamique des plats par restaurant',
-            'Parcours panier et validation de commande fluide',
-            'Suivi de l’état de préparation et de livraison',
-            'Back-end Python FastAPI et base PostgreSQL'
-          ],
-          note: 'En attente de mise en ligne. Le dépôt GitHub contient le code front-end et back-end complet.',
-          codeUrl: 'https://github.com/Chariane/LyteFood'
+        'afriqfood': {
+          fr: { problem: 'Une commande de repas mobilise menus, panier, paiement et livraison : ces étapes doivent rester coordonnées pour faciliter le suivi.', features: ['Consultation des menus et commande', 'Paiement et suivi du statut', 'Prise en charge et confirmation de livraison'] },
+          en: { problem: 'Food orders involve menus, a cart, payment, and delivery. These steps need to stay coordinated so orders are easy to follow.', features: ['Menu browsing and ordering', 'Payment and order status tracking', 'Courier pickup and delivery confirmation'] }
         },
         'shophub': {
-          title: 'ShopHub — Marketplace mobile multi-vendeurs',
-          badge: 'Code disponible · Mobile Flutter',
-          badgeClass: 'code',
-          category: 'Mobile · Flutter / Dart / FastAPI / PostgreSQL',
-          summary: 'Application mobile multiplateforme réunissant acheteurs et vendeurs autour d’un catalogue partagé et d’un suivi des commandes.',
-          problem: 'Donner aux commerçants indépendants une vitrine mobile professionnelle sans qu’ils aient à développer leur propre application.',
-          features: [
-            'Double interface : parcours acheteur et gestion vendeur',
-            'Navigation fluide et catalogue produits en Flutter',
-            'Suivi des commandes connecté à une API FastAPI',
-            'Code accessible sur mon profil GitHub'
-          ],
-          note: 'Application mobile en cours de préparation pour publication. Le code est consultable sur GitHub.',
-          codeUrl: 'https://github.com/Chariane'
+          fr: { problem: 'Les vendeurs indépendants ont besoin d’une vitrine mobile commune pour présenter leurs produits et gérer les commandes.', features: ['Catalogue multi-vendeurs', 'Gestion de boutique et produits', 'Parcours d’achat mobile'] },
+          en: { problem: 'Independent sellers need a shared mobile storefront to present products and manage orders.', features: ['Multi-vendor catalog', 'Store and product management', 'Mobile shopping journey'] }
         },
         'garage-finder': {
-          title: 'Garage Finder — Trouver un garage à proximité',
-          badge: 'Prototype UI · En cours',
-          badgeClass: 'wip',
-          category: 'Mobile · Flutter / GoRouter / Provider',
-          summary: 'Application mobile Flutter dédiée à la recherche rapide de garages selon la ville, le nom ou la spécialité mécanique.',
-          problem: 'En cas de panne ou d’entretien, trouver rapidement un garage fiable adapté à sa spécialité reste difficile sans annuaire géolocalisé clair.',
-          features: [
-            'Filtres multi-critères (ville, nom, spécialité)',
-            'Fiches détaillées de chaque garage avec coordonnées',
-            'Formulaire d’ajout de nouveaux garages',
-            'Architecture propre avec GoRouter & Provider (API à connecter)'
-          ],
-          note: 'Interface mobile fonctionnelle sur données locales ; connexion à l’API back-end en cours de finalisation.',
-          codeUrl: 'https://github.com/Chariane/garage_finder'
+          fr: { problem: 'Trouver un garage selon sa ville ou sa spécialité reste difficile sans annuaire local clair et facile à parcourir.', features: ['Recherche par ville et spécialité', 'Consultation des fiches garages', 'Interface mobile Flutter'] },
+          en: { problem: 'Finding a garage by city or specialty can be difficult without a clear, easy-to-browse local directory.', features: ['Search by city and specialty', 'Garage listings and details', 'Flutter mobile interface'] }
         }
       };
 
-      const projectsDataEn = {
-        'k-planer': { title: 'K-Planer — Collaborative Project Management', badge: 'Live · Render', imageAlt: 'K-Planer home screen preview', summary: 'A structured workspace where teams can plan projects, assign tasks, track progress, and communicate in one place.', problem: 'Small teams often lose time switching between spreadsheets, scattered messages, and unclear ownership. K-Planer brings tasks, statuses, and discussions together.', features: ['Secure authentication and collaborative workspaces', 'Task boards organized by status and priority', 'Built-in messaging for smoother coordination', 'FastAPI REST API connected to PostgreSQL'], note: 'Demo note: hosted on Render. If the app is sleeping, the first load may take 15–30 seconds.' },
-        'culture-benin': { title: 'Danxomè (Beninese Culture) — Heritage Online', badge: 'Live · Render', imageAlt: 'Danxomè — Beninese Culture home screen preview', summary: 'An interactive editorial platform showcasing Benin’s cultural, historical, and artistic heritage through stories and regions.', problem: 'Local heritage often lacks structured, attractive, accessible digital platforms where younger generations and visitors can explore it.', features: ['Cultural catalog organized by themes and regions', 'Responsive React interface with a robust Laravel back end', 'PostgreSQL database optimized for content search', 'Editorial design that highlights visual identity'], note: 'Demo note: hosted on Render. The first visit may take a few seconds while the app wakes up.' },
-        'my-event': { title: 'My Event — Simplified Event Management', badge: 'Code available · Deployment coming soon', imageAlt: '', summary: 'A web platform for creating events, publishing key information, and managing online registrations.', problem: 'Without a dedicated tool, event planning leads to time-consuming manual registrations and missing practical information for attendees.', features: ['Quick creation and publishing of event pages', 'Real-time attendee and capacity tracking', 'Responsive Next.js front end and FastAPI REST API', 'Complete, structured source code available on GitHub'], note: 'This project is not yet deployed. Explore its architecture and full source code on GitHub.' },
-        'lytefood': { title: 'LyteFood — Food Ordering & Delivery', badge: 'Code available · Deployment coming soon', imageAlt: '', summary: 'A web app connecting restaurants and customers with an intuitive ordering flow, cart, and delivery tracking.', problem: 'Local restaurants need a simple way to showcase menus and receive orders without friction.', features: ['Dynamic restaurant menus', 'Smooth cart and checkout flow', 'Preparation and delivery status tracking', 'Python FastAPI back end and PostgreSQL database'], note: 'Awaiting deployment. The GitHub repository contains the complete front-end and back-end code.' },
-        'shophub': { title: 'ShopHub — Multi-Vendor Mobile Marketplace', badge: 'Code available · Flutter mobile app', imageAlt: '', summary: 'A cross-platform mobile app bringing buyers and sellers together through a shared catalog and order tracking.', problem: 'Independent merchants need a professional mobile storefront without having to build an app of their own.', features: ['Separate buyer experience and seller management', 'Smooth Flutter navigation and product catalog', 'Order tracking connected to a FastAPI API', 'Source code available on my GitHub profile'], note: 'Mobile app in preparation for release. The code is available on GitHub.' },
-        'garage-finder': { title: 'Garage Finder — Find a Nearby Garage', badge: 'UI prototype · In progress', imageAlt: '', summary: 'A Flutter mobile app for quickly finding garages by city, name, or mechanical specialty.', problem: 'When a vehicle breaks down or needs maintenance, finding a reliable specialist quickly can be difficult without a clear directory.', features: ['Multi-criteria filters (city, name, specialty)', 'Garage profiles with contact details', 'Form to add new garages', 'Clean GoRouter and Provider architecture (API integration pending)'], note: 'The mobile interface works with local data; back-end API integration is being finalized.' }
-      };
+      const openProjectPreview = (card) => {
+        const slug = card.dataset.project;
+        const copy = modalCopy[currentLanguage];
+        const details = projectHighlights[slug]?.[currentLanguage];
+        if (!details) return;
+        document.getElementById('projectModalStatus').replaceChildren(card.querySelector('.status-pill').cloneNode(true));
+        document.getElementById('projectModalCategory').textContent = card.querySelector('.project-category').textContent;
+        document.getElementById('projectModalTitle').textContent = card.querySelector('h3').textContent;
+        document.getElementById('projectModalSummary').textContent = card.querySelector('.project-desc').textContent;
+        document.getElementById('projectModalProblemTitle').textContent = copy.problem;
+        document.getElementById('projectModalProblem').textContent = details.problem;
+        document.getElementById('projectModalFeaturesTitle').textContent = copy.features;
+        document.getElementById('projectModalFeatures').innerHTML = details.features.map((feature) => `<li>${feature}</li>`).join('');
+        document.getElementById('projectModalTech').replaceChildren(...Array.from(card.querySelectorAll('.project-tags .tag'), (tag) => tag.cloneNode(true)));
 
-      const modal = document.getElementById('projectModal');
-      const modalClose = document.getElementById('modalClose');
-      const modalMeta = document.getElementById('modalMeta');
-      const modalTitle = document.getElementById('modalTitle');
-      const modalImage = document.getElementById('modalImage');
-      const modalSummary = document.getElementById('modalSummary');
-      const modalProblem = document.getElementById('modalProblem');
-      const modalFeatures = document.getElementById('modalFeatures');
-      const modalNote = document.getElementById('modalNote');
-      const modalActions = document.getElementById('modalActions');
-      let lastFocusedEl = null;
-      let currentProjectKey = null;
+        const sourcePreview = card.querySelector('.project-preview-link');
+        const preview = document.createElement('div');
+        preview.className = 'card-preview';
+        preview.innerHTML = sourcePreview.innerHTML;
+        document.getElementById('projectModalVisual').replaceChildren(preview);
 
-      const openProjectModal = (key) => {
-        const data = projectsData[key];
-        if (!data) return;
-        currentProjectKey = key;
-        const content = currentLanguage === 'en' ? projectsDataEn[key] : data;
-        lastFocusedEl = document.activeElement;
-
-        modalMeta.innerHTML = `
-          <span class="status-pill ${data.badgeClass}">${content.badge}</span>
-          <span class="project-category">${data.category}</span>
-        `;
-        modalTitle.textContent = content.title;
-        if (data.image) {
-          modalImage.src = data.image;
-          modalImage.alt = content.imageAlt || content.title;
-          modalImage.hidden = false;
-        } else {
-          modalImage.hidden = true;
-          modalImage.removeAttribute('src');
-        }
-        modalSummary.textContent = content.summary;
-        modalProblem.textContent = content.problem;
-        modalFeatures.innerHTML = content.features.map((f) => `<li>${f}</li>`).join('');
-
-        if (content.note) {
-          modalNote.textContent = content.note;
-          modalNote.hidden = false;
-        } else {
-          modalNote.hidden = true;
-        }
-
-        let actionsHtml = '';
-        if (data.liveUrl) {
-          actionsHtml += `
-            <a class="button button-primary" href="${data.liveUrl}" target="_blank" rel="noopener noreferrer">
-              ${currentLanguage === 'en' ? 'Open live application' : 'Ouvrir l’application en ligne'}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          `;
-        }
-        actionsHtml += `
-          <a class="button ${data.liveUrl ? 'button-ghost' : 'button-coral'}" href="${data.codeUrl}" target="_blank" rel="noopener noreferrer">
-            ${currentLanguage === 'en' ? 'View source on GitHub' : 'Voir le code sur GitHub'}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="button button-ghost" href="#idees" id="modalDiscussBtn">
-            ${currentLanguage === 'en' ? 'Have a similar project?' : 'Un projet similaire ?'}
-          </a>
-        `;
-        modalActions.innerHTML = actionsHtml;
-
-        document.getElementById('modalDiscussBtn').addEventListener('click', () => {
-          closeModal();
-          const needInput = document.getElementById('visitorNeed');
-          if (needInput) {
-            needInput.value = currentLanguage === 'en'
-              ? `Hello Nadège, I saw your project "${content.title}" and would like to discuss a similar need.`
-              : `Bonjour Nadège, j'ai vu votre projet "${content.title}" et j'aimerais échanger sur un besoin similaire.`;
+        const actions = document.getElementById('projectModalActions');
+        actions.replaceChildren();
+        card.querySelectorAll('.card-actions a').forEach((sourceAction) => {
+          const action = sourceAction.cloneNode(true);
+          if (action.classList.contains('project-details-link')) {
+            action.textContent = copy.details;
+            action.classList.add('primary');
           }
+          actions.append(action);
         });
-
-        modal.hidden = false;
-        requestAnimationFrame(() => modal.classList.add('open'));
-        document.body.style.overflow = 'hidden';
-        modalClose.focus();
+        const closeButton = document.getElementById('projectModalClose');
+        closeButton.setAttribute('aria-label', copy.close);
+        projectModal.showModal();
       };
 
-      const closeModal = () => {
-        modal.classList.remove('open');
-        document.body.style.overflow = '';
-        setTimeout(() => { modal.hidden = true; }, 260);
-        if (lastFocusedEl) lastFocusedEl.focus();
-      };
-
-      document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
-        trigger.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openProjectModal(trigger.dataset.openModal);
+      document.getElementById('projectModalClose').addEventListener('click', () => projectModal.close());
+      projectModal.addEventListener('click', (event) => {
+        if (event.target === projectModal) projectModal.close();
+      });
+      projectCards.forEach((card) => {
+        card.addEventListener('click', (event) => {
+          if (event.target.closest('.card-actions a, button')) return;
+          const previewLink = event.target.closest('.project-preview-link');
+          if (previewLink) event.preventDefault();
+          else if (event.target.closest('a')) return;
+          openProjectPreview(card);
         });
-      });
-      modalClose.addEventListener('click', closeModal);
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          if (!modal.hidden) closeModal();
-          if (navMenu.classList.contains('mobile-open')) closeMobileMenu();
-        }
       });
 
       // =========================================================
@@ -3587,6 +3566,40 @@
       if (savedLanguage === 'en') setLanguage('en');
       const initiallySelectedChip = Array.from(needChips).find((chip) => chip.classList.contains('active'));
       if (initiallySelectedChip) setNeedChip(initiallySelectedChip.dataset.value);
+
+      const heroMetrics = document.getElementById('heroMetrics');
+      const metricNumbers = Array.from(heroMetrics.querySelectorAll('.metric-number'));
+      heroMetrics.classList.add('is-animating');
+      const showMetrics = () => {
+        heroMetrics.classList.add('is-visible');
+        metricNumbers.forEach((number, index) => {
+          if (number.dataset.counted) return;
+          number.dataset.counted = 'true';
+          const target = Number(number.dataset.count);
+          if (prefersReducedMotion) {
+            number.textContent = target;
+            return;
+          }
+          number.textContent = '0';
+          const startedAt = performance.now() + index * 110;
+          const duration = 1250;
+          const tick = (now) => {
+            const progress = Math.min(1, Math.max(0, (now - startedAt) / duration));
+            number.textContent = Math.round(target * (1 - Math.pow(1 - progress, 3)));
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      };
+      if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        const metricsObserver = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            showMetrics();
+            metricsObserver.disconnect();
+          }
+        }, { threshold: 0.45 });
+        metricsObserver.observe(heroMetrics);
+      } else showMetrics();
     })();
   </script>
 </body>
