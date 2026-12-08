@@ -1762,9 +1762,15 @@
       border-radius: 12px 12px 12px 4px;
       background: rgba(190, 242, 100, 0.1);
       color: var(--lime);
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 12px;
+    }
+    .skill-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
     .skill-card:nth-child(even) .skill-icon {
       border-color: rgba(255, 138, 101, 0.3);
@@ -2891,22 +2897,22 @@
         <div data-reveal style="--delay: 100ms">
           <div class="skill-grid">
             <article class="skill-card" data-tilt data-tilt-max="6">
-              <div class="skill-icon">&lt;WEB/&gt;</div>
+              <div class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 13l-2 2 2 2m6-4 2 2-2 2m-3-4v4"/></svg></div>
               <h3 data-i18n="skills.c1.title">Développement Front-end</h3>
               <p data-i18n="skills.c1.desc">React.js, Next.js, TypeScript, Tailwind CSS, animations CSS/3D et interfaces web responsives.</p>
             </article>
             <article class="skill-card" data-tilt data-tilt-max="6">
-              <div class="skill-icon">{API}</div>
+              <div class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3 1.2 0 2.4-.1 3.4-.3"/><path d="m16 17 2 2 4-5"/></svg></div>
               <h3 data-i18n="skills.c2.title">Back-end &amp; Données</h3>
               <p data-i18n="skills.c2.desc">Python (FastAPI, Django), PHP (Laravel), PostgreSQL, Firebase, SQLAlchemy, Alembic et API REST.</p>
             </article>
             <article class="skill-card" data-tilt data-tilt-max="6">
-              <div class="skill-icon">[APP]</div>
+              <div class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M10 5h4m-3 14h2"/></svg></div>
               <h3 data-i18n="skills.c3.title">Développement Mobile</h3>
               <p data-i18n="skills.c3.desc">Flutter &amp; Dart, intégration Firebase (Auth, Firestore), GoRouter, Provider et apps multiplateformes.</p>
             </article>
             <article class="skill-card" data-tilt data-tilt-max="6">
-              <div class="skill-icon">$_&gt;</div>
+              <div class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3H5a2 2 0 0 0-2 2v2m14-4h2a2 2 0 0 1 2 2v2M7 21H5a2 2 0 0 1-2-2v-2m14 4h2a2 2 0 0 0 2-2v-2"/><path d="m8 12 2.5 2.5L16 9"/></svg></div>
               <h3 data-i18n="skills.c4.title">Qualité, Tests &amp; DevOps</h3>
               <p data-i18n="skills.c4.desc">Git/GitHub (revues de code, branches), Docker, Postman, tests unitaires/fonctionnels et C/C++.</p>
             </article>
