@@ -948,51 +948,7 @@
       font-size: 15px;
       line-height: 1.72;
     }
-    .ideas-intro-card {
-      position: relative;
-      width: min(100%, 520px);
-      flex: 0 1 520px;
-      padding: 23px 25px 23px 30px;
-      overflow: hidden;
-      border: 1px solid rgba(190, 242, 100, .3);
-      border-radius: 18px;
-      background:
-        radial-gradient(ellipse at 100% 0%, rgba(255, 138, 101, .1), transparent 48%),
-        linear-gradient(145deg, rgba(19, 31, 42, .96), rgba(9, 15, 27, .96));
-      box-shadow: 0 20px 48px rgba(0, 0, 0, .28), 0 0 32px rgba(190, 242, 100, .05);
-      color: #dbe5ee;
-      font-size: 15px;
-      line-height: 1.75;
-      transform-style: preserve-3d;
-      transition: opacity .75s var(--ease-out), transform .85s var(--ease-out), box-shadow .35s ease, border-color .35s ease;
-    }
-    .ideas-intro-card::before {
-      content: '';
-      position: absolute;
-      top: 17px;
-      bottom: 17px;
-      left: 0;
-      width: 3px;
-      border-radius: 0 4px 4px 0;
-      background: linear-gradient(180deg, var(--lime), var(--coral));
-      box-shadow: 0 0 18px rgba(190, 242, 100, .35);
-    }
-    .ideas-intro-card::after {
-      content: '';
-      position: absolute;
-      right: 16px;
-      top: 17px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--lime);
-      box-shadow: 0 0 14px rgba(190, 242, 100, .65);
-    }
-    .ideas-intro-card strong { color: var(--lime-soft); font-weight: 700; text-shadow: 0 0 18px rgba(190, 242, 100, .12); }
-    .ideas-intro-card[data-reveal] { opacity: 0; transform: perspective(1000px) rotateY(-11deg) translate3d(44px, 12px, 0); transition-delay: var(--delay, 0ms); }
-    .ideas-intro-card[data-reveal].is-visible { opacity: 1; transform: perspective(1000px) rotateY(0) translate3d(0, 0, 0); }
-    .ideas-intro-card:hover { border-color: rgba(190, 242, 100, .48); box-shadow: 0 28px 60px rgba(0, 0, 0, .34), 0 0 38px rgba(190, 242, 100, .08); }
-
+    .projects-intro { transform:translateY(10px); }
     /* Scroll reveal animations */
     [data-reveal] {
       opacity: 0;
@@ -2075,6 +2031,7 @@
     }
 
     @media (max-width: 760px) {
+      .projects-intro { transform:none; margin-top:6px; }
       .wrap { width: min(var(--max), calc(100% - 28px)); }
       .nav-shell { width: min(var(--max), calc(100% - 28px)); }
       .nav-cta { display: none; }
@@ -2103,7 +2060,6 @@
         animation-iteration-count: 1 !important;
       }
       [data-reveal] { opacity: 1; transform: none; }
-      .ideas-intro-card[data-reveal] { opacity: 1; transform: none; }
     }
 
 
@@ -2173,8 +2129,6 @@
     html.light .security-callout p, html.light .contact-panel p, html.light .footer-copy { color:var(--text-secondary); }
     html.light .cube-caption, html.light .tech-pill, html.light .tag { color:var(--text-secondary); }
     html.light .site-footer { background:linear-gradient(180deg,transparent,rgba(226,233,242,.72)); } html.light .footer-social { background:rgba(255,255,255,.8); }
-    html.light .ideas-intro-card { background:linear-gradient(145deg,#fff,#eef3f9); color:#435168; }
-    html.light .ideas-intro-card strong { color:var(--lime-strong); text-shadow:none; }
     html.light .portrait-stage::before { border-color:rgba(82,123,22,.2); border-right-color:rgba(189,81,45,.28); }
     html.light .portrait-frame { background:transparent; box-shadow:none; }
     html.light .portrait { filter:drop-shadow(0 18px 25px rgba(30,41,59,.18)); }
@@ -2218,9 +2172,7 @@
         <ul class="nav-links" id="navLinks">
           <li><a href="#accueil" class="active" data-i18n="nav.home">Accueil</a></li>
           <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
-          <li><a href="#idees" data-i18n="nav.ideas">Idées &amp; Besoins</a></li>
-          <li><a href="#accompagnement" data-i18n="nav.process">Méthode</a></li>
-          <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
+          <li><a href="#idees" data-i18n="nav.services">Services</a></li>
           <li><a href="#parcours" data-i18n="nav.journey">Parcours</a></li>
           <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
@@ -2411,8 +2363,8 @@
             <p class="section-kicker" data-i18n="proj.kicker">Projets &amp; Réalisations</p>
             <h2 id="projectsTitle" data-i18n-html="proj.title">Du besoin concret à <span class="gradient-text">l’application déployée.</span></h2>
           </div>
-          <p class="section-intro" data-i18n-html="proj.intro">
-            Testez directement les <strong>2 applications en ligne</strong> ou consultez le code source et les détails des autres projets.
+          <p class="section-intro projects-intro" data-i18n-html="proj.intro">
+            Testez directement les <strong>applications en ligne</strong> ou consultez le code source et les détails des projets.
           </p>
         </div>
 
@@ -2422,10 +2374,6 @@
             <button class="filter-btn" type="button" data-filter="live" data-i18n="proj.fLive">En ligne (2)</button>
             <button class="filter-btn" type="button" data-filter="web" data-i18n="proj.fWeb">Web (4)</button>
             <button class="filter-btn" type="button" data-filter="mobile" data-i18n="proj.fMobile">Mobile (2)</button>
-          </div>
-          <div class="filter-hint">
-            <span class="live-badge-dot" aria-hidden="true"></span>
-            <span data-i18n="proj.hint">Cliquez sur une carte pour un aperçu, puis sur « Détail complet » pour la fiche.</span>
           </div>
         </div>
 
@@ -2721,7 +2669,7 @@
             <p class="section-kicker" data-i18n="ideas.kicker">Accompagnement · Cadrage de besoin</p>
             <h2 id="ideasTitle" data-i18n-html="ideas.title">Un projet en tête ? <span class="gradient-text">Structurons votre besoin.</span></h2>
           </div>
-          <p class="section-intro ideas-intro-card" data-i18n-html="ideas.intro" data-reveal data-tilt data-tilt-max="3" style="--delay: 130ms">
+          <p class="section-intro" data-i18n-html="ideas.intro">
             Parlons de votre projet. Je vous accompagne du <strong>cadrage au déploiement</strong>, avec un suivi clair à chaque étape. Choisissez une piste pour préparer notre échange.
           </p>
         </div>
@@ -3105,12 +3053,12 @@
       const translations = {
         en: {
           'skip': 'Skip to main content', 'loader.label': 'Loading your portfolio',
-          'nav.home': 'Home', 'nav.projects': 'Projects', 'nav.ideas': 'Ideas & Needs', 'nav.process': 'My Approach', 'nav.skills': 'Skills', 'nav.journey': 'Experience', 'nav.contact': 'Contact', 'nav.cta': 'Start a project',
+          'nav.home': 'Home', 'nav.projects': 'Projects', 'nav.services': 'Services', 'nav.ideas': 'Ideas & Needs', 'nav.process': 'My Approach', 'nav.skills': 'Skills', 'nav.journey': 'Experience', 'nav.contact': 'Contact', 'nav.cta': 'Start a project',
           'hero.available': 'Available · Cotonou, Benin',
           'hero.title': 'I build web and mobile products designed for real-world use.',
           'hero.copy': 'I’m Nadège TOVIHOUANDE, a full-stack web and mobile developer. I help clarify your needs and shape reliable, secure applications, from our first conversation through deployment.',
           'hero.btnProjects': 'Explore my projects', 'hero.btnNeed': 'Describe your needs', 'hero.btnCv': 'Download my CV', 'hero.guideLabel': 'Quick tour:', 'hero.guideLive': 'Try the 2 live apps', 'hero.guideIdeas': 'Browse app ideas', 'hero.guideStack': 'Stack & technical profile', 'hero.m1': 'Web & mobile projects', 'hero.m2Unit': 'years', 'hero.m2': 'Years of experience', 'hero.m3': 'From idea to launch', 'hero.portraitRole': 'Web & Mobile Developer',
-          'proj.kicker': 'Projects & Work', 'proj.title': 'From real needs to <span class="gradient-text">deployed applications.</span>', 'proj.intro': 'Try the 2 live applications or explore the source code and details of the other projects.', 'proj.fAll': 'All (6)', 'proj.fLive': 'Live (2)', 'proj.fWeb': 'Web (4)', 'proj.fMobile': 'Mobile (2)', 'proj.hint': 'Select a card for a quick preview, then choose “Full details” to open its project page.', 'proj.liveBadge': 'Live', 'proj.p1.cat': 'Web · Collaborative SaaS', 'proj.p1.title': 'K-Planer — Team Management', 'proj.p1.desc': 'Brings tasks, time tracking, and real-time team coordination together.', 'proj.openLive': 'Open app', 'proj.details': 'Full details', 'proj.p2.cat': 'Web · Culture & Stories', 'proj.p2.title': 'Danxomè — Beninese Culture', 'proj.p2.desc': 'An editorial platform making Beninese cultural heritage accessible by region.', 'proj.codeBadge': 'Completed · Deployment pending', 'proj.p3.cat': 'Web · Events', 'proj.p3.title': 'My Event — Event Management', 'proj.p3.desc': 'Event publishing and automated registration management through a REST API.', 'proj.openCode': 'View code', 'proj.p4.cat': 'Web · FoodTech', 'proj.p4.title': 'AfriqFood — Food Ordering & Delivery', 'proj.p4.desc': 'Connects customers, restaurants, and couriers from menu selection through payment and delivery tracking.', 'proj.pendingBadge': 'Completed · Deployment pending', 'proj.p5.cat': 'Mobile · Marketplace', 'proj.p5.title': 'ShopHub — Mobile Marketplace', 'proj.p5.desc': 'A multi-vendor app combining shop management with a mobile shopping experience.', 'proj.p6.cat': 'Mobile · Services', 'proj.p6.title': 'Garage Finder — Nearby Services', 'proj.p6.desc': 'Quickly find qualified garages by city and mechanical specialty.',
+          'proj.kicker': 'Projects & Work', 'proj.title': 'From real needs to <span class="gradient-text">deployed applications.</span>', 'proj.intro': 'Try the live applications or explore the source code and details of the projects.', 'proj.fAll': 'All (6)', 'proj.fLive': 'Live (2)', 'proj.fWeb': 'Web (4)', 'proj.fMobile': 'Mobile (2)', 'proj.liveBadge': 'Live', 'proj.p1.cat': 'Web · Collaborative SaaS', 'proj.p1.title': 'K-Planer — Team Management', 'proj.p1.desc': 'Brings tasks, time tracking, and real-time team coordination together.', 'proj.openLive': 'Open app', 'proj.details': 'Full details', 'proj.p2.cat': 'Web · Culture & Stories', 'proj.p2.title': 'Danxomè — Beninese Culture', 'proj.p2.desc': 'An editorial platform making Beninese cultural heritage accessible by region.', 'proj.codeBadge': 'Completed · Deployment pending', 'proj.p3.cat': 'Web · Events', 'proj.p3.title': 'My Event — Event Management', 'proj.p3.desc': 'Event publishing and automated registration management through a REST API.', 'proj.openCode': 'View code', 'proj.p4.cat': 'Web · FoodTech', 'proj.p4.title': 'AfriqFood — Food Ordering & Delivery', 'proj.p4.desc': 'Connects customers, restaurants, and couriers from menu selection through payment and delivery tracking.', 'proj.pendingBadge': 'Completed · Deployment pending', 'proj.p5.cat': 'Mobile · Marketplace', 'proj.p5.title': 'ShopHub — Mobile Marketplace', 'proj.p5.desc': 'A multi-vendor app combining shop management with a mobile shopping experience.', 'proj.p6.cat': 'Mobile · Services', 'proj.p6.title': 'Garage Finder — Nearby Services', 'proj.p6.desc': 'Quickly find qualified garages by city and mechanical specialty.',
           'process.kicker': 'A clear process · Regular updates', 'process.title': 'From first idea to launch, <span class="gradient-text">we move forward step by step.</span>', 'process.intro': 'You know where the project stands, what comes next, and which decisions need your input at each stage.', 'process.s1.title': 'Listen & define', 'process.s1.desc': 'We clarify the goal, intended users, constraints, and priorities before agreeing on a realistic scope.', 'process.s1.result': 'shared needs and priorities.', 'process.s2.title': 'Model & design', 'process.s2.desc': 'I map the user flows, data, and architecture, then we validate the approach that best fits the need before development.', 'process.s2.result': 'a clear design and delivery plan.', 'process.s3.title': 'Build & review', 'process.s3.desc': 'I develop features in stages, share progress, and gather your feedback to refine the product.', 'process.s3.result': 'features reviewed together.', 'process.s4.title': 'Deploy & support', 'process.s4.desc': 'I prepare launch based on the project environment, then we agree on any refinements and useful follow-up after delivery.', 'process.s4.result': 'a clear handover and next steps.', 'process.result': 'Outcome:', 'process.cta': 'Let’s discuss your project', 'aria.process': 'Project support steps', 'ideas.kicker': 'Project guidance · Requirements', 'ideas.title': 'Have a project in mind? <span class="gradient-text">Let’s shape it together.</span>', 'ideas.intro': 'Let’s discuss your project. I’ll guide you from <strong>scoping to deployment</strong>, with clear updates along the way. Choose a starting point to prepare our conversation.', 'ideas.s1.title': 'Web Platform & Business Tool', 'ideas.s1.desc': 'Dashboards, role management, workflow automation, and real-time activity tracking.', 'ideas.selectCta': 'Select this solution →', 'ideas.s2.title': 'iOS & Android Mobile App', 'ideas.s2.desc': 'A high-performance cross-platform app with secure sign-in, real-time notifications, and cloud sync.', 'ideas.s3.title': 'E-commerce, Booking & Business Website', 'ideas.s3.desc': 'A conversion-focused website with catalog management, appointments, ticketing, or order tracking.', 'ideas.s4.title': 'REST API, Cloud & Technical Support', 'ideas.s4.desc': 'Secure API design, database modeling, technical migrations, or extra support for your team.',
           'brief.title': 'Tell me what you need', 'brief.badge': 'Interactive guide', 'brief.typeLabel': '1. Type of project', 'brief.c1': 'Full-Stack Web', 'brief.c2': 'Mobile App', 'brief.c3': 'Website & Front End', 'brief.c4': 'API & Security', 'brief.c5': 'Role / Contract', 'brief.nameLabel': '2. Your name or organization', 'brief.namePh': 'e.g. Alex / Studio K', 'brief.timeLabel': '3. Desired timeline', 'brief.t1': 'Urgent (2–4 weeks)', 'brief.t2': 'Mid-term (1–3 months)', 'brief.t3': 'Flexible / Exploring', 'brief.needLabel': '4. Describe your idea or goal', 'brief.needPh': 'e.g. I want to build a management app…', 'brief.sendEmail': 'Send project brief by email', 'brief.sendWa': 'Chat on WhatsApp', 'brief.copy': 'Copy summary',
           'skills.kicker': 'Technical expertise', 'skills.title': 'End-to-end skills, <span class="gradient-text">from interface to security.</span>', 'skills.copy': 'I enjoy building cohesive products from end to end: responsive front ends, robust back ends (FastAPI, Django, Laravel), Flutter mobile apps, and sound security practices.', 'skills.cubeTitle': '360° Web & Mobile Architecture', 'skills.cubeDesc': 'Hover over the 3D cube: each layer of my stack works together, from the user interface to APIs and databases.', 'skills.c1.title': 'Front-End Development', 'skills.c1.desc': 'React.js, Next.js, TypeScript, Tailwind CSS, CSS/3D animations, and responsive web interfaces.', 'skills.c2.title': 'Back End & Data', 'skills.c2.desc': 'Python (FastAPI, Django), PHP (Laravel), PostgreSQL, Firebase, SQLAlchemy, Alembic, and REST APIs.', 'skills.c3.title': 'Mobile Development', 'skills.c3.desc': 'Flutter & Dart, Firebase integration (Auth, Firestore), GoRouter, Provider, and cross-platform apps.', 'skills.c4.title': 'Quality, Testing & DevOps', 'skills.c4.desc': 'Git/GitHub (code reviews, branches), Docker, Postman, unit and functional testing, and C/C++.', 'skills.secTitle': 'Offensive security, AI & continuous learning', 'skills.secDesc': 'Regular practice on TryHackMe, AI-assisted code review with systematic validation and testing, and Machine Learning training on DataCamp.',
