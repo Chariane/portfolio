@@ -27,8 +27,8 @@
       setTimeout(window.dismissPortfolioLoader, 2400);
     })();
   </script>
-  <meta name="description" content="Portfolio de Nadège TOVIHOUANDE — Développeuse Full-Stack Web &amp; Mobile à Cotonou. Projets déployés, suggestions de projets et prise de contact.">
-  <title>Nadège TOVIHOUANDE — Développeuse Full-Stack Web &amp; Mobile</title>
+  <meta name="description" content="Portfolio de Nadège TOVIHOUANDE | Développeuse Full-Stack Web &amp; Mobile à Cotonou. Projets déployés, suggestions de projets et prise de contact.">
+  <title>Nadège TOVIHOUANDE | Développeuse Full-Stack Web &amp; Mobile</title>
   <link rel="icon" type="image/png" href="assets/monogramme-nt.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2975,7 +2975,7 @@
     <div class="wrap footer-main">
       <div>
         <a class="brand" href="#accueil" aria-label="Nadège TOVIHOUANDE — Retour à l'accueil">
-          <span class="brand-mark" aria-hidden="true">
+          <span class="brand-mark" ariahidden="true">
             <svg viewBox="0 0 68 48" xmlns="http://www.w3.org/2000/svg">
               <path d="M4 40 10 8h6.5l11.2 20.5L31.5 8H38l-6 32h-6.5L15.3 19.5 11.5 40H4Z" fill="url(#logoN)" />
               <path d="M42 8h21l-1.2 6.5h-7.3L49.7 40h-6.5L48 14.5h-7.2L42 8Z" fill="url(#logoT)" />
@@ -3392,7 +3392,7 @@
       const navMenu = document.getElementById('navMenu');
 
       const setActiveNav = (id) => {
-        const match = navItems.find((a) => a.getAttribute('href') === `#${id}` || (id === 'projets' && a.getAttribute('href') === 'projets.html'));
+        const match = navItems.find((a) => a.getAttribute('href') === `#${id}` || (id === 'projets' && a.getAttribute('href') === 'projets.html') || (id === 'parcours-apercu' && a.getAttribute('href') === 'parcours.html'));
         if (!match) return;
         navItems.forEach((a) => {
           a.classList.toggle('active', a === match);
@@ -3432,7 +3432,7 @@
         if (navItems.some((link) => link.getAttribute('href') === '#' + initialSection)) setActiveNav(initialSection);
         else updateActiveNavFromScroll();
       });
-      const sections = ['accueil', 'projets', 'idees', 'competences', 'contact']
+      const sections = ['accueil', 'projets', 'idees', 'competences', 'parcours-apercu', 'contact']
         .map((id) => document.getElementById(id))
         .filter(Boolean);
       window.addEventListener('resize', updateActiveNavFromScroll, { passive: true });
