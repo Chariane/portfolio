@@ -1030,19 +1030,33 @@
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: var(--radius-lg);
-      background: linear-gradient(155deg, rgba(16, 25, 46, 0.92), rgba(9, 14, 26, 0.96));
+      background: linear-gradient(155deg, rgba(18, 28, 49, 0.98), rgba(8, 13, 24, 0.99));
       overflow: hidden;
       transform-style: preserve-3d;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
       transition: transform 0.35s var(--ease-out), border-color 0.3s ease, box-shadow 0.35s ease;
     }
+    .project-card::before { content:""; position:absolute; z-index:5; inset:0 0 auto; height:2px; transform:scaleX(0); transform-origin:left; background:linear-gradient(90deg,var(--lime),var(--coral)); transition:transform .45s var(--ease-out); }
     .project-card:hover {
+      transform: translateY(-7px) rotateX(1deg);
       border-color: rgba(190, 242, 100, 0.42);
       box-shadow:
         0 26px 60px rgba(0, 0, 0, 0.48),
         0 0 0 1px rgba(190, 242, 100, 0.15);
     }
+    .project-card:hover::before,.project-card:focus-within::before { transform:scaleX(1); }
+    /* Scroll reveal for the homepage project cards: gentle fade-up, in sequence. */
+    .project-grid .project-card[data-reveal] {
+      opacity: 0;
+      transform: translateY(26px) scale(.985);
+      filter: blur(3px);
+      transition: opacity .68s var(--ease-out), transform .68s var(--ease-out), filter .68s var(--ease-out);
+      transition-delay: var(--delay, 0ms);
+    }
+    .project-grid .project-card[data-reveal].is-visible { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    .project-grid .project-card[data-reveal].is-visible:hover { transform: translateY(-7px) rotateX(1deg); transition-delay: 0ms; }
     .project-card.is-live {
       border-color: rgba(190, 242, 100, 0.24);
       background:
@@ -1056,7 +1070,7 @@
     /* Visual App Preview Window inside each Card */
     .card-preview {
       position: relative;
-      height: 248px;
+      height: 266px;
       padding: 16px 18px 0;
       overflow: hidden;
       display: block;
@@ -1178,6 +1192,11 @@
     .card-preview.has-project-shot .mockup-shot { display:block; width:100%; height:100%; object-fit:cover; object-position:center top; }
     .card-preview.has-project-shot .preview-status-row { position:absolute; top:14px; right:14px; left:14px; z-index:3; margin:0; }
     .card-preview.has-project-shot .project-category { padding:6px 9px; border:1px solid rgba(255,255,255,.18); border-radius:999px; background:rgba(6,9,17,.72); color:#f8fafc; backdrop-filter:blur(8px); }
+    .card-preview.has-project-shot { height:266px; }
+    .card-preview.has-project-shot::after { background:linear-gradient(180deg,rgba(4,8,15,.62),transparent 30%,transparent 59%,rgba(4,8,15,.68)); }
+    .card-preview .project-tags { position:absolute; z-index:4; right:14px; bottom:13px; left:14px; display:flex; flex-wrap:nowrap; gap:7px; margin:0; pointer-events:none; }
+    .card-preview .project-tags .tag { overflow:hidden; padding:6px 10px; border-color:rgba(226,232,240,.22); border-radius:8px; background:rgba(7,12,22,.78); color:#eef3fa; box-shadow:0 5px 14px rgba(0,0,0,.2); backdrop-filter:blur(10px); font-size:10px; line-height:1.2; text-overflow:ellipsis; white-space:nowrap; }
+    .project-card.coral-accent .card-preview .project-tags .tag { border-color:rgba(255,180,150,.3); }
     /* Phone Mockup */
     .mockup-phone-stage {
       position: relative;
@@ -1307,10 +1326,11 @@
     }
 
     .card-body {
-      padding: 20px 22px 20px;
+      padding: 22px 22px 21px;
       display: flex;
       flex-direction: column;
       flex: 1;
+      background:linear-gradient(160deg,rgba(16,25,43,.48),rgba(8,13,24,.2));
     }
     .card-title-row {
       display: flex;
@@ -1326,11 +1346,41 @@
       line-height: 1.25;
     }
     .project-desc {
-      margin-bottom: 14px;
+      margin: 0 0 16px;
       color: var(--text-secondary);
       font-size: 13.5px;
       line-height: 1.6;
     }
+
+    .project-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+      margin: 0 0 17px;
+      padding: 13px 0 0;
+      border-top: 1px solid var(--border-soft);
+      list-style: none;
+    }
+    .project-highlights li {
+      position: relative;
+      min-width: 0;
+      padding-left: 13px;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    .project-highlights li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .58em;
+      width: 6px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--lime);
+      box-shadow: 0 0 9px rgba(190,242,100,.38);
+    }
+    .project-card.coral-accent .project-highlights li::before { background: var(--coral); box-shadow: 0 0 9px rgba(255,138,101,.34); }
 
     .project-tags {
       display: flex;
@@ -1338,6 +1388,7 @@
       gap: 6px;
       margin-bottom: 16px;
     }
+    .project-tags .tag { padding: 5px 10px; }
     .tag {
       padding: 4px 10px;
       border: 1px solid var(--border);
@@ -1379,6 +1430,12 @@
     .card-btn svg { width: 14px; height: 14px; transition: transform 0.25s var(--ease-spring); }
     .card-btn:hover { transform: translateY(-2px); border-color: rgba(190, 242, 100, 0.45); }
     .card-btn:hover svg { transform: translate(1px, -1px); }
+    .card-btn .github-icon { width:16px; height:16px; flex:none; transition:transform .25s var(--ease-spring); }
+    .card-btn:hover .github-icon { transform:scale(1.1); }
+    .card-btn.project-details-link { border-color:rgba(190,242,100,.26); background:rgba(190,242,100,.07); color:var(--lime-soft); }
+    .card-btn.project-details-link::after { content:"↗"; margin-left:3px; color:var(--lime); transition:transform .2s; }
+    .card-btn.project-details-link:hover { border-color:rgba(190,242,100,.48); background:rgba(190,242,100,.12); }
+    .card-btn.project-details-link:hover::after { transform:translate(2px,-2px); }
 
     .card-btn.primary {
       border-color: var(--lime);
@@ -1439,7 +1496,7 @@
     .project-modal-tech .tag { margin: 0; }
     .project-modal-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
     .project-modal-actions .card-btn { min-height: 40px; }
-    @media (max-width: 560px) { .card-preview { height:230px; } .card-preview.has-project-shot { height:205px; } .mockup-browser { height:166px; } .mockup-phone-stage { height:166px; } .mockup-phone { height:162px; } .mockup-phone.side { height:136px; } .project-modal { width: calc(100vw - 20px); max-height: 94vh; padding: 17px; border-radius: 19px; } .project-modal-grid { grid-template-columns: 1fr; } .project-modal-visual { height: 205px; } }
+    @media (max-width: 560px) { .card-preview { height:230px; } .card-preview.has-project-shot { height:205px; } .card-preview .project-tags { right:10px; bottom:10px; left:10px; gap:5px; } .card-preview .project-tags .tag { padding:5px 7px; font-size:9px; } .mockup-browser { height:166px; } .mockup-phone-stage { height:166px; } .mockup-phone { height:162px; } .mockup-phone.side { height:136px; } .project-modal { width: calc(100vw - 20px); max-height: 94vh; padding: 17px; border-radius: 19px; } .project-modal-grid { grid-template-columns: 1fr; } .project-modal-visual { height: 205px; } }
     @media (prefers-reduced-motion: reduce) { .project-modal[open] { animation: none; } }
 
     /* =========================================================
@@ -1857,10 +1914,6 @@
     .button-whatsapp { border-color: #25d366; background: linear-gradient(125deg, #40e17a, #20c861); color: #07140b; box-shadow: 0 10px 28px rgba(37, 211, 102, .18); }
     .button-whatsapp:hover { border-color: #68f094; background: #25d366; box-shadow: 0 14px 32px rgba(37, 211, 102, .28); }
     .button-whatsapp svg { width: 19px; height: 19px; }
-    .whatsapp-float { position: fixed; right: 22px; bottom: 22px; z-index: 45; display: grid; width: 58px; height: 58px; place-items: center; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; background: #25d366; color: #06140a; box-shadow: 0 10px 30px rgba(0,0,0,.38), 0 0 0 5px rgba(37,211,102,.12); transition: transform .25s var(--ease-spring), box-shadow .25s; }
-    .whatsapp-float:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 16px 36px rgba(0,0,0,.42), 0 0 0 8px rgba(37,211,102,.14); }
-    .whatsapp-float svg { width: 30px; height: 30px; }
-    @media (max-width: 560px) { .whatsapp-float { right: 14px; bottom: 14px; width: 52px; height: 52px; } .whatsapp-float svg { width: 27px; height: 27px; } }
     .contact-phone {
       color: var(--text-secondary);
       font-family: 'JetBrains Mono', monospace;
@@ -2136,6 +2189,7 @@
         animation-iteration-count: 1 !important;
       }
       [data-reveal] { opacity: 1; transform: none; }
+      .project-grid .project-card[data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
     }
 
 
@@ -2227,6 +2281,7 @@
     html.light .site-footer { background:linear-gradient(180deg,transparent,#e8edf4); }
     @media(max-width:760px){.theme-toggle{width:35px;height:35px}.nav-actions{gap:7px}}
   </style>
+  <link rel="stylesheet" href="assets/assistant.css">
 </head>
 <body>
   <div class="portfolio-loader" id="portfolioLoader" role="status" aria-live="polite" aria-label="Chargement du portfolio" data-i18n-aria="aria.loader">
@@ -2448,7 +2503,7 @@
             <h2 id="projectsTitle" data-i18n-html="proj.title">Du besoin concret à <span class="gradient-text">l’application déployée.</span></h2>
           </div>
           <p class="section-intro projects-intro" data-i18n-html="proj.intro">
-            Testez directement les <strong>applications en ligne</strong> ou consultez le code source et les détails des projets.
+            Découvrez les <strong>applications en ligne</strong>, les fiches détaillées et, lorsqu’ils sont publics, les dépôts de code.
           </p>
         </div>
 
@@ -2466,7 +2521,7 @@
 
         <div class="project-grid" id="projectGrid">
           <!-- PROJECT 01: K-PLANER (DEPLOYED - NO GITHUB LINK) -->
-          <article class="project-card is-live" data-category="web live" data-tilt data-tilt-max="5" data-reveal style="--delay: 40ms" data-project="k-planer">
+          <article class="project-card is-live" data-category="web live" data-tilt data-tilt-max="5" data-reveal style="--delay: 60ms" data-project="k-planer">
             <a class="card-preview has-project-shot project-preview-link" href="projet.html?project=k-planer">
               <div class="card-preview-glow" style="background: radial-gradient(circle at 80% 10%, rgba(190,242,100,0.16), transparent 60%);"></div>
               <div class="preview-status-row">
@@ -2482,6 +2537,9 @@
                   <img class="mockup-shot" src="assets/k-planer-preview.png" alt="Écran d'accueil de l'application K-Planer" loading="lazy">
                 </div>
               </div>
+            <div class="project-tags">
+                <span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">PostgreSQL</span>
+              </div>
             </a>
 
             <div class="card-body">
@@ -2489,9 +2547,10 @@
                 <h3 data-i18n="proj.p1.title">K-Planer — Gestion d’équipe</h3>
               </div>
               <p class="project-desc" data-i18n="proj.p1.desc">Centralise tâches, suivi du temps et coordination d’équipe en temps réel.</p>
-              <div class="project-tags">
-                <span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">PostgreSQL</span>
-              </div>
+              <ul class="project-highlights" aria-label="Fonctionnalités clés" data-i18n-aria="aria.projectHighlights">
+                <li data-i18n="proj.p1.point1">Espaces et rôles d’équipe</li>
+                <li data-i18n="proj.p1.point2">Tâches et échanges synchronisés</li>
+              </ul>
               <div class="card-actions">
                 <a class="card-btn primary" href="https://k-planer-demo.onrender.com/login" target="_blank" rel="noopener noreferrer">
                   <span data-i18n="proj.openLive">Voir l’app</span>
@@ -2503,7 +2562,7 @@
           </article>
 
           <!-- PROJECT 02: DANXOME / CULTURE BENIN (DEPLOYED - NO GITHUB LINK) -->
-          <article class="project-card is-live coral-accent" data-category="web live" data-tilt data-tilt-max="5" data-reveal style="--delay: 100ms" data-project="culture-benin">
+          <article class="project-card is-live coral-accent" data-category="web live" data-tilt data-tilt-max="5" data-reveal style="--delay: 150ms" data-project="culture-benin">
             <a class="card-preview has-project-shot project-preview-link" href="projet.html?project=culture-benin">
               <div class="card-preview-glow" style="background: radial-gradient(circle at 80% 10%, rgba(255,138,101,0.18), transparent 60%);"></div>
               <div class="preview-status-row">
@@ -2519,6 +2578,9 @@
                   <img class="mockup-shot" src="assets/danxome-preview.jpg" alt="Écran d'accueil de Danxomè — Culture Bénin" loading="lazy">
                 </div>
               </div>
+            <div class="project-tags">
+                <span class="tag">Laravel</span><span class="tag">React</span><span class="tag">PostgreSQL</span>
+              </div>
             </a>
 
             <div class="card-body">
@@ -2526,9 +2588,10 @@
                 <h3 data-i18n="proj.p2.title">Danxomè — Culture Bénin</h3>
               </div>
               <p class="project-desc" data-i18n="proj.p2.desc">Plateforme éditoriale rendant le patrimoine culturel béninois accessible par territoires.</p>
-              <div class="project-tags">
-                <span class="tag">Laravel</span><span class="tag">React</span><span class="tag">PostgreSQL</span>
-              </div>
+              <ul class="project-highlights" aria-label="Points clés du projet" data-i18n-aria="aria.projectHighlights">
+                <li data-i18n="proj.p2.point1">Récits organisés par territoires</li>
+                <li data-i18n="proj.p2.point2">Une vitrine pour les patrimoines</li>
+              </ul>
               <div class="card-actions">
                 <a class="card-btn primary" href="https://culture-benin-z0gc.onrender.com/" target="_blank" rel="noopener noreferrer">
                   <span data-i18n="proj.openLive">Voir l’app</span>
@@ -2539,13 +2602,13 @@
             </div>
           </article>
 
-          <!-- PROJECT 03: MY EVENT (CODE READY) -->
-          <article class="project-card" data-category="web" data-tilt data-tilt-max="5" data-reveal style="--delay: 40ms" data-project="my-event">
+          <!-- PROJECT 03: AGO (CODE READY) -->
+          <article class="project-card" data-category="web" data-tilt data-tilt-max="5" data-reveal style="--delay: 240ms" data-project="my-event">
             <a class="card-preview project-preview-link" href="projet.html?project=my-event">
               <div class="card-preview-glow" style="background: radial-gradient(circle at 20% 20%, rgba(190,242,100,0.12), transparent 60%);"></div>
               <div class="preview-status-row">
                 <span class="status-pill code" data-i18n="proj.codeBadge">Terminé · Déploiement à venir</span>
-                <span class="project-category" data-i18n="proj.p3.cat">Web · Événementiel</span>
+                <span class="project-category" data-i18n="proj.p3.cat">Web · Cérémonies & services</span>
               </div>
               <div class="mockup-browser">
                 <div class="mockup-topbar">
@@ -2565,19 +2628,23 @@
                   </div>
                 </div>
               </div>
+            <div class="project-tags">
+                <span class="tag">FastAPI</span><span class="tag">Next.js</span><span class="tag">PostgreSQL</span>
+              </div>
             </a>
 
             <div class="card-body">
               <div class="card-title-row">
-                <h3 data-i18n="proj.p3.title">My Event — Événementiel</h3>
+                <h3 data-i18n="proj.p3.title">Ago — Plateforme de cérémonies</h3>
               </div>
-              <p class="project-desc" data-i18n="proj.p3.desc">Publication d’événements et gestion automatisée des inscriptions via API REST.</p>
-              <div class="project-tags">
-                <span class="tag">FastAPI</span><span class="tag">Next.js</span><span class="tag">PostgreSQL</span>
-              </div>
+              <p class="project-desc" data-i18n="proj.p3.desc">Relie organisateurs et prestataires autour des offres, budgets et réservations.</p>
+              <ul class="project-highlights" aria-label="Fonctionnalités clés" data-i18n-aria="aria.projectHighlights">
+                <li data-i18n="proj.p3.point1">Offres et profils prestataires</li>
+                <li data-i18n="proj.p3.point2">Budget et réservations centralisés</li>
+              </ul>
               <div class="card-actions">
                 <a class="card-btn code-primary" href="https://github.com/Chariane/my_event" target="_blank" rel="noopener noreferrer">
-                  <span data-i18n="proj.openCode">Voir le code</span>
+                  <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.3 9.4 7.88 10.94.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.27.73-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.5.11-3.13 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.63.23 2.83.11 3.13.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span data-i18n="proj.openCode">Voir le code</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
                 <a class="card-btn project-details-link" href="projet.html?project=my-event" data-i18n="proj.details">Détail complet</a>
@@ -2586,7 +2653,7 @@
           </article>
 
           <!-- PROJECT 04: AFRIQFOOD (CODE READY) -->
-          <article class="project-card coral-accent" data-category="web" data-tilt data-tilt-max="5" data-reveal style="--delay: 100ms" data-project="afriqfood">
+          <article class="project-card coral-accent" data-category="web" data-tilt data-tilt-max="5" data-reveal style="--delay: 330ms" data-project="afriqfood">
             <a class="card-preview project-preview-link" href="projet.html?project=afriqfood">
               <div class="card-preview-glow" style="background: radial-gradient(circle at 80% 20%, rgba(255,138,101,0.14), transparent 60%);"></div>
               <div class="preview-status-row">
@@ -2613,6 +2680,9 @@
                   </div>
                 </div>
               </div>
+            <div class="project-tags">
+                <span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">PostgreSQL</span>
+              </div>
             </a>
 
             <div class="card-body">
@@ -2620,12 +2690,13 @@
                 <h3 data-i18n="proj.p4.title">AfriqFood — Commande &amp; livraison</h3>
               </div>
               <p class="project-desc" data-i18n="proj.p4.desc">Relie clients, restaurant et livreurs, du choix du menu au paiement et au suivi de la livraison.</p>
-              <div class="project-tags">
-                <span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">PostgreSQL</span>
-              </div>
+              <ul class="project-highlights" aria-label="Fonctionnalités clés" data-i18n-aria="aria.projectHighlights">
+                <li data-i18n="proj.p4.point1">Panier, paiement et facture</li>
+                <li data-i18n="proj.p4.point2">Suivi des commandes livrées</li>
+              </ul>
               <div class="card-actions">
                 <a class="card-btn code-primary" href="https://github.com/Chariane/LyteFood" target="_blank" rel="noopener noreferrer">
-                  <span data-i18n="proj.openCode">Voir le code</span>
+                  <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.3 9.4 7.88 10.94.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.27.73-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.5.11-3.13 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.63.23 2.83.11 3.13.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span data-i18n="proj.openCode">Voir le code</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
                 <a class="card-btn project-details-link" href="projet.html?project=afriqfood" data-i18n="proj.details">Détail complet</a>
@@ -2634,7 +2705,7 @@
           </article>
 
           <!-- PROJECT 05: SHOPHUB (MOBILE CODE READY) -->
-          <article class="project-card" data-category="mobile" data-tilt data-tilt-max="5" data-reveal style="--delay: 40ms" data-project="shophub">
+          <article class="project-card" data-category="mobile" data-tilt data-tilt-max="5" data-reveal style="--delay: 420ms" data-project="shophub">
             <a class="card-preview project-preview-link" href="projet.html?project=shophub">
               <div class="card-preview-glow" style="background: radial-gradient(circle at 50% 10%, rgba(190,242,100,0.14), transparent 60%);"></div>
               <div class="preview-status-row">
@@ -2656,6 +2727,9 @@
                   <div class="ui-task"><div class="ui-bar"></div><div class="ui-bar sm"></div></div>
                 </div>
               </div>
+            <div class="project-tags">
+                <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">FastAPI</span>
+              </div>
             </a>
 
             <div class="card-body">
@@ -2663,12 +2737,13 @@
                 <h3 data-i18n="proj.p5.title">ShopHub — Marketplace mobile</h3>
               </div>
               <p class="project-desc" data-i18n="proj.p5.desc">Application multi-vendeurs réunissant gestion de boutique et parcours d’achat mobile.</p>
-              <div class="project-tags">
-                <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">FastAPI</span>
-              </div>
+              <ul class="project-highlights" aria-label="Fonctionnalités clés" data-i18n-aria="aria.projectHighlights">
+                <li data-i18n="proj.p5.point1">Plusieurs boutiques réunies</li>
+                <li data-i18n="proj.p5.point2">Parcours d’achat sur mobile</li>
+              </ul>
               <div class="card-actions">
                 <a class="card-btn code-primary" href="https://github.com/Chariane" target="_blank" rel="noopener noreferrer">
-                  <span data-i18n="proj.openCode">Voir le code</span>
+                  <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.3 9.4 7.88 10.94.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.27.73-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.5.11-3.13 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.63.23 2.83.11 3.13.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span data-i18n="proj.openCode">Voir le code</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
                 <a class="card-btn project-details-link" href="projet.html?project=shophub" data-i18n="proj.details">Détail complet</a>
@@ -2677,7 +2752,7 @@
           </article>
 
           <!-- PROJECT 06: GARAGE FINDER (COMPLETED · AWAITING DEPLOYMENT) -->
-          <article class="project-card coral-accent" data-category="mobile" data-tilt data-tilt-max="5" data-reveal style="--delay: 100ms" data-project="garage-finder">
+          <article class="project-card coral-accent" data-category="mobile" data-tilt data-tilt-max="5" data-reveal style="--delay: 510ms" data-project="garage-finder">
             <a class="card-preview project-preview-link" href="projet.html?project=garage-finder">
               <div class="card-preview-glow" style="background: radial-gradient(circle at 50% 10%, rgba(255,138,101,0.16), transparent 60%);"></div>
               <div class="preview-status-row">
@@ -2698,6 +2773,9 @@
                   <div class="ui-task"><div class="ui-bar"></div><div class="ui-bar sm"></div></div>
                 </div>
               </div>
+            <div class="project-tags">
+                <span class="tag">Flutter</span><span class="tag">GoRouter</span><span class="tag">Provider</span>
+              </div>
             </a>
 
             <div class="card-body">
@@ -2705,12 +2783,13 @@
                 <h3 data-i18n="proj.p6.title">Garage Finder — Proximité</h3>
               </div>
               <p class="project-desc" data-i18n="proj.p6.desc">Localisation rapide de garages qualifiés par ville et spécialité mécanique.</p>
-              <div class="project-tags">
-                <span class="tag">Flutter</span><span class="tag">GoRouter</span><span class="tag">Provider</span>
-              </div>
+              <ul class="project-highlights" aria-label="Fonctionnalités clés" data-i18n-aria="aria.projectHighlights">
+                <li data-i18n="proj.p6.point1">Recherche par ville</li>
+                <li data-i18n="proj.p6.point2">Garages filtrés par spécialité</li>
+              </ul>
               <div class="card-actions">
                 <a class="card-btn code-primary" href="https://github.com/Chariane/garage_finder" target="_blank" rel="noopener noreferrer">
-                  <span data-i18n="proj.openCode">Voir le code</span>
+                  <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.3 9.4 7.88 10.94.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.27.73-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.5.11-3.13 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.63.23 2.83.11 3.13.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span data-i18n="proj.openCode">Voir le code</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
                 <a class="card-btn project-details-link" href="projet.html?project=garage-finder" data-i18n="proj.details">Détail complet</a>
@@ -2941,13 +3020,13 @@
             <h3 data-fr="De la formation informatique à la &lt;span class='gradient-text'&gt;réalisation de produits.&lt;/span&gt;" data-en="From computing studies to &lt;span class='gradient-text'&gt;building digital products.&lt;/span&gt;">De la formation informatique à la <span class="gradient-text">réalisation de produits.</span></h3>
             <p data-fr="Licence en Informatique de Gestion, expériences en développement web et mobile, transmission et apprentissage continu." data-en="A degree in business computing, web and mobile development experience, teaching, and continuous learning.">Licence en Informatique de Gestion, expériences en développement web et mobile, transmission et apprentissage continu.</p>
             <div class="journey-preview-highlights">
-              <span data-fr="ENEAM · UAC · 2023–2026" data-en="ENEAM · UAC · 2023–2026">ENEAM · UAC · 2023–2026</span>
+              <span data-i18n="journey.studyYears">ENEAM · UAC · Depuis 2023</span>
               <span data-fr="Développement · Formation · Mentorat" data-en="Development · Teaching · Mentoring">Développement · Formation · Mentorat</span>
               <span data-fr="Certificats &amp; formations continues" data-en="Certificates &amp; continued learning">Certificats &amp; formations continues</span>
             </div>
             <a class="button button-primary journey-preview-link" href="parcours.html"><span data-fr="Découvrir mon parcours complet" data-en="Explore my full journey">Découvrir mon parcours complet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
-          <div class="journey-preview-art" aria-hidden="true"><span class="journey-preview-orbit journey-preview-orbit-a"></span><span class="journey-preview-orbit journey-preview-orbit-b"></span><span class="journey-preview-year">2023 <i>→</i> 2026</span></div>
+          <div class="journey-preview-art" aria-hidden="true"><span class="journey-preview-orbit journey-preview-orbit-a"></span><span class="journey-preview-orbit journey-preview-orbit-b"></span><span class="journey-preview-year"><span>2023</span><i>→</i><span data-i18n="journey.previewCurrent">Aujourd’hui</span></span></div>
         </div>
       </div>
     </section>
@@ -3043,9 +3122,16 @@
     </div>
   </footer>
 
-  <a class="whatsapp-float" href="https://wa.me/2290152821306" target="_blank" rel="noopener noreferrer" aria-label="Me contacter sur WhatsApp" data-i18n-aria="aria.whatsapp">
-    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C8.86 3 3.04 8.8 3.04 15.94c0 2.28.6 4.5 1.75 6.47L3 29l6.77-1.77a13.04 13.04 0 0 0 6.24 1.59h.01C23.17 28.82 29 23.02 29 15.88A12.9 12.9 0 0 0 16.02 3Zm0 23.62h-.01c-1.92 0-3.81-.52-5.45-1.51l-.39-.23-4.02 1.05 1.07-3.91-.25-.4a10.72 10.72 0 0 1-1.66-5.68c0-5.92 4.83-10.73 10.77-10.73 2.87 0 5.57 1.12 7.6 3.14a10.65 10.65 0 0 1 3.15 7.58c0 5.92-4.84 10.73-10.81 10.73Zm5.91-8.04c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.31-.83 1.05-1.02 1.26-.19.21-.38.23-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.18-.31-.02-.48.14-.64.14-.14.32-.37.48-.55.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.53-.54-.72-.55l-.61-.01c-.21 0-.56.08-.86.4-.3.31-1.12 1.09-1.12 2.66 0 1.57 1.15 3.08 1.31 3.29.16.21 2.26 3.44 5.48 4.82.77.33 1.37.52 1.84.67.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.76.27-1.41.19-1.55-.08-.14-.29-.22-.61-.38Z"/></svg>
-  </a>
+  <button class="assistant-float" id="assistantToggle" type="button" aria-label="Ouvrir l’assistant de Nadège" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.25 13l-.9 3 3.2-.85A8.5 8.5 0 1 0 12 3.5Z"/><path d="M9 10h.01M15 10h.01M8.8 14c.8 1 1.87 1.5 3.2 1.5s2.4-.5 3.2-1.5"/><path d="m17.5 3 .6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6.6-1.4Z"/></svg>
+  </button>
+  <section class="assistant-panel" id="portfolioAssistant" aria-label="Assistant personnel de Nadège" aria-hidden="true">
+    <header class="assistant-header"><div class="assistant-heading"><span class="assistant-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5a8.5 8.5 0 0 0-7.25 13l-.9 3 3.2-.85A8.5 8.5 0 1 0 12 3.5Z"/><path d="M9 10h.01M15 10h.01M8.8 14c.8 1 1.87 1.5 3.2 1.5s2.4-.5 3.2-1.5"/></svg></span><span><strong data-assistant-title>Assistant de Nadège</strong><small data-assistant-status>À votre écoute · prêt à vous aider</small></span></div><button class="assistant-close" type="button" aria-label="Fermer l’assistant">×</button></header>
+    <div class="assistant-messages" id="assistantMessages" role="log" aria-live="polite" aria-relevant="additions text"></div>
+    <div class="assistant-ai-gate" id="assistantAiGate"><span data-ai-consent>Activez l’IA générative locale. Le modèle est téléchargé une fois, puis vos messages sont traités dans ce navigateur.</span><button type="button" id="assistantModelStart" data-ai-start>Activer l’IA</button></div>
+    <form class="assistant-form" id="assistantForm"><label class="sr-only" for="assistantInput">Votre message</label><input id="assistantInput" name="message" autocomplete="off" maxlength="600" placeholder="Posez votre question…" required><button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 4 17 8-17 8 3-8-3-8Z"/><path d="M7 12h14"/></svg></button></form>
+    <p class="assistant-note" data-assistant-note>Je réponds au nom de Nadège · rien n’est envoyé sans votre action.</p>
+  </section>
 
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3080,17 +3166,17 @@
           'hero.title': 'I build web and mobile products designed for real-world use.',
           'hero.copy': 'I’m Nadège TOVIHOUANDE, a full-stack web and mobile developer. I help clarify your needs and shape reliable, secure applications, from our first conversation through deployment.',
           'hero.btnProjects': 'Explore my projects', 'hero.btnNeed': 'Describe your needs', 'hero.btnCv': 'View my CV', 'hero.guideLabel': 'Quick tour:', 'hero.guideLive': 'Try the 2 live apps', 'hero.guideIdeas': 'Browse app ideas', 'hero.guideStack': 'Stack & technical profile', 'hero.m1': 'Web & mobile projects', 'hero.m2Unit': 'years', 'hero.m2': 'Years of experience', 'hero.m3': 'From idea to launch', 'hero.portraitRole': 'Web & Mobile Developer',
-          'proj.kicker': 'Projects & Work', 'proj.title': 'From real needs to <span class="gradient-text">deployed applications.</span>', 'proj.intro': 'Try the live applications or explore the source code and details of the projects.', 'proj.viewAll': 'See all projects', 'proj.fAll': 'All (6)', 'proj.fLive': 'Live (2)', 'proj.fWeb': 'Web (4)', 'proj.fMobile': 'Mobile (2)', 'proj.liveBadge': 'Live', 'proj.p1.cat': 'Web · Collaborative SaaS', 'proj.p1.title': 'K-Planer — Team Management', 'proj.p1.desc': 'Brings tasks, time tracking, and real-time team coordination together.', 'proj.openLive': 'Open app', 'proj.details': 'Full details', 'proj.p2.cat': 'Web · Culture & Stories', 'proj.p2.title': 'Danxomè — Beninese Culture', 'proj.p2.desc': 'An editorial platform making Beninese cultural heritage accessible by region.', 'proj.codeBadge': 'Completed · Deployment pending', 'proj.p3.cat': 'Web · Events', 'proj.p3.title': 'My Event — Event Management', 'proj.p3.desc': 'Event publishing and automated registration management through a REST API.', 'proj.openCode': 'View code', 'proj.p4.cat': 'Web · FoodTech', 'proj.p4.title': 'AfriqFood — Food Ordering & Delivery', 'proj.p4.desc': 'Connects customers, restaurants, and couriers from menu selection through payment and delivery tracking.', 'proj.pendingBadge': 'Completed · Deployment pending', 'proj.p5.cat': 'Mobile · Marketplace', 'proj.p5.title': 'ShopHub — Mobile Marketplace', 'proj.p5.desc': 'A multi-vendor app combining shop management with a mobile shopping experience.', 'proj.p6.cat': 'Mobile · Services', 'proj.p6.title': 'Garage Finder — Nearby Services', 'proj.p6.desc': 'Quickly find qualified garages by city and mechanical specialty.',
+          'proj.kicker': 'Projects & Work', 'proj.title': 'From real needs to <span class="gradient-text">deployed applications.</span>', 'proj.intro': 'Explore the <strong>live applications</strong>, detailed project pages, and code repositories where they are publicly available.', 'proj.viewAll': 'See all projects', 'proj.fAll': 'All (6)', 'proj.fLive': 'Live (2)', 'proj.fWeb': 'Web (4)', 'proj.fMobile': 'Mobile (2)', 'proj.liveBadge': 'Live', 'proj.p1.cat': 'Web · Collaborative SaaS', 'proj.p1.title': 'K-Planer — Team Management', 'proj.p1.desc': 'Brings tasks, time tracking, and real-time team coordination together.', 'proj.p1.point1': 'Team workspaces and roles', 'proj.p1.point2': 'Synchronized tasks and conversations', 'proj.openLive': 'Open app', 'proj.details': 'Full details', 'proj.p2.cat': 'Web · Culture & Stories', 'proj.p2.title': 'Danxomè — Beninese Culture', 'proj.p2.desc': 'An editorial platform making Beninese cultural heritage accessible by region.', 'proj.p2.point1': 'Stories organized by region', 'proj.p2.point2': 'A showcase for cultural heritage', 'proj.codeBadge': 'Completed · Deployment pending', 'proj.p3.cat': 'Web · Ceremonies & Services', 'proj.p3.title': 'Ago — Ceremony Planning Platform', 'proj.p3.desc': 'Connects planners and service providers through offers, budgets, and reservation tracking.', 'proj.p3.point1': 'Provider profiles and offers', 'proj.p3.point2': 'Budgets and reservations in one place', 'proj.openCode': 'View code', 'proj.p4.cat': 'Web · FoodTech', 'proj.p4.title': 'AfriqFood — Food Ordering & Delivery', 'proj.p4.desc': 'Connects customers, restaurants, and couriers from menu selection through payment and delivery tracking.', 'proj.p4.point1': 'Cart, payment, and invoice', 'proj.p4.point2': 'Order and delivery tracking', 'proj.pendingBadge': 'Completed · Deployment pending', 'proj.p5.cat': 'Mobile · Marketplace', 'proj.p5.title': 'ShopHub — Mobile Marketplace', 'proj.p5.desc': 'A multi-vendor app combining shop management with a mobile shopping experience.', 'proj.p5.point1': 'Multiple shops in one marketplace', 'proj.p5.point2': 'A mobile-first shopping journey', 'proj.p6.cat': 'Mobile · Services', 'proj.p6.title': 'Garage Finder — Nearby Services', 'proj.p6.desc': 'Quickly find qualified garages by city and mechanical specialty.', 'proj.p6.point1': 'Search by city', 'proj.p6.point2': 'Filter garages by specialty',
           'process.kicker': 'A clear process · Regular updates', 'process.title': 'From first idea to launch, <span class="gradient-text">we move forward step by step.</span>', 'process.intro': 'You know where the project stands, what comes next, and which decisions need your input at each stage.', 'process.s1.title': 'Listen & define', 'process.s1.desc': 'We clarify the goal, intended users, constraints, and priorities before agreeing on a realistic scope.', 'process.s1.result': 'shared needs and priorities.', 'process.s2.title': 'Model & design', 'process.s2.desc': 'I map the user flows, data, and architecture, then we validate the approach that best fits the need before development.', 'process.s2.result': 'a clear design and delivery plan.', 'process.s3.title': 'Build & review', 'process.s3.desc': 'I develop features in stages, share progress, and gather your feedback to refine the product.', 'process.s3.result': 'features reviewed together.', 'process.s4.title': 'Deploy & support', 'process.s4.desc': 'I prepare launch based on the project environment, then we agree on any refinements and useful follow-up after delivery.', 'process.s4.result': 'a clear handover and next steps.', 'process.result': 'Outcome:', 'process.cta': 'Let’s discuss your project', 'aria.process': 'Project support steps', 'ideas.kicker': 'Project guidance · Requirements', 'ideas.title': 'Have a project in mind? <span class="gradient-text">Let’s shape it together.</span>', 'ideas.intro': 'Let’s discuss your project. I’ll guide you from <strong>scoping to deployment</strong>, with clear updates along the way. Choose a starting point to prepare our conversation.', 'ideas.s1.title': 'Web Platform & Business Tool', 'ideas.s1.desc': 'Dashboards, role management, workflow automation, and real-time activity tracking.', 'ideas.selectCta': 'Prepare a quote request →', 'ideas.s2.title': 'iOS & Android Mobile App', 'ideas.s2.desc': 'A high-performance cross-platform app with secure sign-in, real-time notifications, and cloud sync.', 'ideas.s3.title': 'E-commerce, Booking & Business Website', 'ideas.s3.desc': 'A conversion-focused website with catalog management, appointments, ticketing, or order tracking.', 'ideas.s4.title': 'REST API, Cloud & Technical Support', 'ideas.s4.desc': 'Secure API design, database modeling, technical migrations, or extra support for your team.',
           'brief.title': 'Tell me what you need', 'brief.badge': 'Interactive guide', 'brief.typeLabel': '1. Type of project', 'brief.c1': 'Full-Stack Web', 'brief.c2': 'Mobile App', 'brief.c3': 'Website & Front End', 'brief.c4': 'API & Security', 'brief.c5': 'Role / Contract', 'brief.nameLabel': '2. Your name or organization', 'brief.namePh': 'e.g. Alex / Studio K', 'brief.timeLabel': '3. Desired timeline', 'brief.t1': 'Urgent (2–4 weeks)', 'brief.t2': 'Mid-term (1–3 months)', 'brief.t3': 'Flexible / Exploring', 'brief.needLabel': '4. Describe your idea or goal', 'brief.needPh': 'e.g. I want to build a management app…', 'brief.sendEmail': 'Request a quote by email', 'brief.sendWa': 'Request a quote on WhatsApp', 'brief.copy': 'Copy summary',
           'skills.kicker': 'Technical expertise', 'skills.title': 'End-to-end skills, <span class="gradient-text">from interface to security.</span>', 'skills.copy': 'I enjoy building cohesive products from end to end: responsive front ends, robust back ends (FastAPI, Django, Laravel), Flutter mobile apps, and sound security practices.', 'skills.cubeTitle': '360° Web & Mobile Architecture', 'skills.cubeDesc': 'Hover over the 3D cube: each layer of my stack works together, from the user interface to APIs and databases.', 'skills.c1.title': 'Front-End Development', 'skills.c1.desc': 'React.js, Next.js, TypeScript, Tailwind CSS, CSS/3D animations, and responsive web interfaces.', 'skills.c2.title': 'Back End & Data', 'skills.c2.desc': 'Python (FastAPI, Django), PHP (Laravel), PostgreSQL, Firebase, SQLAlchemy, Alembic, and REST APIs.', 'skills.c3.title': 'Mobile Development', 'skills.c3.desc': 'Flutter & Dart, Firebase integration (Auth, Firestore), GoRouter, Provider, and cross-platform apps.', 'skills.c4.title': 'Quality, Testing & DevOps', 'skills.c4.desc': 'Git/GitHub (code reviews, branches), Docker, Postman, unit and functional testing, and C/C++.', 'skills.secTitle': 'Offensive security, AI & continuous learning', 'skills.secDesc': 'Regular practice on TryHackMe, AI-assisted code review with systematic validation and testing, and Machine Learning training on DataCamp.',
-          'journey.kicker': 'Education & Experience', 'journey.title': 'Learn, build, and <span class="gradient-text">keep raising the bar.</span>', 'journey.intro': 'A hands-on journey shaped by industry experience, computer science studies, and continuous learning.', 'journey.j1.title': 'Web Developer Intern · Kapital Humain et Conseils', 'journey.j1.desc': 'Cotonou · REST API design (FastAPI), React.js interfaces, PostgreSQL/SQLAlchemy, Git/GitHub code reviews, and product development.', 'journey.j2.title': 'Bachelor’s Degree in Computer Analysis and Programming', 'journey.j2.desc': 'UAC-ENEAM, Benin · Completed in 2026 — focused on software development and information systems.', 'journey.j3.title': 'Dart & Flutter Training · NextFlutter', 'journey.j3.desc': 'Cross-platform mobile architecture, routing, API integration, and reactive components.', 'journey.j4.date': '2026 · In progress', 'journey.j4.title': 'Machine Learning · DataCamp', 'journey.j4.desc': 'Building a deeper understanding of machine learning fundamentals and data manipulation in Python.', 'journey.profileKicker': 'Professional journey', 'journey.profileText': 'Web & mobile developer · Cotonou, Benin', 'journey.ambassador.date': 'Since Oct. 2026', 'journey.ambassador.title': 'Ambassador · 10000 Codeurs', 'journey.ambassador.desc': 'Ambassador with 10000 Codeurs since October 29, 2026.', 'journey.payfia.date': 'Since Oct. 2026', 'journey.payfia.title': 'Mobile Developer · Payfia', 'journey.payfia.desc': 'Togo · Remote · Since October 14, 2026.', 'journey.androcrea.date': 'Since Sep. 2026', 'journey.androcrea.title': 'Web & Mobile Development Trainer · AndroCréa', 'journey.androcrea.desc': 'Lokossa, Benin · Remote · Since September 2026.', 'journey.codealpha.date': 'Sep. 20 – Oct. 20, 2026', 'journey.codealpha.title': 'Application Development Intern · CodeAlpha', 'journey.codealpha.desc': 'India · Remote · September 20 to October 20, 2026.', 'journey.kapital.date': '2025 — 2026', 'journey.kapital.title': 'Web Development Internship · Kapital Humain et Conseils', 'journey.kapital.desc': 'Cotonou, Benin · June–August 2025, then March–July 2026.', 'journey.degree.title': 'Bachelor’s Degree in Business Computing', 'journey.degree.desc': 'Computer Analysis and Programming option · ENEAM, University of Abomey-Calavi (UAC), Benin.', 'journey.certKicker': 'Certifications & training', 'journey.certTitle': 'Learn, practice, validate', 'journey.certIntro': 'Focused training and certificates that complement my hands-on experience.', 'journey.cert.training': 'Training scholarship · 2026', 'journey.cert.certificate': 'Certificate · Aug. 24, 2026', 'journey.cert.certificate2025': 'Certificate · Mar. 2025', 'journey.cert.flutterfire.alt': 'FlutterFire Summer Camp certificate', 'journey.cert.flutterfire.title': 'FlutterFire Summer Camp', 'journey.cert.flutterfire.desc': 'Intensive Flutter & Firebase program · Certificate issued October 23, 2026.', 'journey.cert.unodc.alt': 'UNODC-SPARK certificate in cybercrime', 'journey.cert.unodc.title': 'Cybercrime · UNODC / SPARK', 'journey.cert.unodc.desc': 'Cybercrime e-learning course, completed August 24, 2026.', 'journey.cert.cursa.alt': 'Cursa certificate in database design and optimization', 'journey.cert.cursa.title': 'Database design & optimization', 'journey.cert.cursa.desc': '3 h 07 training course · March 6–10, 2025.', 'journey.learning.ml.title': 'Machine Learning · DataCamp', 'journey.learning.ml.desc': 'In progress · 2026', 'journey.learning.security.title': 'Offensive cybersecurity · TryHackMe', 'journey.learning.security.desc': 'Penetration testing · Ongoing learning',
+          'journey.kicker': 'Education & Experience', 'journey.previewCurrent': 'Today', 'journey.studyYears': 'ENEAM · UAC · Since 2023', 'journey.title': 'Learn, build, and <span class="gradient-text">keep raising the bar.</span>', 'journey.intro': 'A hands-on journey shaped by industry experience, computer science studies, and continuous learning.', 'journey.j1.title': 'Web Developer Intern · Kapital Humain et Conseils', 'journey.j1.desc': 'Cotonou · REST API design (FastAPI), React.js interfaces, PostgreSQL/SQLAlchemy, Git/GitHub code reviews, and product development.', 'journey.j2.title': 'Bachelor’s Degree in Computer Analysis and Programming', 'journey.j2.desc': 'UAC-ENEAM, Benin · Completed in 2026 — focused on software development and information systems.', 'journey.j3.title': 'Dart & Flutter Training · NextFlutter', 'journey.j3.desc': 'Cross-platform mobile architecture, routing, API integration, and reactive components.', 'journey.j4.date': '2026 · In progress', 'journey.j4.title': 'Machine Learning · DataCamp', 'journey.j4.desc': 'Building a deeper understanding of machine learning fundamentals and data manipulation in Python.', 'journey.profileKicker': 'Professional journey', 'journey.profileText': 'Web & mobile developer · Cotonou, Benin', 'journey.ambassador.date': 'Since Oct. 2026', 'journey.ambassador.title': 'Ambassador · 10000 Codeurs', 'journey.ambassador.desc': 'Ambassador with 10000 Codeurs since October 29, 2026.', 'journey.payfia.date': 'Since Oct. 2026', 'journey.payfia.title': 'Mobile Developer · Payfia', 'journey.payfia.desc': 'Togo · Remote · Since October 14, 2026.', 'journey.androcrea.date': 'Since Sep. 2026', 'journey.androcrea.title': 'Web & Mobile Development Trainer · AndroCréa', 'journey.androcrea.desc': 'Lokossa, Benin · Remote · Since September 2026.', 'journey.codealpha.date': 'Sep. 20 – Oct. 20, 2026', 'journey.codealpha.title': 'Application Development Intern · CodeAlpha', 'journey.codealpha.desc': 'India · Remote · September 20 to October 20, 2026.', 'journey.kapital.date': '2025 — 2026', 'journey.kapital.title': 'Web Development Internship · Kapital Humain et Conseils', 'journey.kapital.desc': 'Cotonou, Benin · June–August 2025, then March–July 2026.', 'journey.degree.title': 'Bachelor’s Degree in Business Computing', 'journey.degree.desc': 'Computer Analysis and Programming option · ENEAM, University of Abomey-Calavi (UAC), Benin.', 'journey.certKicker': 'Certifications & training', 'journey.certTitle': 'Learn, practice, validate', 'journey.certIntro': 'Focused training and certificates that complement my hands-on experience.', 'journey.cert.training': 'Training scholarship · 2026', 'journey.cert.certificate': 'Certificate · Aug. 24, 2026', 'journey.cert.certificate2025': 'Certificate · Mar. 2025', 'journey.cert.flutterfire.alt': 'FlutterFire Summer Camp certificate', 'journey.cert.flutterfire.title': 'FlutterFire Summer Camp', 'journey.cert.flutterfire.desc': 'Intensive Flutter & Firebase program · Certificate issued October 23, 2026.', 'journey.cert.unodc.alt': 'UNODC-SPARK certificate in cybercrime', 'journey.cert.unodc.title': 'Cybercrime · UNODC / SPARK', 'journey.cert.unodc.desc': 'Cybercrime e-learning course, completed August 24, 2026.', 'journey.cert.cursa.alt': 'Cursa certificate in database design and optimization', 'journey.cert.cursa.title': 'Database design & optimization', 'journey.cert.cursa.desc': '3 h 07 training course · March 6–10, 2025.', 'journey.learning.ml.title': 'Machine Learning · DataCamp', 'journey.learning.ml.desc': 'In progress · 2026', 'journey.learning.security.title': 'Offensive cybersecurity · TryHackMe', 'journey.learning.security.desc': 'Penetration testing · Ongoing learning',
           'contact.kicker': 'A first conversation, made simple', 'contact.title': 'Your next idea deserves <span class="gradient-text">a clear plan.</span>', 'contact.desc': 'Building a product, clarifying a business need, or exploring a full-stack web or mobile opportunity? Tell me a little about your context and we can find the right way forward, from design to deployment, with clear progress updates.', 'contact.note': 'A first idea is enough to get the conversation started.', 'contact.btnEmail': 'Request a quote', 'contact.btnWhatsApp': 'Request a quote on WhatsApp', 'contact.btnCv': 'Download my CV (PDF)', 'footer.desc': 'Full-stack web and mobile developer in Cotonou. I build reliable, fast applications designed to solve real needs.', 'footer.colExplore': 'Explore', 'footer.proj': 'Projects & Demos', 'footer.ideas': 'Project planning', 'footer.colContact': 'Contact', 'footer.cv': 'Download CV (PDF)', 'footer.location': 'Cotonou, Benin', 'footer.rights': 'Designed and built with care.', 'footer.top': 'Back to top',
           'suggestion.saas': 'Describe a web platform or business tool, including dashboards, user roles, workflow automation, and real-time activity tracking.',
           'suggestion.mobile': 'Describe your iOS or Android app, including its key features, sign-in, notifications, and cloud sync needs.',
           'suggestion.vitrine': 'Describe your website, online store, booking flow, catalog, ticketing, or order tracking needs.',
           'suggestion.api': 'Describe your API, cloud, security, database, migration, or technical support needs.',
-          'aria.nav': 'Main navigation', 'aria.loader': 'Loading portfolio', 'aria.metrics': 'Key figures', 'aria.journey': 'Professional experience and education', 'aria.learning': 'Ongoing training', 'aria.whatsapp': 'Contact me on WhatsApp', 'aria.language': 'Site language', 'aria.menuOpen': 'Open menu', 'aria.menuClose': 'Close menu', 'aria.guide': 'Portfolio quick tour', 'aria.tech': 'Technologies', 'aria.filters': 'Filter projects', 'aria.social': 'Professional networks', 'aria.brandHome': 'Nadège TOVIHOUANDE — Home', 'aria.brandTop': 'Nadège TOVIHOUANDE — Back to top', 'aria.github': 'Nadège on GitHub', 'aria.linkedin': 'Nadège on LinkedIn', 'aria.email': 'Email',
+          'aria.projectHighlights': 'Project highlights', 'aria.nav': 'Main navigation', 'aria.loader': 'Loading portfolio', 'aria.metrics': 'Key figures', 'aria.journey': 'Professional experience and education', 'aria.learning': 'Ongoing training', 'aria.whatsapp': 'Contact me on WhatsApp', 'aria.language': 'Site language', 'aria.menuOpen': 'Open menu', 'aria.menuClose': 'Close menu', 'aria.guide': 'Portfolio quick tour', 'aria.tech': 'Technologies', 'aria.filters': 'Filter projects', 'aria.social': 'Professional networks', 'aria.brandHome': 'Nadège TOVIHOUANDE — Home', 'aria.brandTop': 'Nadège TOVIHOUANDE — Back to top', 'aria.github': 'Nadège on GitHub', 'aria.linkedin': 'Nadège on LinkedIn', 'aria.email': 'Email',
           'alt.portrait': 'Professional portrait of Nadège TOVIHOUANDE', 'title.cube': 'Hover to pause the 3D rotation',
           'brief.greeting': 'Hello Nadège,', 'brief.nameOrg': 'Name / Organization', 'brief.type': 'Project type', 'brief.timeline': 'Desired timeline', 'brief.description': 'Description', 'brief.source': 'Sent from your portfolio.', 'brief.visitor': 'Portfolio visitor', 'brief.subject': '[Portfolio] Quote request', 'toast.suggestion': 'Suggestion added to the project brief!', 'toast.email': 'Opening your email app with the brief filled in…', 'toast.whatsapp': 'Opening WhatsApp with your message…', 'toast.copied': 'Brief copied to the clipboard!', 'toast.copyFail': 'Could not copy automatically — use the email button.'
         }
@@ -3512,6 +3598,10 @@
             if (entry.isIntersecting) {
               entry.target.classList.add('is-visible');
               observer.unobserve(entry.target);
+              if (entry.target.matches('.project-card[data-reveal]')) {
+                const delaySeconds = parseFloat(getComputedStyle(entry.target).transitionDelay) || 0;
+                window.setTimeout(() => entry.target.style.setProperty('--delay', '0ms'), delaySeconds * 1000 + 720);
+              }
             }
           });
         }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
@@ -3561,8 +3651,8 @@
           en: { problem: 'Beninese heritage needs accessible digital spaces that help people discover stories, places, and traditions.', features: ['Cultural catalog organized by theme', 'Editorial stories and content', 'Mobile-friendly experience'] }
         },
         'my-event': {
-          fr: { problem: 'La diffusion d’un événement et le suivi manuel des inscriptions peuvent disperser les informations et compliquer l’organisation.', features: ['Publication des informations événementielles', 'Inscriptions en ligne', 'Suivi des participants'] },
-          en: { problem: 'Publishing event information and tracking registrations manually can scatter details and complicate planning.', features: ['Event information publishing', 'Online registrations', 'Attendee tracking'] }
+          fr: { problem: 'Organiser une cérémonie implique de trouver des prestataires fiables, comparer leurs offres et coordonner les demandes de réservation.', features: ['Création d’une cérémonie et définition du budget', 'Recherche de prestataires et comparaison des offres', 'Demandes de réservation et suivi des échanges'] },
+          en: { problem: 'Planning a ceremony means finding trusted providers, comparing their offers, and coordinating reservation requests.', features: ['Create a ceremony and set a budget', 'Find providers and compare offers', 'Manage reservations and related conversations'] }
         },
         'afriqfood': {
           fr: { problem: 'Une commande de repas mobilise menus, panier, paiement et livraison : ces étapes doivent rester coordonnées pour faciliter le suivi.', features: ['Consultation des menus et commande', 'Paiement et suivi du statut', 'Prise en charge et confirmation de livraison'] },
@@ -3782,5 +3872,6 @@
       } else showMetrics();
     })();
   </script>
+  <script src="assets/assistant.js" defer></script>
 </body>
 </html>
