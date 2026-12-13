@@ -26,7 +26,7 @@
       shophub: 'ShopHub est une application mobile de marketplace multi-vendeurs, pensée pour réunir la gestion des boutiques et le parcours d’achat. Le projet est réalisé et attend son déploiement. Il mobilise Flutter, Dart et FastAPI.',
       garage: 'Garage Finder aide à trouver des garages par ville et spécialité mécanique, avec une expérience mobile simple. Le projet est réalisé et attend son déploiement. Il est développé avec Flutter, Dart, GoRouter et Provider.',
       tech: 'Les projets mobilisent notamment React, Next.js, Flutter, FastAPI, Laravel, Django, PostgreSQL, Firebase, SQLAlchemy, Docker et Git. Les technologies varient selon le projet ; dites-moi lequel vous intéresse pour que je précise.',
-      about: 'Nadège TOVIHOUANDE est développeuse Web & Mobile Full-Stack à Cotonou, au Bénin. Elle conçoit des applications web et mobiles, de la modélisation jusqu’au développement, et partage sur ce portfolio des projets comme K-Planer, Danxomè, Ago et AfriqFood. Vous pouvez explorer ses réalisations ou découvrir son parcours et ses certifications.',
+      about: 'Nadège TOVIHOUANDE est développeuse Full-Stack Web & Mobile à Cotonou, au Bénin. Formée en Informatique de Gestion, option Analyse Informatique et Programmation, à l’ENEAM–UAC, elle a plus de trois ans d’expérience en développement. Son parcours comprend des stages en développement web chez Kapital Humain et Conseils et en développement d’applications chez CodeAlpha, ainsi que des activités de développeuse mobile chez Payfia, de formatrice web et mobile chez AndroCréa et d’ambassadrice 10000 Codeurs. Elle peut accompagner un projet du cadrage et de la modélisation à la conception, au développement web ou mobile, aux API et au déploiement. Elle présente ici six projets réalisés. Vous pouvez consulter son parcours complet ou découvrir ses services.',
       price: 'Le tarif dépend du périmètre, des fonctionnalités et du délai. Pour éviter une estimation au hasard, je peux d’abord recueillir les grandes lignes de votre besoin et préparer un brief pour Nadège.',
       contact: 'Vous pouvez écrire directement à Nadège sur WhatsApp ou par email. Si votre demande concerne un nouveau projet, le brief vous aidera à en préciser les grandes lignes.',
       greeting: 'Bonjour ! Comment puis-je vous aider aujourd’hui ?',
@@ -56,7 +56,7 @@
       shophub: 'ShopHub is a multi-vendor mobile marketplace that brings store management and the shopping experience together. The project is complete and awaiting deployment, using Flutter, Dart, and FastAPI.',
       garage: 'Garage Finder helps people locate garages by city and mechanic specialty through a simple mobile experience. The project is complete and awaiting deployment, built with Flutter, Dart, GoRouter, and Provider.',
       tech: 'Projects use technologies including React, Next.js, Flutter, FastAPI, Laravel, Django, PostgreSQL, Firebase, SQLAlchemy, Docker, and Git. The stack depends on the project; tell me which one you’d like to know about.',
-      about: 'Nadège TOVIHOUANDE is a Full-Stack Web & Mobile Developer based in Cotonou, Benin. She builds web and mobile applications, from modeling through development, and presents projects such as K-Planer, Danxomè, Ago, and AfriqFood here. You can explore her work or view her experience and certifications.',
+      about: 'Nadège TOVIHOUANDE is a Full-Stack Web & Mobile Developer based in Cotonou, Benin. She studied Business Computing, specializing in Computer Analysis and Programming, at ENEAM–UAC, and has over three years of development experience. Her background includes web development internships at Kapital Humain et Conseils and application development at CodeAlpha, as well as mobile development with Payfia, web and mobile training with AndroCréa, and serving as an ambassador for 10000 Codeurs. She can support a project from requirements and modeling through design, web or mobile development, APIs, and deployment. She showcases six completed projects here. You can view her full experience or explore her services.',
       price: 'Pricing depends on scope, features, and timeline. Rather than guess, I can gather the main details of your need and prepare a brief for Nadège.',
       contact: 'You can write to Nadège directly on WhatsApp or by email. If you’re reaching out about a new project, the brief can help you outline the main details.',
       greeting: 'Hello! How can I help you today?',
@@ -160,7 +160,7 @@
     if (/^(bonjour|salut|hello|hi|hey|bonsoir|coucou|comment ca va|ca va)\b/.test(q)) return 'greeting';
     if (/^(merci|merci beaucoup|thanks|thank you|thx|super merci)\b/.test(q)) return 'thanks';
     if (/^(qui es[- ]tu|tu es qui|tu es quoi|qui est l'assistant|quel est ton role|a quoi sers[- ]tu|a quoi tu sers|comment (as[- ]tu ete cree|tu as ete cree|tu as ete fabrique|fonctionnes[- ]tu)|qui t'a (cree|concu)|parle[- ]moi de toi|who are you|who created you|what are you|what is your role|what can you do|why are you here|how were you created)\b/.test(q)) return 'identity';
-    if (/^(qui est[- ]elle|qui est nadege|qui est cette personne|parle[- ]moi de nadege|tell me about nadege|who is she|who is nadege)\b/.test(q)) return 'about';
+    if (/^(qui est[- ]elle|qui est nadege|qui est cette personne|qui est la developpeuse|presente nadege|parle[- ]moi de nadege|tell me about nadege|who is she|who is nadege|introduce nadege)\b/.test(q)) return 'about';
     if (/^(qu'est[- ]ce qu'elle (a fait|s'est fait|a realise)|qu'a[- ]t[- ]elle fait|quelles sont ses realisations|ses realisations|parle[- ]moi de ses projets|what has she done|what did she build|what are her projects)\b/.test(q)) return 'projects';
     if (/prix|tarif|devis|budget|cout|combien/.test(q)) return 'price';
     if (/contact|whatsapp|email|mail|parler|joindre|ecrire/.test(q)) return 'contact';
@@ -208,7 +208,10 @@
     const actions = [];
     if (topic === 'projects') actions.push({ label: t.viewProjects, href: 'projets.html' });
     else if (topic === 'services') actions.push({ label: t.viewServices, href: 'demarrer.html' });
-    else if (topic === 'about') actions.push({ label: t.viewJourney, href: 'parcours.html' });
+    else if (topic === 'about') {
+      actions.push({ label: t.viewJourney, href: 'parcours.html' });
+      actions.push({ label: t.viewServices, href: 'demarrer.html', secondary: true });
+    }
     const projectPages = { kplaner: 'k-planer', danxome: 'culture-benin', ago: 'my-event', afriqfood: 'afriqfood', shophub: 'shophub', garage: 'garage-finder' };
     if (projectPages[topic]) actions.push({ label: language() === 'en' ? 'Open project details' : 'Voir la fiche du projet', href: `projet.html?project=${projectPages[topic]}`, secondary: true });
     if (topic === 'price') actions.push(...contactActions(text));
@@ -244,6 +247,10 @@
     const actions = [];
     const topic = routeFor(text);
     if (topic === 'projects') actions.push({ label: copy[language()].viewProjects, href: 'projets.html' });
+    if (topic === 'about') {
+      actions.push({ label: copy[language()].viewJourney, href: 'parcours.html' });
+      actions.push({ label: copy[language()].viewServices, href: 'demarrer.html', secondary: true });
+    }
     if (/prix|tarif|devis|budget|cout|combien/.test(q)) actions.push(...contactActions(text));
     const pages = { kplaner:'k-planer', danxome:'culture-benin', ago:'my-event', afriqfood:'afriqfood', shophub:'shophub', garage:'garage-finder' };
     if (pages[topic] && /k.?planer|kchat|khc|workspace|danxome|ago|my event|ceremon|afriq.?food|shophub|garage/.test(q)) {
