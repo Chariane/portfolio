@@ -14,6 +14,9 @@
       title: 'L’assistant de Nadège', status: 'Assistant IA · prêt à vous aider', note: 'IA exécutée dans votre navigateur · vos messages ne sont pas transmis à un service d’IA.',
       aiConsent: 'Activez l’IA locale : WebGPU requis, téléchargement initial de plusieurs centaines de Mo. Ensuite, vos messages sont traités dans ce navigateur.', aiStart: 'Activer l’IA', aiLoading: 'Préparation du modèle…', aiReady: 'IA générative prête · sur cet appareil', aiUnavailable: 'WebGPU n’est pas disponible sur cet appareil. Les réponses guidées restent accessibles.', aiError: 'Le modèle n’a pas pu se charger. Les réponses guidées restent accessibles.', thinking: 'Je réfléchis…',
       aiSecureOrigin: 'L’IA locale nécessite une page servie en HTTPS. Ouvrez le portfolio déployé pour l’activer.',
+      aiUnavailableDetail: 'Ce navigateur ne prend pas en charge l’IA générative locale. Vous pouvez continuer à poser vos questions : les réponses guidées restent disponibles.',
+      aiSecureDetail: 'Pour utiliser l’IA générative locale, ouvrez cette page depuis une adresse HTTPS. Les réponses guidées restent disponibles ici.',
+      welcomeUnavailable: 'Bonjour ! Je suis l’assistant de Nadège. Ce navigateur ne permet pas de lancer l’IA générative locale, mais vous pouvez tout de même me poser des questions ou choisir une piste guidée ci-dessous.',
       open: 'Ouvrir l’assistant de Nadège', close: 'Fermer l’assistant', placeholder: 'Écrivez-moi…', send: 'Envoyer',
       welcome: 'Bonjour ! Je suis l’assistant IA de Nadège. Activez le modèle local pour discuter librement avec moi, poser vos questions et réfléchir à une solution. Vous pouvez aussi utiliser les pistes guidées ci-dessous.',
       quick: ['J’ai un projet en tête', 'Explorer les réalisations', 'Contacter Nadège'],
@@ -42,6 +45,9 @@
       title: 'Nadège’s assistant', status: 'AI assistant · ready to help', note: 'AI runs in your browser · your messages are not sent to an AI service.',
       aiConsent: 'Enable local AI: WebGPU required, with an initial download of several hundred MB. Afterwards, your messages are processed in this browser.', aiStart: 'Enable AI', aiLoading: 'Preparing the model…', aiReady: 'Generative AI ready · on this device', aiUnavailable: 'WebGPU is not available on this device. Guided answers are still available.', aiError: 'The model could not be loaded. Guided answers are still available.', thinking: 'Thinking…',
       aiSecureOrigin: 'Local AI requires a page served over HTTPS. Open the deployed portfolio to enable it.',
+      aiUnavailableDetail: 'This browser does not support local generative AI. You can still ask questions; guided answers remain available.',
+      aiSecureDetail: 'To use local generative AI, open this page from an HTTPS address. Guided answers remain available here.',
+      welcomeUnavailable: 'Hello! I’m Nadège’s assistant. This browser cannot run the local generative AI, but you can still ask me questions or choose a guided prompt below.',
       open: 'Open Nadège’s assistant', close: 'Close the assistant', placeholder: 'Message me…', send: 'Send',
       welcome: 'Hello! I’m Nadège’s AI assistant. Enable the local model to chat freely, ask questions, and think through a solution. You can also use the guided prompts below.',
       quick: ['I have a project idea', 'Explore the work', 'Contact Nadège'],
@@ -73,9 +79,19 @@
   let leadFlow = null;
   let aiEngine = null;
   let aiLoading = false;
+  let aiUnavailableReason = '';
   let aiHistory = [];
   const statusNode = panel.querySelector('[data-assistant-status]');
   const setStatus = (value) => { if (statusNode) statusNode.textContent = value; };
+  const setAIUnavailable = (reason) => {
+    aiUnavailableReason = reason;
+    const t = copy[language()];
+    const message = reason === 'origin' ? t.aiSecureDetail : t.aiUnavailableDetail;
+    setStatus(reason === 'origin' ? t.aiSecureOrigin : t.aiUnavailable);
+    aiGate.classList.add('is-unavailable');
+    aiGate.querySelector('[data-ai-consent]').textContent = message;
+    aiStart.hidden = true;
+  };
   const addMessage = (text, role = 'assistant', actions = [], quick = false) => {
     const bubble = document.createElement('div');
     bubble.className = `assistant-message ${role === 'user' ? 'is-user' : 'is-assistant'}`;
@@ -200,8 +216,8 @@ Portfolio facts: six completed projects. K-Planer: collaborative team/workspace 
   const enableAI = async () => {
     if (aiEngine || aiLoading) return;
     const t = copy[language()];
-    if (location.protocol !== 'https:' && location.hostname !== 'localhost') { setStatus(t.aiSecureOrigin); aiGate.classList.add('is-unavailable'); return; }
-    if (!navigator.gpu) { setStatus(t.aiUnavailable); aiGate.classList.add('is-unavailable'); return; }
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost') { setAIUnavailable('origin'); return; }
+    if (!navigator.gpu) { setAIUnavailable('webgpu'); return; }
     aiLoading = true; aiStart.disabled = true; aiGate.classList.add('is-loading'); aiStart.textContent = t.aiLoading; setStatus(t.aiLoading);
     try {
       const { CreateMLCEngine } = await import('https://esm.run/@mlc-ai/web-llm@0.2.87');
@@ -267,7 +283,14 @@ Portfolio facts: six completed projects. K-Planer: collaborative team/workspace 
   const open = () => {
     panel.classList.add('is-open'); panel.setAttribute('aria-hidden', 'false');
     toggle.setAttribute('aria-expanded', 'true'); toggle.setAttribute('aria-label', copy[language()].close);
-    if (!greeted) { addMessage(copy[language()].welcome, 'assistant', [], true); greeted = true; }
+    if (!greeted) {
+      const t = copy[language()];
+      const canRunGenerativeAI = Boolean(navigator.gpu) && (location.protocol === 'https:' || location.hostname === 'localhost');
+      addMessage(canRunGenerativeAI ? t.welcome : t.welcomeUnavailable, 'assistant', [], true);
+      if (!navigator.gpu) setAIUnavailable('webgpu');
+      else if (!canRunGenerativeAI) setAIUnavailable('origin');
+      greeted = true;
+    }
     window.setTimeout(() => input.focus(), 60);
   };
   const close = () => { panel.classList.remove('is-open'); panel.setAttribute('aria-hidden', 'true'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', copy[language()].open); toggle.focus(); };
@@ -290,11 +313,15 @@ Portfolio facts: six completed projects. K-Planer: collaborative team/workspace 
     const t = copy[language()];
     panel.querySelector('[data-assistant-title]').textContent = t.title;
     if (aiEngine) setStatus(t.aiReady);
-    else if (!aiGate?.classList.contains('is-unavailable') && !aiLoading) setStatus(t.status);
+    else if (aiUnavailableReason) setAIUnavailable(aiUnavailableReason);
+    else if (!aiLoading) setStatus(t.status);
     panel.querySelector('[data-assistant-note]').textContent = t.note;
     input.placeholder = t.placeholder;
-    if (aiGate && !aiGate.classList.contains('is-loading')) aiGate.querySelector('[data-ai-consent]').textContent = t.aiConsent;
-    if (aiStart && !aiGate.classList.contains('is-loading')) aiStart.textContent = t.aiStart;
+    if (aiGate && !aiLoading) {
+      if (aiUnavailableReason) aiGate.querySelector('[data-ai-consent]').textContent = aiUnavailableReason === 'origin' ? t.aiSecureDetail : t.aiUnavailableDetail;
+      else aiGate.querySelector('[data-ai-consent]').textContent = t.aiConsent;
+    }
+    if (aiStart && !aiLoading && !aiUnavailableReason) aiStart.textContent = t.aiStart;
     toggle.setAttribute('aria-label', toggle.getAttribute('aria-expanded') === 'true' ? t.close : t.open);
     closeButton.setAttribute('aria-label', t.close);
     panel.querySelector('.assistant-form button').setAttribute('aria-label', t.send);
