@@ -58,6 +58,10 @@
     @media(prefers-reduced-motion:reduce){.page-nav a,.back-link,.nav-menu-toggle{animation:none!important;transition:none!important}}
     .source-note{display:flex;align-items:flex-start;gap:12px;max-width:720px;margin-top:18px;padding:14px 16px;border:1px solid rgba(148,163,184,.2);border-left:3px solid rgba(190,242,100,.72);border-radius:12px;background:linear-gradient(110deg,rgba(148,163,184,.08),rgba(148,163,184,.025));color:var(--muted)}.source-note[hidden]{display:none}.source-note svg{width:19px;height:19px;flex:none;margin-top:1px;color:var(--lime)}.source-note strong{display:block;margin-bottom:4px;color:var(--text);font-size:12px}.source-note p{margin:0;font-size:12px;line-height:1.65}
     html.light .source-note{background:linear-gradient(110deg,#fff,#f3f6fa);border-color:rgba(30,41,59,.14);border-left-color:#789b35;color:#435168;box-shadow:0 8px 22px rgba(15,23,42,.045)}
+    .project-gallery{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:10px;isolation:isolate}.project-gallery[hidden]{display:none}.gallery-stage{position:relative;min-height:0;overflow:hidden;border-radius:13px;background:#070b13}.gallery-slide{position:absolute;inset:0;display:grid;place-items:center;margin:0;opacity:0;transform:translateX(18px) scale(.99);transition:opacity .65s ease,transform .8s var(--ease-out);pointer-events:none}.gallery-slide.is-active{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}.gallery-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#070b13}.gallery-slide figcaption{position:absolute;right:0;bottom:0;left:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(3,7,14,.86));color:#f8fafc;font-size:12px;font-weight:700;line-height:1.4}.gallery-arrow{position:absolute;z-index:3;top:50%;display:grid;place-items:center;width:38px;height:38px;transform:translateY(-50%);border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(6,9,17,.74);color:#fff;cursor:pointer;backdrop-filter:blur(10px);transition:background .2s,scale .2s}.gallery-arrow:hover{background:rgba(6,9,17,.95);scale:1.08}.gallery-arrow svg{width:18px;height:18px}.gallery-arrow.previous{left:18px}.gallery-arrow.next{right:18px}.gallery-controls{z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 3px 0;color:var(--muted);font:500 10px 'JetBrains Mono',monospace}.gallery-dots{display:flex;align-items:center;justify-content:center;gap:7px}.gallery-dot{width:7px;height:7px;padding:0;border:0;border-radius:10px;background:rgba(148,163,184,.45);cursor:pointer;transition:width .3s,background .3s}.gallery-dot[aria-current="true"]{width:22px;background:var(--lime)}.gallery-pause{display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--border);border-radius:50%;background:rgba(6,9,17,.62);color:#e2e8f0;cursor:pointer}.gallery-pause svg{width:13px;height:13px}.gallery-arrow:focus-visible,.gallery-dot:focus-visible,.gallery-pause:focus-visible{outline:2px solid var(--lime);outline-offset:3px}.gallery-counter{min-width:42px}.gallery-caption-mobile{display:none}
+    html.light .gallery-stage,html.light .gallery-slide img{background:#e8edf3}html.light .gallery-controls{color:#526174}html.light .gallery-pause{background:rgba(255,255,255,.88);color:#334155}
+    @media(max-width:560px){.project-gallery{padding:7px}.gallery-stage{border-radius:11px}.gallery-arrow{width:34px;height:34px}.gallery-arrow.previous{left:12px}.gallery-arrow.next{right:12px}.gallery-controls{padding-top:6px}}
+    @media(prefers-reduced-motion:reduce){.gallery-slide,.gallery-arrow,.gallery-dot{transition:none!important}}
   </style>
 </head>
 <body>
@@ -98,7 +102,12 @@
         </aside>
       </div>
       <div class="hero-media tilt-surface" id="projectMedia" data-tilt-max="4" data-reveal style="--delay:90ms">
-        <img id="projectImage" alt="" hidden>
+        <div class="project-gallery" id="projectGallery" aria-roledescription="carousel" hidden>
+          <div class="gallery-stage" id="galleryStage" aria-live="off"></div>
+          <button class="gallery-arrow previous" id="galleryPrevious" type="button" aria-label="Image précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="gallery-arrow next" id="galleryNext" type="button" aria-label="Image suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="gallery-controls"><span class="gallery-counter" id="galleryCounter" aria-live="polite"></span><div class="gallery-dots" id="galleryDots" role="group" aria-label="Choisir une image"></div><button class="gallery-pause" id="galleryPause" type="button" aria-label="Mettre le diaporama en pause" title="Mettre le diaporama en pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button></div>
+        </div>
         <div class="media-placeholder" id="mediaPlaceholder">
           <img src="assets/monogramme-nt.png" alt="">
           <div class="media-stack" id="mediaStack"></div>
@@ -186,7 +195,7 @@
           ]
         },
         'afriqfood': {
-          status: { fr: 'Terminé · Déploiement à venir', en: 'Completed · Deployment pending' },
+          status: { fr: 'En ligne · Application déployée', en: 'Live · Application deployed' },
           category: { fr: 'Web · Restauration & livraison', en: 'Web · Food ordering & delivery' },
           title: { fr: 'AfriqFood — Commande & livraison', en: 'AfriqFood — Food Ordering & Delivery' },
           summary: { fr: 'Une expérience de commande complète, du menu à la livraison : AfriqFood coordonne clients, restaurant et livreurs dans un parcours clair, avec paiement en ligne et suivi des statuts.', en: 'A complete ordering experience, from menu to delivery: AfriqFood connects customers, restaurant staff, and couriers in a clear flow with online payment and order status tracking.' },
@@ -194,7 +203,15 @@
           solution: { fr: 'La plateforme relie le parcours client — menus, panier, authentification, paiement FedaPay et facture — au traitement côté restaurant et au suivi côté livreur, avec des statuts qui rendent l’avancement lisible.', en: 'The platform connects the customer journey—menus, cart, authentication, FedaPay payment, and invoice—with restaurant operations and courier tracking, using clear order statuses to show progress.' },
           features: { fr: ['Explorer les menus et les informations du restaurant', 'Composer un panier et finaliser une commande après authentification', 'Traiter le paiement avec FedaPay et envoyer une facture après confirmation', 'Suivre les commandes et consulter leur historique', 'Donner au livreur un parcours dédié, de la prise en charge à la livraison', 'Administrer menus, catégories, utilisateurs et commandes'], en: ['Explore menus and restaurant information', 'Build a cart and complete an order after authentication', 'Process payment with FedaPay and send an invoice after confirmation', 'Track orders and review order history', 'Give couriers a dedicated flow from pickup to delivery', 'Manage menus, categories, users, and orders'] },
           tech: ['React', 'FastAPI', 'PostgreSQL', 'JWT', 'FedaPay'],
-          code: 'https://github.com/Chariane/LyteFood',
+          live: 'https://afriqfood.netlify.app/',
+          code: 'https://github.com/Chariane/AfriqFood',
+          gallery: [
+            { src: 'assets/afriqfood/homepage.jpg', caption: { fr: 'Accueil · Une entrée claire dans l’expérience AfriqFood', en: 'Home · A clear introduction to the AfriqFood experience' }, alt: { fr: 'Page d’accueil AfriqFood avec présentation du restaurant et accès aux plats', en: 'AfriqFood homepage introducing the restaurant and its dishes' } },
+            { src: 'assets/afriqfood/menus.jpg', caption: { fr: 'Menus · Découvrir les plats et composer son choix', en: 'Menu · Browse dishes and choose a meal' }, alt: { fr: 'Catalogue AfriqFood présentant les plats avec photos, descriptions et prix', en: 'AfriqFood catalog showing dish photos, descriptions, and prices' } },
+            { src: 'assets/afriqfood/cart.jpg', caption: { fr: 'Panier · Ajuster les quantités avant commande', en: 'Cart · Adjust quantities before ordering' }, alt: { fr: 'Panier AfriqFood avec articles sélectionnés, quantités et total', en: 'AfriqFood cart with selected dishes, quantities, and total' } },
+            { src: 'assets/afriqfood/checkout.jpg', caption: { fr: 'Commande · Vérifier le récapitulatif et les informations de livraison', en: 'Checkout · Review the order and delivery information' }, alt: { fr: 'Récapitulatif AfriqFood avant paiement, avec détail des articles et livraison', en: 'AfriqFood pre-payment summary showing order items and delivery details' } },
+            { src: 'assets/afriqfood/order-tracking.jpg', caption: { fr: 'Suivi · Consulter l’avancement des commandes', en: 'Tracking · Follow order progress' }, alt: { fr: 'Historique AfriqFood affichant les commandes, leurs statuts et les articles commandés', en: 'AfriqFood order history showing orders, statuses, and purchased dishes' } }
+          ],
           documents: [
             { src: 'assets/diagrams/afriqfood-use-cases.jpg', tab: { fr: 'Cas d’utilisation', en: 'Use cases' }, caption: { fr: 'Les rôles et fonctionnalités du système : client, livreur, administration et paiement.', en: 'System roles and features: customer, courier, administration, and payment.' }, alt: { fr: 'Diagramme de cas d’utilisation AfriqFood avec les rôles client, livreur, administrateur et système de paiement', en: 'AfriqFood use case diagram showing customer, courier, administrator, and payment system roles' } },
             { src: 'assets/diagrams/afriqfood-classes.jpg', tab: { fr: 'Modèle de classes', en: 'Class model' }, caption: { fr: 'Structure des données et relations entre utilisateurs, commandes, menus, paiements, factures et notifications.', en: 'Data structure and relationships across users, orders, menus, payments, invoices, and notifications.' }, alt: { fr: 'Diagramme de classes AfriqFood représentant utilisateurs, commandes, menus, paiements et autres entités', en: 'AfriqFood class diagram showing users, orders, menus, payments, and related entities' } },
@@ -217,13 +234,85 @@
 
       const el = (id) => document.getElementById(id);
       const ui = {
-        fr: { back: '← Retour à l’accueil', home: 'Portfolio', projects: 'Projets', navHome: 'Accueil', navProjects: 'Projets', navServices: 'Services', navSkills: 'Compétences', navJourney: 'Parcours & Certifications', navContact: 'Contact', breadcrumb: 'Fil d’Ariane', kicker: 'Étude de projet', overview: 'Contexte & solution', problem: 'Problème résolu', solution: 'Approche proposée', features: 'Fonctionnalités principales', tech: 'Technologies', documents: 'Explorez la conception', documentsIntro: 'Parcourez les diagrammes fournis pour découvrir les parcours utilisateurs et la structure du projet.', exploreDocs: 'Explorer les diagrammes', openDocument: 'Ouvrir le diagramme en taille réelle ↗', live: 'Ouvrir l’application', code: 'Voir le code source', inviteKicker: 'Votre prochain projet', inviteTitle: 'Un besoin proche de ce projet ?', inviteText: 'Chaque contexte est unique. Échangeons sur vos objectifs et définissons une solution adaptée, de la conception au déploiement.', inviteButton: 'Imaginer votre solution', footer: 'Retour à l’accueil' },
-        en: { back: '← Back to home', home: 'Portfolio', projects: 'Projects', navHome: 'Home', navProjects: 'Projects', navServices: 'Services', navSkills: 'Skills', navJourney: 'Experience & Certifications', navContact: 'Contact', breadcrumb: 'Breadcrumb', kicker: 'Project study', overview: 'Context & solution', problem: 'Problem solved', solution: 'Proposed approach', features: 'Key features', tech: 'Technologies', documents: 'Explore the design', documentsIntro: 'Browse the supplied diagrams to discover the user journeys and project structure.', exploreDocs: 'Explore the diagrams', openDocument: 'Open full-size diagram ↗', live: 'Open live application', code: 'View source code', inviteKicker: 'Your next project', inviteTitle: 'Working on something similar?', inviteText: 'Every context is different. Let’s discuss your goals and shape a solution that fits, from design through deployment.', inviteButton: 'Shape your solution', footer: 'Back to home' }
+        fr: { back: '← Retour à l’accueil', home: 'Portfolio', projects: 'Projets', navHome: 'Accueil', navProjects: 'Projets', navServices: 'Services', navSkills: 'Compétences', navJourney: 'Parcours & Certifications', navContact: 'Contact', breadcrumb: 'Fil d’Ariane', kicker: 'Étude de projet', overview: 'Contexte & solution', problem: 'Problème résolu', solution: 'Approche proposée', features: 'Fonctionnalités principales', tech: 'Technologies', documents: 'Explorez la conception', documentsIntro: 'Parcourez les diagrammes fournis pour découvrir les parcours utilisateurs et la structure du projet.', exploreDocs: 'Explorer les diagrammes', openDocument: 'Ouvrir le diagramme en taille réelle ↗', live: 'Ouvrir l’application', code: 'Voir le code source', previousImage: 'Image précédente', nextImage: 'Image suivante', chooseImage: 'Choisir une image', pauseGallery: 'Mettre le diaporama en pause', playGallery: 'Reprendre le diaporama', inviteKicker: 'Votre prochain projet', inviteTitle: 'Un besoin proche de ce projet ?', inviteText: 'Chaque contexte est unique. Échangeons sur vos objectifs et définissons une solution adaptée, de la conception au déploiement.', inviteButton: 'Imaginer votre solution', footer: 'Retour à l’accueil' },
+        en: { back: '← Back to home', home: 'Portfolio', projects: 'Projects', navHome: 'Home', navProjects: 'Projects', navServices: 'Services', navSkills: 'Skills', navJourney: 'Experience & Certifications', navContact: 'Contact', breadcrumb: 'Breadcrumb', kicker: 'Project study', overview: 'Context & solution', problem: 'Problem solved', solution: 'Proposed approach', features: 'Key features', tech: 'Technologies', documents: 'Explore the design', documentsIntro: 'Browse the supplied diagrams to discover the user journeys and project structure.', exploreDocs: 'Explore the diagrams', openDocument: 'Open full-size diagram ↗', live: 'Open live application', code: 'View source code', previousImage: 'Previous image', nextImage: 'Next image', chooseImage: 'Choose an image', pauseGallery: 'Pause slideshow', playGallery: 'Resume slideshow', inviteKicker: 'Your next project', inviteTitle: 'Working on something similar?', inviteText: 'Every context is different. Let’s discuss your goals and shape a solution that fits, from design through deployment.', inviteButton: 'Shape your solution', footer: 'Back to home' }
       };
       let language = 'fr';
       try { language = localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'fr'; } catch (_) {}
       let activeDocument = 0;
       let revealObserver = null;
+      let galleryIndex = 0;
+      let galleryTimer = null;
+      let galleryPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const renderGallery = () => {
+        const images = project.gallery || (project.image ? [{ src: project.image, alt: project.imageAlt, caption: { fr: project.title.fr, en: project.title.en } }] : []);
+        const gallery = el('projectGallery');
+        const placeholder = el('mediaPlaceholder');
+        gallery.hidden = images.length === 0;
+        placeholder.hidden = images.length > 0;
+        if (!images.length) return;
+        galleryIndex = (galleryIndex + images.length) % images.length;
+        const stage = el('galleryStage');
+        stage.replaceChildren(...images.map((image, index) => {
+          const figure = document.createElement('figure');
+          figure.className = `gallery-slide${index === galleryIndex ? ' is-active' : ''}`;
+          figure.setAttribute('aria-hidden', String(index !== galleryIndex));
+          const img = document.createElement('img');
+          img.src = image.src;
+          img.alt = image.alt?.[language] || '';
+          img.loading = index < 2 ? 'eager' : 'lazy';
+          img.decoding = 'async';
+          const caption = document.createElement('figcaption');
+          caption.textContent = image.caption?.[language] || '';
+          figure.append(img, caption);
+          return figure;
+        }));
+        el('galleryCounter').textContent = `${String(galleryIndex + 1).padStart(2, '0')} / ${String(images.length).padStart(2, '0')}`;
+        const dots = el('galleryDots');
+        dots.setAttribute('aria-label', ui[language].chooseImage);
+        dots.replaceChildren(...images.map((_, index) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'gallery-dot';
+          dot.setAttribute('aria-label', `${ui[language].chooseImage} ${index + 1}`);
+          dot.setAttribute('aria-current', String(index === galleryIndex));
+          dot.addEventListener('click', () => showGalleryImage(index));
+          return dot;
+        }));
+        const many = images.length > 1;
+        el('galleryPrevious').hidden = !many;
+        el('galleryNext').hidden = !many;
+        dots.hidden = !many;
+        el('galleryPause').hidden = !many;
+        el('galleryPrevious').setAttribute('aria-label', ui[language].previousImage);
+        el('galleryNext').setAttribute('aria-label', ui[language].nextImage);
+        updateGalleryPauseButton();
+      };
+
+      const showGalleryImage = (index) => {
+        const images = project.gallery || [];
+        if (!images.length) return;
+        galleryIndex = (index + images.length) % images.length;
+        el('galleryStage').querySelectorAll('.gallery-slide').forEach((slide, i) => {
+          slide.classList.toggle('is-active', i === galleryIndex);
+          slide.setAttribute('aria-hidden', String(i !== galleryIndex));
+        });
+        el('galleryDots').querySelectorAll('.gallery-dot').forEach((dot, i) => dot.setAttribute('aria-current', String(i === galleryIndex)));
+        el('galleryCounter').textContent = `${String(galleryIndex + 1).padStart(2, '0')} / ${String(images.length).padStart(2, '0')}`;
+      };
+      const updateGalleryPauseButton = () => {
+        const label = galleryPaused ? ui[language].playGallery : ui[language].pauseGallery;
+        el('galleryPause').setAttribute('aria-label', label);
+        el('galleryPause').title = label;
+        el('galleryPause').innerHTML = galleryPaused
+          ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>';
+      };
+      const startGalleryTimer = () => {
+        clearInterval(galleryTimer);
+        if (!galleryPaused && !document.hidden && project.gallery?.length > 1) galleryTimer = setInterval(() => showGalleryImage(galleryIndex + 1), 5600);
+      };
 
       const renderDocuments = () => {
         const documents = project.documents || [];
@@ -290,13 +379,8 @@
         el('projectCtaText').textContent = copy.inviteText;
         el('projectCtaButton').querySelector('span').textContent = copy.inviteButton;
         el('mediaStack').textContent = project.tech.join(' · ');
-        el('mediaStack').hidden = !project.tech.length;
-        el('projectImage').hidden = !project.image;
-        el('mediaPlaceholder').hidden = !!project.image;
-        if (project.image) {
-          el('projectImage').src = project.image;
-          el('projectImage').alt = content.imageAlt[language];
-        }
+        el('mediaStack').hidden = Boolean(project.gallery?.length || project.image) || !project.tech.length;
+        renderGallery();
         const actions = [];
         if (project.live) actions.push(`<a class="action" href="${project.live}" target="_blank" rel="noopener noreferrer">${copy.live}<span aria-hidden="true">↗</span></a>`);
         if (project.code) actions.push(`<a class="action secondary github-action" href="${project.code}" target="_blank" rel="noopener noreferrer"><svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.3 9.4 7.88 10.94.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.27.73-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.5.11-3.13 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.63.23 2.83.11 3.13.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>${copy.code}</span><span aria-hidden="true">↗</span></a>`);
@@ -332,7 +416,16 @@
         navMenu.classList.toggle('open', !open);
       });
       navMenu.addEventListener('click', (event) => { if (event.target.closest('a')) closeNavMenu(); });
+      el('galleryPrevious').addEventListener('click', () => showGalleryImage(galleryIndex - 1));
+      el('galleryNext').addEventListener('click', () => showGalleryImage(galleryIndex + 1));
+      el('galleryPause').addEventListener('click', () => {
+        galleryPaused = !galleryPaused;
+        updateGalleryPauseButton();
+        startGalleryTimer();
+      });
+      document.addEventListener('visibilitychange', startGalleryTimer);
       setLanguage();
+      startGalleryTimer();
 
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reduceMotion && 'IntersectionObserver' in window) {
